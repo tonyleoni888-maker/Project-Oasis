@@ -43,7 +43,7 @@ clang++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/page_model_test.cpp -o 
 .\build\page_model_test.exe
 ```
 
-Expected result: exit code 0 with no assertion failures. The tests cover all four page definitions, honest planned-feature status text, and object-count formatting for no level, zero objects, one object and a populated level.
+Expected result: exit code 0 with no assertion failures. Tests cover all four page definitions, honest planned-feature status text, and snapshot formatting for no level, zero objects, one object, a populated level, and invalid negative selection counts.
 
 ## In-game smoke-test checklist
 
@@ -56,8 +56,9 @@ Expected result: exit code 0 with no assertion failures. The tests cover all fou
 - [ ] Overview, Editor, Art and 3D / AI tabs each change the displayed page.
 - [ ] Opening a level in the editor displays the OASIS editor launch button.
 - [ ] Clicking the editor button opens the same control center.
-- [ ] The control center reports the current level's object count.
-- [ ] The displayed object count matches the level's actual object count.
+- [ ] The control center reports the current level's total object count.
+- [ ] The control center reports the current selection count (including a single selected object).
+- [ ] Both counts match the editor's actual state after selecting and deselecting objects.
 - [ ] Closing either popup returns control to the game/editor.
 - [ ] Restarting the game still loads the mod.
 - [ ] No new crash log or repeated error appears.
