@@ -107,7 +107,15 @@ void OasisPopup::onSelectPage(CCObject* sender) {
 }
 
 void OasisPopup::refreshPage(int page) {
-    if (page == 4) {\n        if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");\n        if (m_pageDescription) {\n            auto report = oasis::formatGroupInspector(m_groupSummaries);\n            m_pageDescription->setString(report.c_str());\n        }\n        return;\n    }\n    auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
+    if (page == 4) {
+        if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");
+        if (m_pageDescription) {
+            auto report = oasis::formatGroupInspector(m_groupSummaries);
+            m_pageDescription->setString(report.c_str());
+        }
+        return;
+    }
+    auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (m_pageTitle) {
         m_pageTitle->setString(content.title);
     }
@@ -117,10 +125,12 @@ void OasisPopup::refreshPage(int page) {
 }
 
 OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCount,
-    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,\n    std::vector<oasis::GroupSummary> groupSummaries) {
+    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
+    std::vector<oasis::GroupSummary> groupSummaries) {
     auto ret = new OasisPopup();
     if (ret && ret->init(objectCount, selectedCount, triggerCount,
-        uniqueGroupCount, groupedObjectCount, groupMembershipCount,\n        std::move(groupSummaries))) {
+        uniqueGroupCount, groupedObjectCount, groupMembershipCount,
+        std::move(groupSummaries))) {
         ret->autorelease();
         return ret;
     }
