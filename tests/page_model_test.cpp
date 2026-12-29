@@ -42,14 +42,16 @@ int main() {
     });
     assert(groupDetails.size() == 2);
     assert(groupDetails[0].groupId == 7 && groupDetails[0].objectCount == 2);
+    assert((groupDetails[0].objectIndices == std::vector<int>{2, 4}));
     assert(groupDetails[1].groupId == 12 && groupDetails[1].objectCount == 2);
+    assert((groupDetails[1].objectIndices == std::vector<int>{1, 4}));
     auto groupReport = formatGroupInspector(groupDetails);
     assert(groupReport.find("GROUP 7  |  2 objects") != std::string::npos);
     assert(groupReport.find("GROUP 12  |  2 objects") != std::string::npos);
     assert(groupReport.find('\\n') != std::string::npos);
     assert(formatGroupInspector({}) == "GROUP INSPECTOR: No regular groups found.");
     std::vector<GroupSummary> manyGroups;
-    for (int id = 1; id <= 16; ++id) manyGroups.push_back({id, id + 1});
+    for (int id = 1; id <= 16; ++id) manyGroups.push_back({id, id + 1, {}});
     assert(groupInspectorPageCount(manyGroups.size(), 7) == 3);
     auto firstPage = formatGroupInspector(manyGroups, 0, 7);
     auto secondPage = formatGroupInspector(manyGroups, 1, 7);
