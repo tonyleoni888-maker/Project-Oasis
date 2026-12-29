@@ -91,6 +91,32 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         navMenu->addChild(button);
     }
 
+    auto prevLabel = CCLabelBMFont::create("GROUP PREV", "bigFont.fnt");
+    auto nextLabel = CCLabelBMFont::create("GROUP NEXT", "bigFont.fnt");
+    if (prevLabel && nextLabel) {
+        prevLabel->setScale(0.42f);
+        nextLabel->setScale(0.42f);
+        m_groupPrevButton = CCMenuItemLabel::create(
+            prevLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        m_groupNextButton = CCMenuItemLabel::create(
+            nextLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_groupPrevButton && m_groupNextButton) {
+            m_groupPrevButton->setTag(5);
+            m_groupNextButton->setTag(6);
+            m_groupPrevButton->setID("project-oasis-group-prev");
+            m_groupNextButton->setID("project-oasis-group-next");
+            m_groupPrevButton->setPosition(ccp(-65.f, -65.f));
+            m_groupNextButton->setPosition(ccp(65.f, -65.f));
+            navMenu->addChild(m_groupPrevButton);
+            navMenu->addChild(m_groupNextButton);
+        } else {
+            m_groupPrevButton = nullptr;
+            m_groupNextButton = nullptr;
+        }
+    }
+
     refreshPage(static_cast<int>(oasis::OasisPage::Overview));
     auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount,
         m_uniqueGroupCount, m_groupedObjectCount, m_groupMembershipCount);
@@ -103,15 +129,27 @@ void OasisPopup::onSelectPage(CCObject* sender) {
     if (!node) {
         return;
     }
-    refreshPage(node->getTag());
+    auto const tag = node->getTag();
+    if (tag == 5 || tag == 6) {
+        auto const pageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
+        if (tag == 5 && m_groupPage > 0) --m_groupPage;
+        if (tag == 6 && m_groupPage + 1 < pageCount) ++m_groupPage;
+        refreshPage(4);
+        return;
+    }
+    if (tag >= 0 && tag <= 4) refreshPage(tag);
 }
 
 void OasisPopup::refreshPage(int page) {
     if (page == 4) {
         if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");
         if (m_pageDescription) {
-            auto report = oasis::formatGroupInspector(m_groupSummaries);
+            auto report = oasis::formatGroupInspector(m_groupSummaries, m_groupPage, 7);
             m_pageDescription->setString(report.c_str());
+        }
+        auto const pageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
+        if (m_groupPrevButton) m_groupPrevButton->setEnabled(m_groupPage > 0);
+        if (m_groupNextButton) m_groupNextButton->setEnabled(m_groupPage + 1 < pageCount);
         }
         return;
     }
