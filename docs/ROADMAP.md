@@ -3,7 +3,7 @@
 This roadmap is a sequence of verification gates, not a promise that untested features already work. Items move to **Done** only when their acceptance criteria are met.
 
 ## Phase 0 — Foundation and verification
-**Status: In progress — editor entry point, interactive control center and validated read-only object/selection snapshot committed; local Geode build/load gate still open.**
+**Status: In progress — editor entry point, interactive control center and validated read-only object/selection/trigger snapshot committed; local Geode build/load gate still open.**
 
 - [x] Create independent public repository.
 - [x] Publish product scope and engineering principles.
@@ -15,13 +15,14 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Read the open level's total object count.
 - [x] Read the current selected-object count, including single-object selection.
 - [x] Calculate selected/unselected counts and a rounded one-decimal selection percentage with bounds validation.
+- [x] Count trigger objects using the verified Geometry Dash 2.2091 GameObject binding.
 - [x] Add standalone page-model and snapshot-analysis regression tests; passed with Clang and GCC C++23.
 - [x] Document the official Geode v6.1.0 Popup and EditorUI API assumptions.
 - [x] Add GitHub Actions workflow for page-model tests and Windows Geode build.
 - [ ] Verify the GitHub Actions workflow runs and both jobs pass.
 - [ ] Compile the Geode-dependent UI against the matching SDK.
 - [ ] Build the mod and produce a `.geode` package.
-- [ ] Load it in Geometry Dash 2.2091 and verify both launch buttons, all tabs and live counts.
+- [ ] Load it in Geometry Dash 2.2091 and verify both launch buttons, all tabs and snapshot values.
 - [ ] Complete evidence-backed EdiTool 1.5 feature inventory.
 
 ## Phase 1 — Minimal stable Geode core
