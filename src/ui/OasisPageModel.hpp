@@ -181,11 +181,28 @@ inline std::vector<GroupSummary> analyzeGroups(
     return result;
 }
 
-inline std::string formatGroupInspector(std::vector<GroupSummary> const& groups) {
+inline int groupInspectorPageCount(std::size_t groupCount, std::size_t pageSize) noexcept {
+    if (pageSize == 0) return 1;
+    return static_cast<int>((groupCount + pageSize - 1) / pageSize);
+}
+
+inline std::string formatGroupInspector(
+    std::vector<GroupSummary> const& groups,
+    int pageIndex = 0,
+    std::size_t pageSize = 7
+) {
     if (groups.empty()) return "GROUP INSPECTOR: No regular groups found.";
-    std::string result = "GROUP INSPECTOR | " + std::to_string(groups.size()) + " groups";
-    for (auto const& group : groups) {
-        result += "\nGROUP " + std::to_string(group.groupId)
+    if (pageSize == 0) pageSize = 7;
+    auto const pageCount = groupInspectorPageCount(groups.size(), pageSize);
+    auto const safePage = std::max(0, std::min(pageIndex, pageCount - 1));
+    auto const start = static_cast<std::size_t>(safePage) * pageSize;
+    auto const end = std::min(groups.size(), start + pageSize);
+    std::string result = "GROUP INSPECTOR | " + std::to_string(groups.size())
+        + " groups | PAGE " + std::to_string(safePage + 1)
+        + "/" + std::to_string(pageCount);
+    for (auto index = start; index < end; ++index) {
+        auto const& group = groups[index];
+        result += "\\nGROUP " + std::to_string(group.groupId)
             + "  |  " + std::to_string(group.objectCount)
             + (group.objectCount == 1 ? " object" : " objects");
     }
