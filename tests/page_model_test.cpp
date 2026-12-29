@@ -20,4 +20,9 @@ int main() {
     auto pipeline = getPageContent(OasisPage::Pipeline);
     assert(std::string_view(pipeline.title) == "3D & AI PIPELINE");
     assert(std::string_view(pipeline.description).find("AI stays optional") != std::string_view::npos);
+
+    assert(formatLevelSnapshot(-1) == "LEVEL SNAPSHOT: No level is open.");
+    assert(formatLevelSnapshot(0) == "LEVEL SNAPSHOT: 0 objects in this level.");
+    assert(formatLevelSnapshot(1) == "LEVEL SNAPSHOT: 1 object in this level.");
+    assert(formatLevelSnapshot(127) == "LEVEL SNAPSHOT: 127 objects in this level.");
 }
