@@ -10,11 +10,12 @@ protected:
     cocos2d::CCLabelBMFont* m_levelStats = nullptr;
     int m_objectCount = -1;
     int m_selectedCount = 0;
+    int m_triggerCount = 0;
 
-    bool init(int objectCount, int selectedCount);
+    bool init(int objectCount, int selectedCount, int triggerCount);
     void onSelectPage(cocos2d::CCObject* sender);
     void refreshPage(int page);
 
 public:
-    static OasisPopup* create(int objectCount = -1, int selectedCount = 0);
+    static OasisPopup* create(int objectCount = -1, int selectedCount = 0, int triggerCount = 0);
 };
