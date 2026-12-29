@@ -36,8 +36,15 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         return false;
     }
     m_pageDescription->setScale(0.48f);
-    m_pageDescription->setPosition(ccp(size.width / 2.f, size.height / 2.f - 12.f));
+    m_pageDescription->setPosition(ccp(size.width / 2.f, size.height / 2.f + 8.f));
     m_mainLayer->addChild(m_pageDescription);
+
+    m_groupDetail = CCLabelBMFont::create("", "bigFont.fnt");
+    if (!m_groupDetail) return false;
+    m_groupDetail->setScale(0.38f);
+    m_groupDetail->setPosition(ccp(size.width / 2.f, 82.f));
+    m_groupDetail->setVisible(false);
+    m_mainLayer->addChild(m_groupDetail);
 
     m_levelStats = CCLabelBMFont::create("", "bigFont.fnt");
     if (!m_levelStats) {
@@ -53,6 +60,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     }
     navMenu->setPosition(ccp(size.width / 2.f, size.height / 2.f));
     m_mainLayer->addChild(navMenu);
+    m_navMenu = navMenu;
 
     constexpr char const* labels[] = {
         "OVERVIEW",
@@ -114,6 +122,48 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         } else {
             m_groupPrevButton = nullptr;
             m_groupNextButton = nullptr;
+        }
+    }
+
+    for (int i = 0; i < 7; ++i) {
+        auto groupLabel = CCLabelBMFont::create("GROUP", "bigFont.fnt");
+        if (!groupLabel) continue;
+        groupLabel->setScale(0.38f);
+        auto groupButton = CCMenuItemLabel::create(
+            groupLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (!groupButton) continue;
+        groupButton->setTag(100 + i);
+        groupButton->setPosition(ccp(-180.f + static_cast<float>(i % 4) * 120.f,
+            42.f - static_cast<float>(i / 4) * 24.f));
+        groupButton->setVisible(false);
+        navMenu->addChild(groupButton);
+        m_groupSelectButtons.push_back(groupButton);
+    }
+
+    auto memberPrevLabel = CCLabelBMFont::create("MEMBER PREV", "bigFont.fnt");
+    auto memberNextLabel = CCLabelBMFont::create("MEMBER NEXT", "bigFont.fnt");
+    if (memberPrevLabel && memberNextLabel) {
+        memberPrevLabel->setScale(0.38f);
+        memberNextLabel->setScale(0.38f);
+        m_memberPrevButton = CCMenuItemLabel::create(
+            memberPrevLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        m_memberNextButton = CCMenuItemLabel::create(
+            memberNextLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_memberPrevButton && m_memberNextButton) {
+            m_memberPrevButton->setTag(7);
+            m_memberNextButton->setTag(8);
+            m_memberPrevButton->setPosition(ccp(-85.f, -55.f));
+            m_memberNextButton->setPosition(ccp(85.f, -55.f));
+            m_memberPrevButton->setVisible(false);
+            m_memberNextButton->setVisible(false);
+            navMenu->addChild(m_memberPrevButton);
+            navMenu->addChild(m_memberNextButton);
+        } else {
+            m_memberPrevButton = nullptr;
+            m_memberNextButton = nullptr;
         }
     }
 
