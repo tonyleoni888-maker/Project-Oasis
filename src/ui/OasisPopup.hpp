@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Geode/Geode.hpp>
 #include <Geode/ui/Popup.hpp>
 
 class OasisPopup final : public geode::Popup {
