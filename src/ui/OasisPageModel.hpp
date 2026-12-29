@@ -97,10 +97,11 @@ inline std::string formatLevelSnapshot(
     auto const percentWhole = snapshot.selectedPercentTenths / 10;
     auto const percentDecimal = snapshot.selectedPercentTenths % 10;
 
+    auto const triggerLabel = snapshot.triggerObjects == 1 ? " trigger." : " triggers.";
     return "LEVEL SNAPSHOT: " + std::to_string(snapshot.totalObjects) + objectLabel
         + " | " + std::to_string(snapshot.selectedObjects) + " selected ("
         + std::to_string(percentWhole) + "." + std::to_string(percentDecimal) + "%)"
-        + " | " + std::to_string(snapshot.triggerObjects) + " triggers.";
+        + " | " + std::to_string(snapshot.triggerObjects) + triggerLabel;
 }
 
 } // namespace oasis
