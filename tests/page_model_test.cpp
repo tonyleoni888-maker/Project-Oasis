@@ -52,6 +52,25 @@ int main() {
     assert(formatObjectGroupMembership(groupDetails, 4) == "OBJECT SLOT 4 | GROUPS: 7, 12");
     assert(formatObjectGroupMembership(groupDetails, 99) == "OBJECT SLOT 99 | GROUPS: none");
     assert(formatObjectGroupMembership(groupDetails, -1) == "OBJECT SLOT: Invalid index.");
+    assert(findGroup(groupDetails, 7) != nullptr);
+    assert(findGroup(groupDetails, 7)->objectCount == 2);
+    assert(findGroup(groupDetails, 999) == nullptr);
+    assert(findGroup(groupDetails, -1) == nullptr);
+    assert(groupMemberPageCount(0, 12) == 0);
+    assert(groupMemberPageCount(25, 12) == 3);
+    assert(formatGroupDetail(groupDetails, 7) ==
+        "GROUP 7 | 2 members | PAGE 1/1 | editor slots: 2, 4");
+    assert(formatGroupDetail(groupDetails, 999) == "GROUP DETAIL: Group not found.");
+    std::vector<GroupSummary> largeGroup{{44, 25, {}}};
+    for (int slot = 0; slot < 25; ++slot) {
+        largeGroup[0].objectIndices.push_back(slot * 2);
+    }
+    auto detailPage1 = formatGroupDetail(largeGroup, 44, 0, 12);
+    auto detailPage2 = formatGroupDetail(largeGroup, 44, 1, 12);
+    auto detailPage3 = formatGroupDetail(largeGroup, 44, 99, 12);
+    assert(detailPage1.find("PAGE 1/3 | editor slots: 0, 2, 4") != std::string::npos);
+    assert(detailPage2.find("PAGE 2/3 | editor slots: 24, 26, 28") != std::string::npos);
+    assert(detailPage3.find("PAGE 3/3 | editor slots: 48") != std::string::npos);
     auto groupReport = formatGroupInspector(groupDetails);
     assert(groupReport.find("GROUP 7  |  2 objects") != std::string::npos);
     assert(groupReport.find("GROUP 12  |  2 objects") != std::string::npos);
