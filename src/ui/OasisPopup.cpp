@@ -134,8 +134,8 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         );
         if (!groupButton) continue;
         groupButton->setTag(100 + i);
-        groupButton->setPosition(ccp(-180.f + static_cast<float>(i % 4) * 120.f,
-            42.f - static_cast<float>(i / 4) * 24.f));
+        groupButton->setPosition(ccp(-165.f + static_cast<float>(i % 4) * 110.f,
+            -2.f - static_cast<float>(i / 4) * 24.f));
         groupButton->setVisible(false);
         navMenu->addChild(groupButton);
         m_groupSelectButtons.push_back(groupButton);
@@ -155,8 +155,8 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         if (m_memberPrevButton && m_memberNextButton) {
             m_memberPrevButton->setTag(7);
             m_memberNextButton->setTag(8);
-            m_memberPrevButton->setPosition(ccp(-85.f, -55.f));
-            m_memberNextButton->setPosition(ccp(85.f, -55.f));
+            m_memberPrevButton->setPosition(ccp(-85.f, -82.f));
+            m_memberNextButton->setPosition(ccp(85.f, -82.f));
             m_memberPrevButton->setVisible(false);
             m_memberNextButton->setVisible(false);
             navMenu->addChild(m_memberPrevButton);
@@ -176,9 +176,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
 
 void OasisPopup::onSelectPage(CCObject* sender) {
     auto node = static_cast<CCNode*>(sender);
-    if (!node) {
-        return;
-    }
+    if (!node) return;
     auto const tag = node->getTag();
     if (tag == 5 || tag == 6) {
         auto const pageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
@@ -187,27 +185,89 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         refreshPage(4);
         return;
     }
+    if (tag == 7 || tag == 8) {
+        auto const pageCount = oasis::groupMemberPageCount(
+            oasis::findGroup(m_groupSummaries, m_selectedGroupId)
+                ? oasis::findGroup(m_groupSummaries, m_selectedGroupId)->objectIndices.size()
+                : 0,
+            12
+        );
+        if (tag == 7 && m_memberPage > 0) --m_memberPage;
+        if (tag == 8 && m_memberPage + 1 < pageCount) ++m_memberPage;
+        refreshPage(4);
+        return;
+    }
+    if (tag >= 100 && tag < 107) {
+        auto const index = static_cast<std::size_t>(tag - 100);
+        if (index < m_groupPageIds.size()) {
+            oasis::selectGroup(
+                m_groupSummaries, m_groupPageIds[index],
+                m_selectedGroupId, m_memberPage
+            );
+            refreshPage(4);
+        }
+        return;
+    }
     if (tag >= 0 && tag <= 4) refreshPage(tag);
 }
 
 void OasisPopup::refreshPage(int page) {
     if (page == 4) {
         if (m_levelStats) m_levelStats->setVisible(false);
+        if (m_pageDescription) m_pageDescription->setVisible(false);
+        if (m_groupDetail) m_groupDetail->setVisible(true);
         if (m_groupPrevButton) m_groupPrevButton->setVisible(true);
         if (m_groupNextButton) m_groupNextButton->setVisible(true);
+        if (m_memberPrevButton) m_memberPrevButton->setVisible(true);
+        if (m_memberNextButton) m_memberNextButton->setVisible(true);
         if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");
-        if (m_pageDescription) {
-            auto report = oasis::formatGroupInspector(m_groupSummaries, m_groupPage, 7);
-            m_pageDescription->setString(report.c_str());
+        m_groupPageIds = oasis::groupIdsOnPage(m_groupSummaries, m_groupPage, 7);
+        if (!m_groupPageIds.empty()
+            && std::find(m_groupPageIds.begin(), m_groupPageIds.end(), m_selectedGroupId)
+                == m_groupPageIds.end()) {
+            oasis::selectGroup(
+                m_groupSummaries, m_groupPageIds.front(),
+                m_selectedGroupId, m_memberPage
+            );
         }
-        auto const pageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
+        for (std::size_t i = 0; i < m_groupSelectButtons.size(); ++i) {
+            auto const visible = i < m_groupPageIds.size();
+            auto button = m_groupSelectButtons[i];
+            button->setVisible(visible);
+            if (!visible) continue;
+            auto const* group = oasis::findGroup(m_groupSummaries, m_groupPageIds[i]);
+            auto label = "G " + std::to_string(m_groupPageIds[i])
+                + " (" + std::to_string(group ? group->objectCount : 0) + ")";
+            button->setString(label.c_str());
+            button->setEnabled(true);
+            button->setColor(m_groupPageIds[i] == m_selectedGroupId
+                ? ccc3(255, 220, 90) : ccc3(255, 255, 255));
+        }
+        if (m_groupDetail) {
+            auto detail = oasis::formatGroupDetail(
+                m_groupSummaries, m_selectedGroupId, m_memberPage, 12
+            );
+            m_groupDetail->setString(detail.c_str());
+        }
+        auto const groupPageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
+        auto const* selected = oasis::findGroup(m_groupSummaries, m_selectedGroupId);
+        auto const memberPageCount = oasis::groupMemberPageCount(
+            selected ? selected->objectIndices.size() : 0, 12
+        );
         if (m_groupPrevButton) m_groupPrevButton->setEnabled(m_groupPage > 0);
-        if (m_groupNextButton) m_groupNextButton->setEnabled(m_groupPage + 1 < pageCount);
+        if (m_groupNextButton) m_groupNextButton->setEnabled(m_groupPage + 1 < groupPageCount);
+        if (m_memberPrevButton) m_memberPrevButton->setEnabled(m_memberPage > 0);
+        if (m_memberNextButton) m_memberNextButton->setEnabled(m_memberPage + 1 < memberPageCount);
         return;
     }
     if (m_levelStats) m_levelStats->setVisible(true);
+    if (m_pageDescription) m_pageDescription->setVisible(true);
+    if (m_groupDetail) m_groupDetail->setVisible(false);
+    for (auto button : m_groupSelectButtons) button->setVisible(false);
     if (m_groupPrevButton) m_groupPrevButton->setVisible(false);
     if (m_groupNextButton) m_groupNextButton->setVisible(false);
+    if (m_memberPrevButton) m_memberPrevButton->setVisible(false);
+    if (m_memberNextButton) m_memberNextButton->setVisible(false);
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (m_pageTitle) {
         m_pageTitle->setString(content.title);
