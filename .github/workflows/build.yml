@@ -1,0 +1,39 @@
+name: Project Oasis CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  page-model-tests:
+    name: Page model tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile page model tests
+        run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/page_model_test.cpp -o page_model_test
+
+      - name: Run page model tests
+        run: ./page_model_test
+
+  build-windows:
+    name: Build Windows Geode mod
+    runs-on: ubuntu-latest
+    needs: page-model-tests
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod-docker@v1
+        with:
+          target: win
+          upload: true
