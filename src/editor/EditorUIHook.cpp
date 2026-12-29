@@ -3,6 +3,9 @@
 #include <Geode/binding/ButtonSprite.hpp>
 #include <Geode/binding/CCMenuItemSpriteExtra.hpp>
 
+#include <algorithm>
+#include <unordered_set>
+
 #include "../ui/OasisPopup.hpp"
 
 using namespace geode::prelude;
@@ -62,17 +65,35 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         auto objects = m_oasisEditorLayer ? m_oasisEditorLayer->getAllObjects() : nullptr;
         auto const objectCount = objects ? static_cast<int>(objects->count()) : -1;
         int triggerCount = 0;
+        int groupedObjectCount = 0;
+        int groupMembershipCount = 0;
+        std::unordered_set<int> uniqueGroupIds;
         if (objects) {
             for (unsigned int i = 0; i < objects->count(); ++i) {
                 auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
-                if (object && object->isTrigger()) {
-                    ++triggerCount;
+                if (!object) continue;
+                if (object->isTrigger()) ++triggerCount;
+                if (object->m_groups && object->m_groupCount > 0) {
+                    auto const groupCount = std::min<int>(object->m_groupCount, 10);
+                    bool hasRegularGroup = false;
+                    for (int groupIndex = 0; groupIndex < groupCount; ++groupIndex) {
+                        auto const groupId = static_cast<int>((*object->m_groups)[groupIndex]);
+                        if (groupId <= 0) continue;
+                        hasRegularGroup = true;
+                        ++groupMembershipCount;
+                        uniqueGroupIds.insert(groupId);
+                    }
+                    if (hasRegularGroup) ++groupedObjectCount;
                 }
             }
         }
         auto selectedObjects = getSelectedObjects();
         auto const selectedCount = m_selectedObject ? 1 : (selectedObjects ? selectedObjects->count() : 0);
-        auto popup = OasisPopup::create(objectCount, selectedCount, triggerCount);
+        auto popup = OasisPopup::create(
+            objectCount, selectedCount, triggerCount,
+            static_cast<int>(uniqueGroupIds.size()),
+            groupedObjectCount, groupMembershipCount
+        );
         if (!popup) {
             FLAlertLayer::create(
                 "Project Oasis",
