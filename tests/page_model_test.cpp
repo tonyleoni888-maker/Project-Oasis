@@ -106,6 +106,21 @@ int main() {
     assert(lastPage.find("GROUP 16  |  17 objects") != std::string::npos);
     assert(groupInspectorPageCount(0, 7) == 0);
     assert(groupInspectorPageCount(3, 0) == 1);
+    assert((groupIdsOnPage(manyGroups, 0, 7) ==
+        std::vector<int>{1, 2, 3, 4, 5, 6, 7}));
+    assert((groupIdsOnPage(manyGroups, 1, 7) ==
+        std::vector<int>{8, 9, 10, 11, 12, 13, 14}));
+    assert((groupIdsOnPage(manyGroups, 99, 7) ==
+        std::vector<int>{15, 16}));
+    assert((groupIdsOnPage(manyGroups, 0, 0) ==
+        std::vector<int>{1, 2, 3, 4, 5, 6, 7}));
+    assert(groupIdsOnPage({}, 0, 7).empty());
+    int selectedGroup = 0;
+    int memberPage = 2;
+    assert(selectGroup(manyGroups, 9, selectedGroup, memberPage));
+    assert(selectedGroup == 9 && memberPage == 0);
+    assert(!selectGroup(manyGroups, 999, selectedGroup, memberPage));
+    assert(selectedGroup == 9 && memberPage == 0);
 
     auto negative = makeLevelSnapshot(8, -4, -2, -3, -9, -5);
     assert(negative.selectedObjects == 0 && negative.triggerObjects == 0);
