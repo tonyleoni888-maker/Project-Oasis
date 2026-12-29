@@ -43,7 +43,7 @@ clang++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/page_model_test.cpp -o 
 .\\build\\page_model_test.exe
 ```
 
-Expected result: exit code 0 with no assertion failures. Tests cover all four page definitions, honest planned-feature status text, no-level and empty-level handling, singular/plural labels, selection percentages, rounding, trigger counts, and clamping of negative or excessive selection/trigger counts.
+Expected result: exit code 0 with no assertion failures. Tests cover page definitions, honest planned-feature status text, no-level and empty-level handling, selection percentage rounding, trigger counts, unique regular groups, grouped/ungrouped objects, group memberships, and clamping of invalid inputs.
 
 ## In-game smoke-test checklist
 
@@ -60,14 +60,15 @@ Expected result: exit code 0 with no assertion failures. Tests cover all four pa
 - [ ] The popup's on-open snapshot reports the current selection count, including a single selected object.
 - [ ] The selected percentage is correct for empty, partially selected and fully selected levels.
 - [ ] The trigger count matches the number of trigger objects in the level.
-- [ ] Close and reopen the popup after selecting/deselecting objects; the snapshot should reflect the new state.
+- [ ] Unique regular group count, grouped/ungrouped object counts and membership count match a manually checked test level.
+- [ ] Close and reopen the popup after editing selections/groups; the snapshot should reflect the new state.
 - [ ] Closing either popup returns control to the game/editor.
 - [ ] Restarting the game still loads the mod.
 - [ ] No new crash log or repeated error appears.
 
 ## Current verification status
 
-**Partially verified.** Page definitions and snapshot analysis were compiled and passed with both Clang and GCC using C++23, strict warnings and pedantic mode. The tests cover selected/unselected counts, one-decimal percentage rounding, trigger counts and invalid input bounds. The editor hook now uses the 2.2091 binding declarations for `LevelEditorLayer::getAllObjects()` and `GameObject::isTrigger()`; this API-level source check does not replace a real Geode SDK compile. The Geode-dependent popup, main-menu hook and EditorUI hook have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced. Do not mark the Geode build gate complete until those checks pass.
+**Partially verified.** Page definitions and snapshot analysis were compiled and passed with both Clang and GCC using C++23, strict warnings and pedantic mode. Tests cover selected/unselected counts, one-decimal percentage rounding, trigger counts, unique regular group IDs, grouped/ungrouped objects, membership totals and invalid input bounds. The editor hook reads `GameObject::m_groups` and `m_groupCount` from the official 2.2091 binding; it limits iteration to the fixed ten-element array and ignores non-positive IDs. This source-level API check does not replace a real Geode SDK compile. The Geode-dependent popup, main-menu hook and EditorUI hook have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced.
 
 ## Troubleshooting
 
