@@ -1,0 +1,69 @@
+#include <Geode/Geode.hpp>
+#include <Geode/modify/EditorUI.hpp>
+
+#include "../ui/OasisPopup.hpp"
+
+using namespace geode::prelude;
+
+class $modify(ProjectOasisEditorUI, EditorUI) {
+    bool init(LevelEditorLayer* editorLayer) {
+        if (!EditorUI::init(editorLayer)) {
+            return false;
+        }
+
+        auto buttonSprite = ButtonSprite::create(
+            "OASIS",
+            54,
+            0,
+            0.65f,
+            true,
+            "goldFont.fnt",
+            "GJ_button_01.png",
+            0.f
+        );
+        if (!buttonSprite) {
+            log::warn("Project Oasis: editor launch button sprite could not be created.");
+            return true;
+        }
+
+        auto button = CCMenuItemSpriteExtra::create(
+            buttonSprite,
+            this,
+            menu_selector(ProjectOasisEditorUI::onOasisButton)
+        );
+        if (!button) {
+            log::warn("Project Oasis: editor launch button could not be created.");
+            return true;
+        }
+
+        auto menu = CCMenu::create();
+        if (!menu) {
+            log::warn("Project Oasis: editor launch menu could not be created.");
+            return true;
+        }
+
+        auto const winSize = CCDirector::sharedDirector()->getWinSize();
+        button->setID("project-oasis-editor-launch"_spr);
+        menu->addChild(button);
+        menu->setPosition(ccp(winSize.width - 52.f, winSize.height - 58.f));
+        menu->setID("project-oasis-editor-menu"_spr);
+        this->addChild(menu, 1000);
+
+        log::info("Project Oasis editor launch button initialized.");
+        return true;
+    }
+
+    void onOasisButton(CCObject*) {
+        auto popup = OasisPopup::create();
+        if (!popup) {
+            FLAlertLayer::create(
+                "Project Oasis",
+                "The control center could not be initialized. Check the Geode log for details.",
+                "OK"
+            )->show();
+            return;
+        }
+
+        popup->show();
+    }
+};
