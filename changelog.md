@@ -13,5 +13,6 @@
 - Add reverse lookup from an editor object slot to all regular group IDs assigned to it.
 - Add per-group detail lookup and bounded member pagination (12 entries per page by default), including missing-group, empty-group, zero-page-size fallback and page-boundary handling.
 - Document sorted-input preconditions for binary-search group lookups.
+- Add group IDs for each inspector page and validated group selection that resets the member page only after a valid selection.
 - Add regression checks for sorted, de-duplicated member slots, reverse lookup, exact member-slot report output and overflow formatting.
 - Add standalone regression tests for page content and snapshot analysis.
