@@ -202,7 +202,7 @@ inline std::string formatGroupInspector(
         + "/" + std::to_string(pageCount);
     for (auto index = start; index < end; ++index) {
         auto const& group = groups[index];
-        result += "\\nGROUP " + std::to_string(group.groupId)
+        result += "\nGROUP " + std::to_string(group.groupId)
             + "  |  " + std::to_string(group.objectCount)
             + (group.objectCount == 1 ? " object" : " objects");
     }
