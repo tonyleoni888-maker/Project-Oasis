@@ -6,4 +6,5 @@
 - Add main-menu and editor launch buttons.
 - Add interactive Overview, Editor, Art and 3D / AI control-center tabs.
 - Add a read-only on-open snapshot of level object and selected-object counts.
-- Add standalone regression tests for page content and snapshot formatting.
+- Add validated selected/unselected counts and one-decimal selection percentage formatting.
+- Add standalone regression tests for page content and snapshot analysis.
