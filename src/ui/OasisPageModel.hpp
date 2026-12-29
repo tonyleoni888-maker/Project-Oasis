@@ -123,7 +123,7 @@ inline std::string formatLevelSnapshot(
     auto const groupLabel = snapshot.uniqueGroups == 1 ? " group" : " groups";
     return "OBJECTS: " + std::to_string(snapshot.totalObjects) + objectLabel
         + " | SELECTED: " + std::to_string(snapshot.selectedObjects) + " ("
-        + std::to_string(percentWhole) + "." + std::to_string(percentDecimal) + "%)\\n"
+        + std::to_string(percentWhole) + "." + std::to_string(percentDecimal) + "%)\n"
         + "TRIGGERS: " + std::to_string(snapshot.triggerObjects) + triggerLabel
         + " | GROUPS: " + std::to_string(snapshot.uniqueGroups) + groupLabel
         + " | GROUPED: " + std::to_string(snapshot.groupedObjects)
