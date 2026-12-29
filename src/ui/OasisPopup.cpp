@@ -5,7 +5,8 @@
 
 using namespace geode::prelude;
 
-bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount) {
+bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
+    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount) {
     if (!Popup::init(430.f, 260.f)) {
         return false;
     }
@@ -13,6 +14,9 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount) {
     m_objectCount = objectCount;
     m_selectedCount = selectedCount;
     m_triggerCount = triggerCount;
+    m_uniqueGroupCount = uniqueGroupCount;
+    m_groupedObjectCount = groupedObjectCount;
+    m_groupMembershipCount = groupMembershipCount;
     this->setTitle("PROJECT OASIS", "goldFont.fnt", 0.7f, 20.f);
 
     auto const size = m_mainLayer->getContentSize();
@@ -84,7 +88,8 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount) {
     }
 
     refreshPage(static_cast<int>(oasis::OasisPage::Overview));
-    auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount);
+    auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount,
+        m_uniqueGroupCount, m_groupedObjectCount, m_groupMembershipCount);
     m_levelStats->setString(snapshot.c_str());
     return true;
 }
@@ -107,9 +112,11 @@ void OasisPopup::refreshPage(int page) {
     }
 }
 
-OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCount) {
+OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCount,
+    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount) {
     auto ret = new OasisPopup();
-    if (ret && ret->init(objectCount, selectedCount, triggerCount)) {
+    if (ret && ret->init(objectCount, selectedCount, triggerCount,
+        uniqueGroupCount, groupedObjectCount, groupMembershipCount)) {
         ret->autorelease();
         return ret;
     }
