@@ -243,6 +243,37 @@ inline std::size_t groupMemberPageCount(
     return (memberCount + pageSize - 1) / pageSize;
 }
 
+inline std::vector<int> groupIdsOnPage(
+    std::vector<GroupSummary> const& groups,
+    int pageIndex = 0,
+    std::size_t pageSize = 7
+) {
+    std::vector<int> result;
+    if (groups.empty()) return result;
+    if (pageSize == 0) pageSize = 7;
+    auto const pageCount = groupInspectorPageCount(groups.size(), pageSize);
+    auto const safePage = std::max(0, std::min(pageIndex, pageCount - 1));
+    auto const start = static_cast<std::size_t>(safePage) * pageSize;
+    auto const end = std::min(groups.size(), start + pageSize);
+    result.reserve(end - start);
+    for (auto index = start; index < end; ++index) {
+        result.push_back(groups[index].groupId);
+    }
+    return result;
+}
+
+inline bool selectGroup(
+    std::vector<GroupSummary> const& groups,
+    int groupId,
+    int& selectedGroupId,
+    int& memberPage
+) {
+    if (findGroup(groups, groupId) == nullptr) return false;
+    selectedGroupId = groupId;
+    memberPage = 0;
+    return true;
+}
+
 inline std::string formatGroupDetail(
     std::vector<GroupSummary> const& groups,
     int groupId,
