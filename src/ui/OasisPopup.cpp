@@ -142,6 +142,9 @@ void OasisPopup::onSelectPage(CCObject* sender) {
 
 void OasisPopup::refreshPage(int page) {
     if (page == 4) {
+        if (m_levelStats) m_levelStats->setVisible(false);
+        if (m_groupPrevButton) m_groupPrevButton->setVisible(true);
+        if (m_groupNextButton) m_groupNextButton->setVisible(true);
         if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");
         if (m_pageDescription) {
             auto report = oasis::formatGroupInspector(m_groupSummaries, m_groupPage, 7);
@@ -152,6 +155,9 @@ void OasisPopup::refreshPage(int page) {
         if (m_groupNextButton) m_groupNextButton->setEnabled(m_groupPage + 1 < pageCount);
         return;
     }
+    if (m_levelStats) m_levelStats->setVisible(true);
+    if (m_groupPrevButton) m_groupPrevButton->setVisible(false);
+    if (m_groupNextButton) m_groupNextButton->setVisible(false);
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (m_pageTitle) {
         m_pageTitle->setString(content.title);
