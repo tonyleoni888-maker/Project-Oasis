@@ -31,7 +31,7 @@ int main() {
     assert(typical.uniqueGroups == 24 && typical.groupedObjects == 91);
     assert(typical.ungroupedObjects == 36 && typical.groupMemberships == 116);
     auto report = formatLevelSnapshot(127, 3, 18, 24, 91, 116);
-    assert(report.find('\\n') != std::string::npos);
+    assert(report.find('\n') != std::string::npos);
     assert(report.find("GROUPS: 24 groups") != std::string::npos);
     assert(report.find("UNGROUPED: 36") != std::string::npos);
     assert(report.find("MEMBERSHIPS: 116") != std::string::npos);
