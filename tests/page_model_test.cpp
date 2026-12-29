@@ -46,6 +46,7 @@ int main() {
     auto groupReport = formatGroupInspector(groupDetails);
     assert(groupReport.find("GROUP 7  |  2 objects") != std::string::npos);
     assert(groupReport.find("GROUP 12  |  2 objects") != std::string::npos);
+    assert(groupReport.find('\\n') != std::string::npos);
     assert(formatGroupInspector({}) == "GROUP INSPECTOR: No regular groups found.");
     std::vector<GroupSummary> manyGroups;
     for (int id = 1; id <= 16; ++id) manyGroups.push_back({id, id + 1});
