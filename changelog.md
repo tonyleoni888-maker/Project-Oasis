@@ -3,4 +3,7 @@
 ## v0.1.0
 
 - Initial Project Oasis Geode foundation.
-- Add a main-menu launch button as an in-game loading and interaction smoke test.
+- Add main-menu and editor launch buttons.
+- Add interactive Overview, Editor, Art and 3D / AI control-center tabs.
+- Add a read-only on-open snapshot of level object and selected-object counts.
+- Add standalone regression tests for page content and snapshot formatting.
