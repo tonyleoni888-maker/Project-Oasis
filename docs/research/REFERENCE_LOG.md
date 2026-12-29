@@ -14,6 +14,7 @@ Use this log to record primary references used to verify EdiTool 1.5 behavior an
 | REF-008 | Geode popup tutorial | https://github.com/geode-sdk/docs/blob/main/tutorials/popup.md | Official documentation | 2026-12-29 | Recommended `Popup` subclass pattern for complex popups | Checked |
 | REF-009 | Official Geode template | https://github.com/geode-sdk/template-mods/tree/main/default | Official project template | 2026-12-29 | CMake C++23 project setup and Geode build action workflow | Checked |
 | REF-010 | Geometry Dash 2.2091 EditorUI bindings | https://github.com/geode-sdk/bindings/tree/main/bindings/2.2091 | Official generated bindings source | 2026-12-29 | `EditorUI::create(LevelEditorLayer*)` calls `init(LevelEditorLayer*)`; used to target the editor hook | Source checked; compile pending |
+| REF-011 | Geometry Dash 2.2091 selection bindings | https://github.com/geode-sdk/bindings/blob/main/bindings/2.2091/inline/EditorPauseLayer.cpp | Official generated bindings source | 2026-12-29 | Confirms the editor's single-selection field and multi-selection accessor used for the read-only selection count | Source checked; compile pending |
 
 ## Reference rules
 
