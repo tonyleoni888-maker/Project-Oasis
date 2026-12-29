@@ -5,11 +5,14 @@ Use this log to record primary references used to verify EdiTool 1.5 behavior an
 | ID | Topic | Source / URL | Type | Date checked | What it supports | Status |
 |---|---|---|---|---|---|---|
 | REF-001 | EdiTool 1.5 | To be supplied/verified | Product documentation or demonstration | — | Full feature inventory | Pending |
-| REF-002 | Geode releases v6.1.0 and v6.0.0 | https://github.com/geode-sdk/geode/releases | Official release notes | 2026-12-29 | v6.1.0 is the latest published release found; v6.0.0 is the first stable release for GD 2.2091 | Checked |
-| REF-003 | Geode SDK getting started | https://github.com/geode-sdk/docs/blob/main/getting-started/create-mod.md | Official documentation | 2026-12-29 | `geode new`, generated project files and `geode build` workflow | Checked; exact target SDK still pending |
+| REF-002 | Geode releases v6.1.0 and v6.0.0 | https://github.com/geode-sdk/geode/releases | Official release notes | 2026-12-29 | v6.1.0 release baseline and v6.0.0 stable 2.2091 compatibility milestone | Checked |
+| REF-003 | Geode SDK getting started | https://github.com/geode-sdk/docs/blob/main/getting-started/create-mod.md | Official documentation | 2026-12-29 | `geode new`, generated project files and `geode build` workflow | Checked; local build pending |
 | REF-004 | Geode SDK migration v6 | https://docs.geode-sdk.org/tutorials/migrate-v6 | Official developer documentation | 2026-12-29 | v6 migration guidance for mod developers | Checked |
 | REF-005 | Geode mod metadata | https://github.com/geode-sdk/docs/blob/main/mods/configuring.md | Official documentation | 2026-12-29 | `mod.json` metadata and exact target Geode/GD version declarations | Checked |
 | REF-006 | Geometry Dash 2.2091 | User's local game environment | Direct test | — | Runtime compatibility | Pending; requires local build and in-game launch |
+| REF-007 | Geode Popup API (v6.1.0) | https://github.com/geode-sdk/geode/blob/v6.1.0/loader/include/Geode/ui/Popup.hpp | Official tagged SDK header | 2026-12-29 | `geode::Popup`, protected size-based initialization and title API used by OasisPopup | Source checked; compile pending |
+| REF-008 | Geode popup tutorial | https://github.com/geode-sdk/docs/blob/main/tutorials/popup.md | Official documentation | 2026-12-29 | Recommended `Popup` subclass pattern for complex popups | Checked |
+| REF-009 | Official Geode template | https://github.com/geode-sdk/template-mods/tree/main/default | Official project template | 2026-12-29 | CMake C++23 project setup and Geode build action workflow | Checked |
 
 ## Reference rules
 
