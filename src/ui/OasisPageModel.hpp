@@ -189,6 +189,36 @@ inline int groupInspectorPageCount(std::size_t groupCount, std::size_t pageSize)
     return static_cast<int>((groupCount + pageSize - 1) / pageSize);
 }
 
+inline std::vector<int> groupsForObject(
+    std::vector<GroupSummary> const& groups,
+    int objectIndex
+) {
+    std::vector<int> result;
+    if (objectIndex < 0) return result;
+    for (auto const& group : groups) {
+        if (std::binary_search(
+                group.objectIndices.begin(), group.objectIndices.end(), objectIndex)) {
+            result.push_back(group.groupId);
+        }
+    }
+    return result;
+}
+
+inline std::string formatObjectGroupMembership(
+    std::vector<GroupSummary> const& groups,
+    int objectIndex
+) {
+    if (objectIndex < 0) return "OBJECT SLOT: Invalid index.";
+    auto const memberships = groupsForObject(groups, objectIndex);
+    std::string result = "OBJECT SLOT " + std::to_string(objectIndex) + " | GROUPS: ";
+    if (memberships.empty()) return result + "none";
+    for (std::size_t i = 0; i < memberships.size(); ++i) {
+        if (i != 0) result += ", ";
+        result += std::to_string(memberships[i]);
+    }
+    return result;
+}
+
 inline std::string formatGroupInspector(
     std::vector<GroupSummary> const& groups,
     int pageIndex = 0,
