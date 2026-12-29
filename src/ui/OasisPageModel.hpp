@@ -219,6 +219,55 @@ inline std::string formatObjectGroupMembership(
     return result;
 }
 
+inline GroupSummary const* findGroup(
+    std::vector<GroupSummary> const& groups,
+    int groupId
+) {
+    if (groupId <= 0) return nullptr;
+    auto const found = std::lower_bound(
+        groups.begin(), groups.end(), groupId,
+        [](GroupSummary const& group, int id) { return group.groupId < id; }
+    );
+    if (found == groups.end() || found->groupId != groupId) return nullptr;
+    return &*found;
+}
+
+inline std::size_t groupMemberPageCount(
+    std::size_t memberCount,
+    std::size_t pageSize = 12
+) {
+    if (memberCount == 0) return 0;
+    if (pageSize == 0) pageSize = 12;
+    return (memberCount + pageSize - 1) / pageSize;
+}
+
+inline std::string formatGroupDetail(
+    std::vector<GroupSummary> const& groups,
+    int groupId,
+    int pageIndex = 0,
+    std::size_t pageSize = 12
+) {
+    auto const* group = findGroup(groups, groupId);
+    if (group == nullptr) return "GROUP DETAIL: Group not found.";
+    if (pageSize == 0) pageSize = 12;
+    auto const pageCount = groupMemberPageCount(group->objectIndices.size(), pageSize);
+    if (pageCount == 0) {
+        return "GROUP " + std::to_string(groupId) + " | No members.";
+    }
+    auto const safePage = std::max(0, std::min(pageIndex, static_cast<int>(pageCount - 1)));
+    auto const start = static_cast<std::size_t>(safePage) * pageSize;
+    auto const end = std::min(group->objectIndices.size(), start + pageSize);
+    std::string result = "GROUP " + std::to_string(groupId)
+        + " | " + std::to_string(group->objectIndices.size()) + " members"
+        + " | PAGE " + std::to_string(safePage + 1)
+        + "/" + std::to_string(pageCount) + " | editor slots: ";
+    for (auto index = start; index < end; ++index) {
+        if (index != start) result += ", ";
+        result += std::to_string(group->objectIndices[index]);
+    }
+    return result;
+}
+
 inline std::string formatGroupInspector(
     std::vector<GroupSummary> const& groups,
     int pageIndex = 0,
