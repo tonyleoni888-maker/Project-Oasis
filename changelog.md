@@ -17,3 +17,4 @@
 - Wire clickable group selectors, selected-group member detail and member-page navigation into the popup UI (Geode build and in-game layout verification still pending).
 - Add regression checks for sorted, de-duplicated member slots, reverse lookup, exact member-slot report output and overflow formatting.
 - Add standalone regression tests for page content and snapshot analysis.
+- Harden group-selector construction so failed UI element creation cannot shift button-to-group index mapping; null slots are safely skipped during refresh.
