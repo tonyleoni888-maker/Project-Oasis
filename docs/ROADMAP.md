@@ -3,19 +3,22 @@
 This roadmap is a sequence of verification gates, not a promise that untested features already work. Items move to **Done** only when their acceptance criteria are met.
 
 ## Phase 0 — Foundation and verification
-**Status: In progress — initial source and interactive control-center UI committed; local Geode build/load gate still open.**
+**Status: In progress — main-menu and editor entry points plus interactive control-center source committed; local Geode build/load gate still open.**
 
 - [x] Create independent public repository.
 - [x] Publish product scope and engineering principles.
 - [x] Define Phase 0 work plan.
 - [x] Add initial Geode manifest, CMake project and MenuLayer hook.
 - [x] Add OASIS main-menu launch button.
+- [x] Add an EditorUI launch button for opening the control center while editing.
 - [x] Add four interactive control-center tabs: Overview, Editor, Art, 3D / AI.
 - [x] Add standalone page-model regression tests; passed with GCC C++23 and strict warnings.
-- [x] Document the official Geode v6.1.0 Popup API and Windows build procedure.
+- [x] Document the official Geode v6.1.0 Popup and EditorUI API assumptions.
+- [x] Add GitHub Actions workflow for page-model tests and Windows Geode build.
+- [ ] Verify the GitHub Actions workflow runs and both jobs pass.
 - [ ] Compile the Geode-dependent UI against the matching SDK.
 - [ ] Build the mod and produce a `.geode` package.
-- [ ] Load it in Geometry Dash 2.2091 and verify every tab.
+- [ ] Load it in Geometry Dash 2.2091 and verify both launch buttons and every tab.
 - [ ] Complete evidence-backed EdiTool 1.5 feature inventory.
 
 ## Phase 1 — Minimal stable Geode core
