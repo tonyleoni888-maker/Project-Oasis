@@ -10,7 +10,7 @@ protected:
     cocos2d::CCLabelBMFont* m_pageDescription = nullptr;
     cocos2d::CCLabelBMFont* m_levelStats = nullptr;
     cocos2d::CCLabelBMFont* m_groupDetail = nullptr;
-    cocos2d::CCMenu* m_navMenu = nullptr;
+    // Fixed seven slots keep button tags aligned with group-page indices.
     std::vector<cocos2d::CCMenuItemLabel*> m_groupSelectButtons;
     std::vector<int> m_groupPageIds;
     cocos2d::CCMenuItemLabel* m_memberPrevButton = nullptr;
