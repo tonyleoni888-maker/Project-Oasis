@@ -3,6 +3,9 @@
 
 #include <Geode/Geode.hpp>
 
+#include <algorithm>
+#include <string>
+
 using namespace geode::prelude;
 
 bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
@@ -60,7 +63,6 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     }
     navMenu->setPosition(ccp(size.width / 2.f, size.height / 2.f));
     m_mainLayer->addChild(navMenu);
-    m_navMenu = navMenu;
 
     constexpr char const* labels[] = {
         "OVERVIEW",
@@ -127,12 +129,18 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
 
     for (int i = 0; i < 7; ++i) {
         auto groupLabel = CCLabelBMFont::create("GROUP", "bigFont.fnt");
-        if (!groupLabel) continue;
+        if (!groupLabel) {
+            m_groupSelectButtons.push_back(nullptr);
+            continue;
+        }
         groupLabel->setScale(0.38f);
         auto groupButton = CCMenuItemLabel::create(
             groupLabel, this, menu_selector(OasisPopup::onSelectPage)
         );
-        if (!groupButton) continue;
+        if (!groupButton) {
+            m_groupSelectButtons.push_back(nullptr);
+            continue;
+        }
         groupButton->setTag(100 + i);
         groupButton->setPosition(ccp(-165.f + static_cast<float>(i % 4) * 110.f,
             -2.f - static_cast<float>(i / 4) * 24.f));
@@ -229,6 +237,7 @@ void OasisPopup::refreshPage(int page) {
         for (std::size_t i = 0; i < m_groupSelectButtons.size(); ++i) {
             auto const visible = i < m_groupPageIds.size();
             auto button = m_groupSelectButtons[i];
+            if (!button) continue;
             button->setVisible(visible);
             if (!visible) continue;
             auto const* group = oasis::findGroup(m_groupSummaries, m_groupPageIds[i]);
@@ -275,7 +284,9 @@ void OasisPopup::refreshPage(int page) {
     if (m_levelStats) m_levelStats->setVisible(true);
     if (m_pageDescription) m_pageDescription->setVisible(true);
     if (m_groupDetail) m_groupDetail->setVisible(false);
-    for (auto button : m_groupSelectButtons) button->setVisible(false);
+    for (auto button : m_groupSelectButtons) {
+        if (button) button->setVisible(false);
+    }
     if (m_groupPrevButton) m_groupPrevButton->setVisible(false);
     if (m_groupNextButton) m_groupNextButton->setVisible(false);
     if (m_memberPrevButton) m_memberPrevButton->setVisible(false);
