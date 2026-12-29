@@ -16,6 +16,9 @@ protected:
     int m_groupedObjectCount = 0;
     int m_groupMembershipCount = 0;
     std::vector<oasis::GroupSummary> m_groupSummaries;
+    cocos2d::CCMenuItemLabel* m_groupPrevButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_groupNextButton = nullptr;
+    int m_groupPage = 0;
 
     bool init(int objectCount, int selectedCount, int triggerCount,
         int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
