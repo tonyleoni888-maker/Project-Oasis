@@ -43,6 +43,12 @@ bool OasisPopup::init() {
         "ART",
         "3D / AI",
     };
+    constexpr char const* ids[] = {
+        "project-oasis-tab-overview",
+        "project-oasis-tab-editor",
+        "project-oasis-tab-art",
+        "project-oasis-tab-pipeline",
+    };
 
     for (int i = 0; i < 4; ++i) {
         auto label = CCLabelBMFont::create(labels[i], "bigFont.fnt");
@@ -51,7 +57,7 @@ bool OasisPopup::init() {
         }
         label->setScale(0.48f);
 
-        auto button = CCMenuItemSpriteExtra::create(
+        auto button = CCMenuItemLabel::create(
             label,
             this,
             menu_selector(OasisPopup::onSelectPage)
@@ -61,7 +67,7 @@ bool OasisPopup::init() {
         }
 
         button->setTag(i);
-        button->setID(("project-oasis-tab-" + std::to_string(i) + "-btn"_spr));
+        button->setID(ids[i]);
         button->setPosition(ccp(57.f + static_cast<float>(i) * 105.f, 24.f));
         navMenu->addChild(button);
     }
