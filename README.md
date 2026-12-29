@@ -4,7 +4,7 @@
 
 Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to preserve and improve the EdiTool 1.5 feature set while adding a broader professional editor toolkit, advanced workflows, 3D/animation pipelines, and optional AI assistance.
 
-> **Current status: early source foundation.** The mod now has a main-menu launch button, an editor launch button and an interactive four-tab control center. The page-content unit tests pass locally. The Geode-dependent source still needs a Windows SDK build and in-game verification; advanced editor features are not yet implemented.
+> **Current status: early source foundation.** The mod now has main-menu and editor launch buttons, an interactive four-tab control center, and a live read-only object-count snapshot when opened from the editor. Page-model and snapshot-formatting tests pass locally. The Geode-dependent source still needs a Windows SDK build and in-game verification; advanced editor features are not yet implemented.
 
 ## Project principles
 
@@ -19,12 +19,13 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 ## Current source
 
 - `src/main.cpp`: main-menu launch button.
-- `src/editor/EditorUIHook.cpp`: editor launch button.
+- `src/editor/EditorUIHook.cpp`: editor launch button and live object-count retrieval.
 - `src/ui/OasisPopup.cpp`: interactive Overview / Editor / Art / 3D & AI control center.
-- `src/ui/OasisPageModel.hpp`: UI page content model with standalone regression tests.
+- `src/ui/OasisPageModel.hpp`: page content and level snapshot formatting.
+- `tests/page_model_test.cpp`: standalone regression tests.
 - `.github/workflows/build.yml`: unit-test and Windows Geode build workflow.
 
-The current control center is a UI foundation only. It deliberately labels planned editor systems as not implemented. See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md).
+The current control center is an early foundation. The object count is read-only; advanced editing systems are still planned and clearly marked as not implemented. See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md).
 
 ## Documentation
 
