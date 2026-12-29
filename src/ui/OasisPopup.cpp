@@ -6,7 +6,8 @@
 using namespace geode::prelude;
 
 bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
-    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount) {
+    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
+    std::vector<oasis::GroupSummary> groupSummaries) {
     if (!Popup::init(430.f, 260.f)) {
         return false;
     }
@@ -17,6 +18,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     m_uniqueGroupCount = uniqueGroupCount;
     m_groupedObjectCount = groupedObjectCount;
     m_groupMembershipCount = groupMembershipCount;
+    m_groupSummaries = std::move(groupSummaries);
     this->setTitle("PROJECT OASIS", "goldFont.fnt", 0.7f, 20.f);
 
     auto const size = m_mainLayer->getContentSize();
@@ -57,15 +59,17 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         "EDITOR",
         "ART",
         "3D / AI",
+        "GROUPS",
     };
     constexpr char const* ids[] = {
         "project-oasis-tab-overview",
         "project-oasis-tab-editor",
         "project-oasis-tab-art",
         "project-oasis-tab-pipeline",
+        "project-oasis-tab-groups",
     };
 
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         auto label = CCLabelBMFont::create(labels[i], "bigFont.fnt");
         if (!label) {
             continue;
@@ -83,7 +87,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
 
         button->setTag(i);
         button->setID(ids[i]);
-        button->setPosition(ccp(-157.5f + static_cast<float>(i) * 105.f, -100.f));
+        button->setPosition(ccp(-160.f + static_cast<float>(i) * 80.f, -100.f));
         navMenu->addChild(button);
     }
 
@@ -103,7 +107,7 @@ void OasisPopup::onSelectPage(CCObject* sender) {
 }
 
 void OasisPopup::refreshPage(int page) {
-    auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
+    if (page == 4) {\n        if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");\n        if (m_pageDescription) {\n            auto report = oasis::formatGroupInspector(m_groupSummaries);\n            m_pageDescription->setString(report.c_str());\n        }\n        return;\n    }\n    auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (m_pageTitle) {
         m_pageTitle->setString(content.title);
     }
@@ -113,10 +117,10 @@ void OasisPopup::refreshPage(int page) {
 }
 
 OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCount,
-    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount) {
+    int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,\n    std::vector<oasis::GroupSummary> groupSummaries) {
     auto ret = new OasisPopup();
     if (ret && ret->init(objectCount, selectedCount, triggerCount,
-        uniqueGroupCount, groupedObjectCount, groupMembershipCount)) {
+        uniqueGroupCount, groupedObjectCount, groupMembershipCount,\n        std::move(groupSummaries))) {
         ret->autorelease();
         return ret;
     }
