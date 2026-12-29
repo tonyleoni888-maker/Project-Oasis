@@ -51,7 +51,7 @@ int main() {
 
     auto fraction = makeLevelSnapshot(3, 1, 1);
     assert(fraction.selectedPercentTenths == 333);
-    assert(formatLevelSnapshot(3, 1, 1) == "LEVEL SNAPSHOT: 3 objects | 1 selected (33.3%) | 1 triggers.");
+    assert(formatLevelSnapshot(3, 1, 1) == "LEVEL SNAPSHOT: 3 objects | 1 selected (33.3%) | 1 trigger.");
 
     auto negativeSelection = makeLevelSnapshot(8, -4, -2);
     assert(negativeSelection.selectedObjects == 0);
