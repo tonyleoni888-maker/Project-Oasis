@@ -31,21 +31,24 @@
 
 **Verification:** Repository metadata confirms the correct repository and all changes target only this repository.
 
-## Task 2 — Verify the Geode 2.2091 baseline and create the first source
+## Task 2 — Geode 2.2091 source foundation and control center
 
-**Implemented files:** `CMakeLists.txt`, `mod.json`, `src/main.cpp`, `about.md`, `changelog.md`.
+**Implemented files:** `CMakeLists.txt`, `mod.json`, `src/main.cpp`, `src/ui/OasisPopup.hpp`, `src/ui/OasisPopup.cpp`, `src/ui/OasisPageModel.hpp`, `about.md`, `changelog.md`.
 
 - [x] Check the official Geode template conventions.
+- [x] Check the Geode v6.1.0 Popup header and use its actual API shape.
 - [x] Set an explicit Geode v6.1.0 / Windows GD 2.2091 manifest target.
-- [x] Create the smallest source-level mod entry point.
-- [x] Add a main-menu button and popup as a smoke-test interaction.
-- [x] Document the local build and smoke-test procedure in `docs/technical/BUILD_AND_TEST.md`.
+- [x] Create the Geode MenuLayer entry point and OASIS launch button.
+- [x] Create an interactive control-center popup with Overview, Editor, Art and 3D / AI tabs.
+- [x] Keep future systems clearly marked as planned rather than implemented.
+- [x] Add standalone page-model regression tests; passed with GCC C++23, strict warnings and pedantic mode.
+- [x] Document the local build and in-game smoke-test procedure.
 - [ ] Verify the user's exact installed Geode version and matching SDK.
-- [ ] Build the mod with the target toolchain.
+- [ ] Compile the Geode-dependent UI against the matching SDK.
 - [ ] Produce and install the `.geode` package.
-- [ ] Verify the mod loads and the button works in Geometry Dash 2.2091.
+- [ ] Verify the mod loads and every tab works in Geometry Dash 2.2091.
 
-**Verification:** Clean build and successful in-game load are demonstrated; source review or compile-only is insufficient.
+**Verification:** Clean build and successful in-game load are demonstrated; source review or a passing pure-logic unit test is insufficient.
 
 ## Task 3 — Inventory EdiTool 1.5 features
 
@@ -68,8 +71,9 @@
 ## Task 5 — Establish CI and quality gates
 
 - [x] Document unit, integration, in-game, performance and regression test expectations.
-- [ ] Add CI for the verified target toolchain.
-- [ ] Add formatting/static checks supported by the selected toolchain.
+- [x] Add GitHub Actions workflow for page-model tests and Windows Geode build.
+- [ ] Verify the workflow runs and both jobs pass on GitHub.
+- [ ] Add further formatting/static checks after the SDK build is stable.
 - [ ] Confirm a clean checkout can run the documented build and CI succeeds on the minimal baseline.
 
 **Verification:** CI passes on the minimal baseline, and the documented local build is reproducible.
