@@ -185,7 +185,7 @@ inline std::string formatGroupInspector(std::vector<GroupSummary> const& groups)
     if (groups.empty()) return "GROUP INSPECTOR: No regular groups found.";
     std::string result = "GROUP INSPECTOR | " + std::to_string(groups.size()) + " groups";
     for (auto const& group : groups) {
-        result += "\\nGROUP " + std::to_string(group.groupId)
+        result += "\nGROUP " + std::to_string(group.groupId)
             + "  |  " + std::to_string(group.objectCount)
             + (group.objectCount == 1 ? " object" : " objects");
     }
