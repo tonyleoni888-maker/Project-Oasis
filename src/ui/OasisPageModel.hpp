@@ -21,26 +21,26 @@ constexpr PageContent getPageContent(OasisPage page) noexcept {
         case OasisPage::Overview:
             return {
                 "OVERVIEW",
-                "The first interactive Project Oasis control center.\\n"
-                "Core foundation is in progress; no full editor tools\\n"
+                "The first interactive Project Oasis control center.\n"
+                "Core foundation is in progress; no full editor tools\n"
                 "are marked complete yet."
             };
         case OasisPage::Editor:
             return {
                 "EDITOR TOOLS",
-                "Search, batch editing, group management and\\n"
+                "Search, batch editing, group management and\n"
                 "trigger diagnostics are planned. Not implemented yet."
             };
         case OasisPage::Art:
             return {
                 "ART STUDIO",
-                "Image Trace, gradients, brush dynamics and\\n"
+                "Image Trace, gradients, brush dynamics and\n"
                 "decoration tools are planned for later phases."
             };
         case OasisPage::Pipeline:
             return {
                 "3D & AI PIPELINE",
-                "Blender exchange, 3D-to-2D projection and\\n"
+                "Blender exchange, 3D-to-2D projection and\n"
                 "optional AI assistance are planned. AI stays optional."
             };
     }
