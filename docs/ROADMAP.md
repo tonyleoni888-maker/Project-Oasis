@@ -18,6 +18,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Count trigger objects using the verified Geometry Dash 2.2091 GameObject binding.
 - [x] Count unique regular group IDs, grouped/ungrouped objects, and regular group memberships from the 2.2091 GameObject group array.
 - [x] Add a read-only Group Inspector tab with deterministic group-ID ordering and per-group object counts.
+- [x] Show up to eight current editor object-slot indices per group, with overflow count; document that these are snapshot positions, not persistent object IDs.
 - [x] Add regression tests for duplicate memberships, invalid group IDs and object indices, and empty group data.
 - [x] Add standalone page-model and snapshot-analysis regression tests; passed with Clang and GCC C++23.
 - [x] Document the official Geode v6.1.0 Popup and EditorUI API assumptions.
