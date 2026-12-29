@@ -21,7 +21,7 @@ bool OasisPopup::init(int objectCount, int selectedCount) {
         return false;
     }
     m_pageTitle->setScale(0.7f);
-    m_pageTitle->setPosition(ccp(size.width / 2.f, size.height - 62.f));
+    m_pageTitle->setPosition(ccp(size.width / 2.f, size.height - 90.f));
     m_mainLayer->addChild(m_pageTitle);
 
     m_pageDescription = CCLabelBMFont::create("", "bigFont.fnt");
