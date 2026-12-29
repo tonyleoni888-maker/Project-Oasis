@@ -3,15 +3,18 @@
 This roadmap is a sequence of verification gates, not a promise that untested features already work. Items move to **Done** only when their acceptance criteria are met.
 
 ## Phase 0 — Foundation and verification
-**Status: In progress**
+**Status: In progress — initial source committed; local build/load gate still open.**
 
 - [x] Create independent public repository.
 - [x] Publish product scope and engineering principles.
 - [x] Define Phase 0 work plan.
-- [ ] Verify Geode SDK and Geometry Dash 2.2091 toolchain.
-- [ ] Build and load a minimal mod in-game.
+- [x] Add initial Geode manifest, CMake project and MenuLayer smoke-test entry point.
+- [x] Document the official Geode template conventions and Windows build procedure.
+- [x] Document architecture, compatibility and quality gates.
+- [ ] Verify the user's installed Geode version and matching SDK/toolchain.
+- [ ] Build the mod and produce a `.geode` package.
+- [ ] Load it in Geometry Dash 2.2091 and verify the launch button.
 - [ ] Complete evidence-backed EdiTool 1.5 feature inventory.
-- [ ] Document architecture, compatibility and quality gates.
 
 ## Phase 1 — Minimal stable Geode core
 **Status: Not started**
