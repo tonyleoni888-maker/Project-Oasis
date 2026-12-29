@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 namespace oasis {
 
 enum class OasisPage {
@@ -44,6 +46,16 @@ constexpr PageContent getPageContent(OasisPage page) noexcept {
     }
 
     return {"UNKNOWN", "This Project Oasis page is not available."};
+}
+
+inline std::string formatLevelSnapshot(int objectCount) {
+    if (objectCount < 0) {
+        return "LEVEL SNAPSHOT: No level is open.";
+    }
+    if (objectCount == 1) {
+        return "LEVEL SNAPSHOT: 1 object in this level.";
+    }
+    return "LEVEL SNAPSHOT: " + std::to_string(objectCount) + " objects in this level.";
 }
 
 } // namespace oasis
