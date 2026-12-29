@@ -11,12 +11,14 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add initial Geode manifest, CMake project and MenuLayer hook.
 - [x] Add OASIS main-menu launch button.
 - [x] Add an EditorUI launch button for opening the control center while editing.
-- [x] Add four interactive control-center tabs: Overview, Editor, Art, 3D / AI.
+- [x] Add five interactive control-center tabs: Overview, Editor, Art, 3D / AI, Groups.
 - [x] Read the open level's total object count.
 - [x] Read the current selected-object count, including single-object selection.
 - [x] Calculate selected/unselected counts and a rounded one-decimal selection percentage with bounds validation.
 - [x] Count trigger objects using the verified Geometry Dash 2.2091 GameObject binding.
 - [x] Count unique regular group IDs, grouped/ungrouped objects, and regular group memberships from the 2.2091 GameObject group array.
+- [x] Add a read-only Group Inspector tab with deterministic group-ID ordering and per-group object counts.
+- [x] Add regression tests for duplicate memberships, invalid group IDs and object indices, and empty group data.
 - [x] Add standalone page-model and snapshot-analysis regression tests; passed with Clang and GCC C++23.
 - [x] Document the official Geode v6.1.0 Popup and EditorUI API assumptions.
 - [x] Add GitHub Actions workflow for page-model tests and Windows Geode build.
