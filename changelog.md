@@ -10,5 +10,6 @@
 - Add read-only trigger-object counting to the editor snapshot using the Geometry Dash 2.2091 GameObject binding.
 - Add regular group analysis: unique group IDs, grouped/ungrouped objects and group membership totals.
 - Show current editor object-slot indices assigned to each regular group (up to eight per group in the report); these indices are diagnostic snapshot positions, not persistent object IDs.
-- Add regression checks for sorted, de-duplicated member slots, exact member-slot report output and overflow formatting.
+- Add reverse lookup from an editor object slot to all regular group IDs assigned to it.
+- Add regression checks for sorted, de-duplicated member slots, reverse lookup, exact member-slot report output and overflow formatting.
 - Add standalone regression tests for page content and snapshot analysis.
