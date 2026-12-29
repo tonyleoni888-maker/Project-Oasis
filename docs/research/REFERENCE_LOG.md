@@ -13,6 +13,7 @@ Use this log to record primary references used to verify EdiTool 1.5 behavior an
 | REF-007 | Geode Popup API (v6.1.0) | https://github.com/geode-sdk/geode/blob/v6.1.0/loader/include/Geode/ui/Popup.hpp | Official tagged SDK header | 2026-12-29 | `geode::Popup`, protected size-based initialization and title API used by OasisPopup | Source checked; compile pending |
 | REF-008 | Geode popup tutorial | https://github.com/geode-sdk/docs/blob/main/tutorials/popup.md | Official documentation | 2026-12-29 | Recommended `Popup` subclass pattern for complex popups | Checked |
 | REF-009 | Official Geode template | https://github.com/geode-sdk/template-mods/tree/main/default | Official project template | 2026-12-29 | CMake C++23 project setup and Geode build action workflow | Checked |
+| REF-010 | Geometry Dash 2.2091 EditorUI bindings | https://github.com/geode-sdk/bindings/tree/main/bindings/2.2091 | Official generated bindings source | 2026-12-29 | `EditorUI::create(LevelEditorLayer*)` calls `init(LevelEditorLayer*)`; used to target the editor hook | Source checked; compile pending |
 
 ## Reference rules
 
