@@ -216,10 +216,6 @@ void OasisPopup::refreshPage(int page) {
         if (m_levelStats) m_levelStats->setVisible(false);
         if (m_pageDescription) m_pageDescription->setVisible(false);
         if (m_groupDetail) m_groupDetail->setVisible(true);
-        if (m_groupPrevButton) m_groupPrevButton->setVisible(true);
-        if (m_groupNextButton) m_groupNextButton->setVisible(true);
-        if (m_memberPrevButton) m_memberPrevButton->setVisible(true);
-        if (m_memberNextButton) m_memberNextButton->setVisible(true);
         if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");
         m_groupPageIds = oasis::groupIdsOnPage(m_groupSummaries, m_groupPage, 7);
         if (!m_groupPageIds.empty()
@@ -244,9 +240,11 @@ void OasisPopup::refreshPage(int page) {
                 ? ccc3(255, 220, 90) : ccc3(255, 255, 255));
         }
         if (m_groupDetail) {
-            auto detail = oasis::formatGroupDetail(
-                m_groupSummaries, m_selectedGroupId, m_memberPage, 12
-            );
+            auto detail = m_groupSummaries.empty()
+                ? std::string("GROUP INSPECTOR | No regular groups found.")
+                : oasis::formatGroupDetail(
+                    m_groupSummaries, m_selectedGroupId, m_memberPage, 12
+                );
             m_groupDetail->setString(detail.c_str());
         }
         auto const groupPageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
@@ -254,10 +252,24 @@ void OasisPopup::refreshPage(int page) {
         auto const memberPageCount = oasis::groupMemberPageCount(
             selected ? selected->objectIndices.size() : 0, 12
         );
-        if (m_groupPrevButton) m_groupPrevButton->setEnabled(m_groupPage > 0);
-        if (m_groupNextButton) m_groupNextButton->setEnabled(m_groupPage + 1 < groupPageCount);
-        if (m_memberPrevButton) m_memberPrevButton->setEnabled(m_memberPage > 0);
-        if (m_memberNextButton) m_memberNextButton->setEnabled(m_memberPage + 1 < memberPageCount);
+        auto const hasMultipleGroupPages = groupPageCount > 1;
+        auto const hasMultipleMemberPages = memberPageCount > 1;
+        if (m_groupPrevButton) {
+            m_groupPrevButton->setVisible(hasMultipleGroupPages);
+            m_groupPrevButton->setEnabled(m_groupPage > 0);
+        }
+        if (m_groupNextButton) {
+            m_groupNextButton->setVisible(hasMultipleGroupPages);
+            m_groupNextButton->setEnabled(m_groupPage + 1 < groupPageCount);
+        }
+        if (m_memberPrevButton) {
+            m_memberPrevButton->setVisible(hasMultipleMemberPages);
+            m_memberPrevButton->setEnabled(m_memberPage > 0);
+        }
+        if (m_memberNextButton) {
+            m_memberNextButton->setVisible(hasMultipleMemberPages);
+            m_memberNextButton->setEnabled(m_memberPage + 1 < memberPageCount);
+        }
         return;
     }
     if (m_levelStats) m_levelStats->setVisible(true);
