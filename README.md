@@ -4,7 +4,7 @@
 
 Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to preserve and improve the EdiTool 1.5 feature set while adding a broader professional editor toolkit, advanced workflows, 3D/animation pipelines, and optional AI assistance.
 
-> **Current status: Phase 0 — foundation and verification.** This repository does not yet contain a tested Geode mod. No editor feature is claimed complete.
+> **Current status: Phase 0 — source foundation committed; local build and in-game verification pending.** The repository contains an initial Geode mod entry point and main-menu smoke-test button. It is not yet a verified working release, and no full editor feature is claimed complete.
 
 ## Project principles
 
@@ -16,6 +16,12 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 - Every advertised feature must be implemented, tested, and documented. No fake controls.
 - Project Oasis is independent. The existing `tonyleoni888-maker/geode-mod` repository is not a base or write target.
 
+## First build
+
+The initial source contains a minimal `MenuLayer` hook and a main-menu button that opens a foundation popup. It exists only to verify that the mod can load and respond to a click.
+
+See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md). The mod must be compiled and tested in the user's Geometry Dash installation before Phase 0 can be marked complete.
+
 ## Documentation
 
 - [Product and technical specification](docs/PROJECT_OASIS_SPEC.md)
@@ -24,6 +30,7 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 - [EdiTool 1.5 feature inventory](docs/research/EDITOOL_1_5_FEATURE_INVENTORY.md)
 - [Reference log](docs/research/REFERENCE_LOG.md)
 - [Geode / GD 2.2091 baseline research](docs/technical/GEODE_BASELINE.md)
+- [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md)
 - [Architecture](docs/architecture/ARCHITECTURE.md)
 - [Compatibility policy](docs/architecture/COMPATIBILITY.md)
 - [Quality gates](docs/QUALITY_GATES.md)
