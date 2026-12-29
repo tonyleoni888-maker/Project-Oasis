@@ -5,13 +5,14 @@
 
 using namespace geode::prelude;
 
-bool OasisPopup::init(int objectCount, int selectedCount) {
+bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount) {
     if (!Popup::init(430.f, 260.f)) {
         return false;
     }
 
     m_objectCount = objectCount;
     m_selectedCount = selectedCount;
+    m_triggerCount = triggerCount;
     this->setTitle("PROJECT OASIS", "goldFont.fnt", 0.7f, 20.f);
 
     auto const size = m_mainLayer->getContentSize();
@@ -83,7 +84,7 @@ bool OasisPopup::init(int objectCount, int selectedCount) {
     }
 
     refreshPage(static_cast<int>(oasis::OasisPage::Overview));
-    auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount);
+    auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount);
     m_levelStats->setString(snapshot.c_str());
     return true;
 }
@@ -106,9 +107,9 @@ void OasisPopup::refreshPage(int page) {
     }
 }
 
-OasisPopup* OasisPopup::create(int objectCount, int selectedCount) {
+OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCount) {
     auto ret = new OasisPopup();
-    if (ret && ret->init(objectCount, selectedCount)) {
+    if (ret && ret->init(objectCount, selectedCount, triggerCount)) {
         ret->autorelease();
         return ret;
     }
