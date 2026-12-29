@@ -11,6 +11,7 @@
 - Add regular group analysis: unique group IDs, grouped/ungrouped objects and group membership totals.
 - Show current editor object-slot indices assigned to each regular group (up to eight per group in the report); these indices are diagnostic snapshot positions, not persistent object IDs.
 - Add reverse lookup from an editor object slot to all regular group IDs assigned to it.
-- Add per-group detail lookup and bounded member pagination (12 entries per page by default), including missing-group and page-boundary handling.
+- Add per-group detail lookup and bounded member pagination (12 entries per page by default), including missing-group, empty-group, zero-page-size fallback and page-boundary handling.
+- Document sorted-input preconditions for binary-search group lookups.
 - Add regression checks for sorted, de-duplicated member slots, reverse lookup, exact member-slot report output and overflow formatting.
 - Add standalone regression tests for page content and snapshot analysis.
