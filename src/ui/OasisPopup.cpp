@@ -150,7 +150,6 @@ void OasisPopup::refreshPage(int page) {
         auto const pageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
         if (m_groupPrevButton) m_groupPrevButton->setEnabled(m_groupPage > 0);
         if (m_groupNextButton) m_groupNextButton->setEnabled(m_groupPage + 1 < pageCount);
-        }
         return;
     }
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
