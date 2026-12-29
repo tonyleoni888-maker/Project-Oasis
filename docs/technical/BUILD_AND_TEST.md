@@ -54,13 +54,15 @@ Expected output: no assertion failures and exit code 0. The test covers all four
 - [ ] The main menu displays the OASIS launch button.
 - [ ] Clicking it opens the Project Oasis control center.
 - [ ] Overview, Editor, Art and 3D / AI tabs each change the displayed page.
-- [ ] Closing the popup returns control to the main menu.
+- [ ] Opening a level in the editor displays the OASIS editor launch button.
+- [ ] Clicking the editor button opens the same control center.
+- [ ] Closing either popup returns control to the game/editor.
 - [ ] Restarting the game still loads the mod.
 - [ ] No new crash log or repeated error appears.
 
 ## Current verification status
 
-**Partially verified.** The page-content model test was compiled and passed with GCC using C++23, strict warnings and pedantic mode. The Geode-dependent popup and menu hook have been committed but have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced in the user's Windows environment. Do not mark the Geode build gate complete until those checks pass.
+**Partially verified.** The page-content model test was compiled and passed with GCC using C++23, strict warnings and pedantic mode. The Geode-dependent popup, main-menu hook and EditorUI hook have been committed but have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced in the user's Windows environment. Do not mark the Geode build gate complete until those checks pass.
 
 ## Troubleshooting
 
