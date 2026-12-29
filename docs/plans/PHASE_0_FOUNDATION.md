@@ -27,22 +27,25 @@
 - [x] Confirm default branch and write permissions.
 - [x] Confirm the repository is independent of `geode-mod`.
 - [x] Add initial product documentation and roadmap.
-- [ ] Add license and contribution guidance after final review.
+- [x] Add MIT license and contribution guidance.
 
 **Verification:** Repository metadata confirms the correct repository and all changes target only this repository.
 
-## Task 2 — Verify the Geode 2.2091 baseline
+## Task 2 — Verify the Geode 2.2091 baseline and create the first source
 
-**Planned files:** `docs/technical/GEODE_BASELINE.md`, minimal Geode manifest and source files after checking the current official template.
+**Implemented files:** `CMakeLists.txt`, `mod.json`, `src/main.cpp`, `about.md`, `changelog.md`.
 
-- [ ] Record exact Geometry Dash version, Geode SDK release, compiler and CMake versions.
-- [ ] Check current official Geode template conventions and compatibility declarations.
-- [ ] Create the smallest valid Geode mod.
-- [ ] Build it with the documented toolchain.
-- [ ] Install and load it in Geometry Dash 2.2091.
-- [ ] Record observed logs and compatibility limitations.
+- [x] Check the official Geode template conventions.
+- [x] Set an explicit Geode v6.1.0 / Windows GD 2.2091 manifest target.
+- [x] Create the smallest source-level mod entry point.
+- [x] Add a main-menu button and popup as a smoke-test interaction.
+- [x] Document the local build and smoke-test procedure in `docs/technical/BUILD_AND_TEST.md`.
+- [ ] Verify the user's exact installed Geode version and matching SDK.
+- [ ] Build the mod with the target toolchain.
+- [ ] Produce and install the `.geode` package.
+- [ ] Verify the mod loads and the button works in Geometry Dash 2.2091.
 
-**Verification:** Clean build and successful in-game load are demonstrated; compile-only is insufficient.
+**Verification:** Clean build and successful in-game load are demonstrated; source review or compile-only is insufficient.
 
 ## Task 3 — Inventory EdiTool 1.5 features
 
@@ -57,21 +60,19 @@
 
 ## Task 4 — Define module boundaries and compatibility policy
 
-- [ ] Define Core, UI, editor integration, search/inspector, trigger/group systems, art tools, 3D/animation, AI, assets, project management and companion boundaries.
-- [ ] Define internal interfaces only where the first implementation needs them.
-- [ ] Document platform/version support policy and capability detection.
-- [ ] Document 3D-to-2D export constraints.
+- [x] Define initial module boundaries and compatibility constraints in the architecture docs.
+- [x] Document platform/version support policy and 3D-to-2D export constraints.
 
 **Verification:** Architecture responsibilities are consistent and do not promise unsupported platforms or native 3D gameplay in Geometry Dash.
 
 ## Task 5 — Establish CI and quality gates
 
+- [x] Document unit, integration, in-game, performance and regression test expectations.
 - [ ] Add CI for the verified target toolchain.
 - [ ] Add formatting/static checks supported by the selected toolchain.
-- [ ] Document unit, integration, in-game, performance and regression test expectations.
-- [ ] Require passing checks before features are marked complete.
+- [ ] Confirm a clean checkout can run the documented build and CI succeeds on the minimal baseline.
 
-**Verification:** A clean checkout can run the documented build and CI succeeds on the minimal baseline.
+**Verification:** CI passes on the minimal baseline, and the documented local build is reproducible.
 
 ## Task 6 — Phase 0 review gate
 
