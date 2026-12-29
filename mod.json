@@ -1,0 +1,11 @@
+{
+  "geode": "v6.1.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "id": "elizium.project-oasis",
+  "name": "Project Oasis",
+  "version": "v0.1.0",
+  "developer": "Elizium",
+  "description": "A modular, performance-focused Geometry Dash editor extension."
+}
