@@ -4,7 +4,7 @@
 
 Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to preserve and improve the EdiTool 1.5 feature set while adding a broader professional editor toolkit, advanced workflows, 3D/animation pipelines, and optional AI assistance.
 
-> **Current status: early source foundation.** The mod now has main-menu and editor launch buttons, an interactive four-tab control center, and an on-open read-only editor snapshot showing total objects and selected objects. Page-model and snapshot-formatting tests pass locally. The Geode-dependent source still needs a Windows SDK build and in-game verification; advanced editor features are not yet implemented.
+> **Current status: early source foundation.** The mod now has main-menu and editor launch buttons, an interactive four-tab control center, and an on-open read-only editor snapshot showing total objects, selected objects, and the selected share as a percentage. Page-model and snapshot-analysis tests pass locally. The Geode-dependent source still needs a Windows SDK build and in-game verification; advanced editor features are not yet implemented.
 
 ## Project principles
 
@@ -21,11 +21,11 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 - `src/main.cpp`: main-menu launch button.
 - `src/editor/EditorUIHook.cpp`: editor launch button and object/selection count retrieval.
 - `src/ui/OasisPopup.cpp`: interactive Overview / Editor / Art / 3D & AI control center.
-- `src/ui/OasisPageModel.hpp`: page content and level snapshot formatting.
+- `src/ui/OasisPageModel.hpp`: page content, validated level snapshot analysis, and percentage formatting.
 - `tests/page_model_test.cpp`: standalone regression tests.
 - `.github/workflows/build.yml`: unit-test and Windows Geode build workflow.
 
-The current control center is an early foundation. The object and selection counts are a read-only snapshot captured when the popup opens; they do not update while it remains open. Advanced editing systems are still planned and clearly marked as not implemented. See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md).
+The current control center is an early foundation. The object and selection counts are a read-only snapshot captured when the popup opens; they do not update while it remains open. Selection values are clamped to valid bounds before the percentage is calculated. Advanced editing systems are still planned and clearly marked as not implemented. See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md).
 
 ## Documentation
 
