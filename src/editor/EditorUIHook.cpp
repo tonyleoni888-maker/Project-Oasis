@@ -8,10 +8,13 @@
 using namespace geode::prelude;
 
 class $modify(ProjectOasisEditorUI, EditorUI) {
+    LevelEditorLayer* m_oasisEditorLayer = nullptr;
+
     bool init(LevelEditorLayer* editorLayer) {
         if (!EditorUI::init(editorLayer)) {
             return false;
         }
+        m_oasisEditorLayer = editorLayer;
 
         auto buttonSprite = ButtonSprite::create(
             "OASIS",
@@ -56,7 +59,9 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
     }
 
     void onOasisButton(CCObject*) {
-        auto popup = OasisPopup::create();
+        auto objects = m_oasisEditorLayer ? m_oasisEditorLayer->getAllObjects() : nullptr;
+        auto const objectCount = objects ? objects->count() : -1;
+        auto popup = OasisPopup::create(objectCount);
         if (!popup) {
             FLAlertLayer::create(
                 "Project Oasis",
