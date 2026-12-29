@@ -189,6 +189,7 @@ inline int groupInspectorPageCount(std::size_t groupCount, std::size_t pageSize)
     return static_cast<int>((groupCount + pageSize - 1) / pageSize);
 }
 
+// Requires each GroupSummary::objectIndices list to be sorted, as returned by analyzeGroups().
 inline std::vector<int> groupsForObject(
     std::vector<GroupSummary> const& groups,
     int objectIndex
@@ -219,6 +220,7 @@ inline std::string formatObjectGroupMembership(
     return result;
 }
 
+// Requires groups sorted by groupId, as returned by analyzeGroups().
 inline GroupSummary const* findGroup(
     std::vector<GroupSummary> const& groups,
     int groupId
