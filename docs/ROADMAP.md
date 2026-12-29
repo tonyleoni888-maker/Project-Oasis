@@ -3,7 +3,7 @@
 This roadmap is a sequence of verification gates, not a promise that untested features already work. Items move to **Done** only when their acceptance criteria are met.
 
 ## Phase 0 — Foundation and verification
-**Status: In progress — editor entry point, interactive control center and validated read-only object/selection/trigger snapshot committed; local Geode build/load gate still open.**
+**Status: In progress — editor entry point, interactive control center and validated read-only object/selection/trigger/regular-group snapshot committed; local Geode build/load gate still open.**
 
 - [x] Create independent public repository.
 - [x] Publish product scope and engineering principles.
@@ -16,6 +16,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Read the current selected-object count, including single-object selection.
 - [x] Calculate selected/unselected counts and a rounded one-decimal selection percentage with bounds validation.
 - [x] Count trigger objects using the verified Geometry Dash 2.2091 GameObject binding.
+- [x] Count unique regular group IDs, grouped/ungrouped objects, and regular group memberships from the 2.2091 GameObject group array.
 - [x] Add standalone page-model and snapshot-analysis regression tests; passed with Clang and GCC C++23.
 - [x] Document the official Geode v6.1.0 Popup and EditorUI API assumptions.
 - [x] Add GitHub Actions workflow for page-model tests and Windows Geode build.
