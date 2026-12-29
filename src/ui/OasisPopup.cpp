@@ -34,7 +34,7 @@ bool OasisPopup::init() {
     if (!navMenu) {
         return false;
     }
-    navMenu->setPosition(CCPointZero);
+    navMenu->setPosition(ccp(0.f, 0.f));
     m_mainLayer->addChild(navMenu);
 
     constexpr char const* labels[] = {
