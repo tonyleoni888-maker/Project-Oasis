@@ -52,29 +52,43 @@ struct LevelSnapshot {
     int totalObjects;
     int selectedObjects;
     int unselectedObjects;
+    int triggerObjects;
+    int nonTriggerObjects;
     int selectedPercentTenths;
 };
 
-inline LevelSnapshot makeLevelSnapshot(int objectCount, int selectedCount) noexcept {
+inline LevelSnapshot makeLevelSnapshot(
+    int objectCount,
+    int selectedCount,
+    int triggerCount = 0
+) noexcept {
     if (objectCount < 0) {
-        return {-1, 0, 0, 0};
+        return {-1, 0, 0, 0, 0, 0};
     }
 
     auto const selected = selectedCount < 0
         ? 0
         : (selectedCount > objectCount ? objectCount : selectedCount);
+    auto const triggers = triggerCount < 0
+        ? 0
+        : (triggerCount > objectCount ? objectCount : triggerCount);
     auto const unselected = objectCount - selected;
+    auto const nonTriggers = objectCount - triggers;
     auto const percentTenths = objectCount == 0
         ? 0
         : static_cast<int>(
             (static_cast<long long>(selected) * 1000LL + objectCount / 2) / objectCount
         );
 
-    return {objectCount, selected, unselected, percentTenths};
+    return {objectCount, selected, unselected, triggers, nonTriggers, percentTenths};
 }
 
-inline std::string formatLevelSnapshot(int objectCount, int selectedCount) {
-    auto const snapshot = makeLevelSnapshot(objectCount, selectedCount);
+inline std::string formatLevelSnapshot(
+    int objectCount,
+    int selectedCount,
+    int triggerCount = 0
+) {
+    auto const snapshot = makeLevelSnapshot(objectCount, selectedCount, triggerCount);
     if (snapshot.totalObjects < 0) {
         return "LEVEL SNAPSHOT: No level is open.";
     }
@@ -85,7 +99,8 @@ inline std::string formatLevelSnapshot(int objectCount, int selectedCount) {
 
     return "LEVEL SNAPSHOT: " + std::to_string(snapshot.totalObjects) + objectLabel
         + " | " + std::to_string(snapshot.selectedObjects) + " selected ("
-        + std::to_string(percentWhole) + "." + std::to_string(percentDecimal) + "%).";
+        + std::to_string(percentWhole) + "." + std::to_string(percentDecimal) + "%)"
+        + " | " + std::to_string(snapshot.triggerObjects) + " triggers.";
 }
 
 } // namespace oasis
