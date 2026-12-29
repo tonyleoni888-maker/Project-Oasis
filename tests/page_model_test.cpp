@@ -45,6 +45,13 @@ int main() {
     assert((groupDetails[0].objectIndices == std::vector<int>{2, 4}));
     assert(groupDetails[1].groupId == 12 && groupDetails[1].objectCount == 2);
     assert((groupDetails[1].objectIndices == std::vector<int>{1, 4}));
+    assert((groupsForObject(groupDetails, 4) == std::vector<int>{7, 12}));
+    assert((groupsForObject(groupDetails, 2) == std::vector<int>{7}));
+    assert(groupsForObject(groupDetails, 99).empty());
+    assert(groupsForObject(groupDetails, -1).empty());
+    assert(formatObjectGroupMembership(groupDetails, 4) == "OBJECT SLOT 4 | GROUPS: 7, 12");
+    assert(formatObjectGroupMembership(groupDetails, 99) == "OBJECT SLOT 99 | GROUPS: none");
+    assert(formatObjectGroupMembership(groupDetails, -1) == "OBJECT SLOT: Invalid index.");
     auto groupReport = formatGroupInspector(groupDetails);
     assert(groupReport.find("GROUP 7  |  2 objects") != std::string::npos);
     assert(groupReport.find("GROUP 12  |  2 objects") != std::string::npos);
