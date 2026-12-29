@@ -2,12 +2,18 @@
 
 **The Ultimate Geometry Dash Editor Extension — Beyond the Editor.**
 
-Project Oasis is an independent Geode mod intended to preserve and expand the workflow capabilities of EdiTool 1.5.
+Project Oasis is an independent, feature-expanded successor to EdiTool 1.5. The goal is to preserve and improve the EdiTool workflow while building a broader professional editor toolkit.
 
-This is an early foundation build. The current launch button is a smoke-test entry point, not the finished editor interface. Features will only be announced as complete after implementation and testing in Geometry Dash.
+## Current build
 
-## Current target
+This early development build contains an interactive four-tab control center (Overview, Editor, Art, and 3D / AI). It is a UI foundation only. The advanced editing systems listed in the roadmap are not yet implemented.
 
-- Geometry Dash 2.2091
-- Geode v6.1.0
-- Windows first
+Project Oasis targets Geometry Dash 2.2091 on Windows first. Additional platforms will be enabled only after their toolchains and in-game behavior are verified.
+
+## Principles
+
+- Stability and performance are equal priorities.
+- Editing features must be real and tested; no fake controls.
+- AI is optional and must not be required for core editing.
+- 3D scenes must be projected or baked into Geometry Dash-compatible 2D content.
+- Project Oasis is independent and does not include proprietary EdiTool source code.
