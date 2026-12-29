@@ -2,6 +2,7 @@
 
 #include <Geode/Geode.hpp>
 #include <Geode/ui/Popup.hpp>
+#include "OasisPageModel.hpp"
 
 class OasisPopup final : public geode::Popup {
 protected:
@@ -14,13 +15,16 @@ protected:
     int m_uniqueGroupCount = 0;
     int m_groupedObjectCount = 0;
     int m_groupMembershipCount = 0;
+    std::vector<oasis::GroupSummary> m_groupSummaries;
 
     bool init(int objectCount, int selectedCount, int triggerCount,
-        int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount);
+        int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
+        std::vector<oasis::GroupSummary> groupSummaries);
     void onSelectPage(cocos2d::CCObject* sender);
     void refreshPage(int page);
 
 public:
     static OasisPopup* create(int objectCount = -1, int selectedCount = 0, int triggerCount = 0,
-        int uniqueGroupCount = 0, int groupedObjectCount = 0, int groupMembershipCount = 0);
+        int uniqueGroupCount = 0, int groupedObjectCount = 0, int groupMembershipCount = 0,
+        std::vector<oasis::GroupSummary> groupSummaries = {});
 };
