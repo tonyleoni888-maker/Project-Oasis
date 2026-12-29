@@ -6,7 +6,7 @@ Project Oasis is an independent, feature-expanded successor to EdiTool 1.5. The 
 
 ## Current build
 
-This early development build contains an interactive four-tab control center (Overview, Editor, Art, and 3D / AI). It is a UI foundation only. The advanced editing systems listed in the roadmap are not yet implemented.
+This early development build contains an interactive four-tab control center (Overview, Editor, Art, and 3D / AI). When opened from the editor, it displays a read-only snapshot of total and selected object counts captured at the time the popup opens. These are foundation features only; the advanced editing systems listed in the roadmap are not yet implemented.
 
 Project Oasis targets Geometry Dash 2.2091 on Windows first. Additional platforms will be enabled only after their toolchains and in-game behavior are verified.
 
