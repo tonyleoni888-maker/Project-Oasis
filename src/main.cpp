@@ -1,6 +1,8 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 
+#include "ui/OasisPopup.hpp"
+
 using namespace geode::prelude;
 
 class $modify(ProjectOasisMenuLayer, MenuLayer) {
@@ -15,18 +17,18 @@ class $modify(ProjectOasisMenuLayer, MenuLayer) {
             return true;
         }
 
-        auto sprite = CCSprite::createWithSpriteFrameName("GJ_likeBtn_001.png");
-        if (!sprite) {
-            log::warn("Project Oasis: launch button sprite is unavailable.");
+        auto label = CCLabelBMFont::create("OASIS", "goldFont.fnt");
+        if (!label) {
+            log::warn("Project Oasis: launch label could not be created.");
             return true;
         }
+        label->setScale(0.55f);
 
-        auto button = CCMenuItemSpriteExtra::create(
-            sprite,
+        auto button = CCMenuItemLabel::create(
+            label,
             this,
             menu_selector(ProjectOasisMenuLayer::onOasisButton)
         );
-
         if (!button) {
             log::warn("Project Oasis: could not create the launch button.");
             return true;
@@ -36,15 +38,21 @@ class $modify(ProjectOasisMenuLayer, MenuLayer) {
         menu->addChild(button);
         menu->updateLayout();
 
-        log::info("Project Oasis foundation initialized.");
+        log::info("Project Oasis control-center button initialized.");
         return true;
     }
 
     void onOasisButton(CCObject*) {
-        FLAlertLayer::create(
-            "Project Oasis",
-            "The foundation build is running. Editor systems will be added in tested phases.",
-            "OK"
-        )->show();
+        auto popup = OasisPopup::create();
+        if (!popup) {
+            FLAlertLayer::create(
+                "Project Oasis",
+                "The control center could not be initialized. Check the Geode log for details.",
+                "OK"
+            )->show();
+            return;
+        }
+
+        popup->show();
     }
 };
