@@ -43,7 +43,7 @@ clang++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/page_model_test.cpp -o 
 .\\build\\page_model_test.exe
 ```
 
-Expected result: exit code 0 with no assertion failures. Tests cover all four page definitions, honest planned-feature status text, no-level and empty-level handling, singular/plural object labels, selection percentages, rounding, and clamping of negative or excessive selection counts.
+Expected result: exit code 0 with no assertion failures. Tests cover all four page definitions, honest planned-feature status text, no-level and empty-level handling, singular/plural labels, selection percentages, rounding, trigger counts, and clamping of negative or excessive selection/trigger counts.
 
 ## In-game smoke-test checklist
 
@@ -59,6 +59,7 @@ Expected result: exit code 0 with no assertion failures. Tests cover all four pa
 - [ ] The popup's on-open snapshot reports the current level's total object count.
 - [ ] The popup's on-open snapshot reports the current selection count, including a single selected object.
 - [ ] The selected percentage is correct for empty, partially selected and fully selected levels.
+- [ ] The trigger count matches the number of trigger objects in the level.
 - [ ] Close and reopen the popup after selecting/deselecting objects; the snapshot should reflect the new state.
 - [ ] Closing either popup returns control to the game/editor.
 - [ ] Restarting the game still loads the mod.
@@ -66,7 +67,7 @@ Expected result: exit code 0 with no assertion failures. Tests cover all four pa
 
 ## Current verification status
 
-**Partially verified.** Page definitions and snapshot analysis were compiled and passed with both Clang and GCC using C++23, strict warnings and pedantic mode. The tests cover selected/unselected counts, one-decimal percentage rounding and invalid selection bounds. The Geode-dependent popup, main-menu hook and EditorUI hook have been committed but have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced in the user's Windows environment. Do not mark the Geode build gate complete until those checks pass.
+**Partially verified.** Page definitions and snapshot analysis were compiled and passed with both Clang and GCC using C++23, strict warnings and pedantic mode. The tests cover selected/unselected counts, one-decimal percentage rounding, trigger counts and invalid input bounds. The editor hook now uses the 2.2091 binding declarations for `LevelEditorLayer::getAllObjects()` and `GameObject::isTrigger()`; this API-level source check does not replace a real Geode SDK compile. The Geode-dependent popup, main-menu hook and EditorUI hook have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced. Do not mark the Geode build gate complete until those checks pass.
 
 ## Troubleshooting
 
