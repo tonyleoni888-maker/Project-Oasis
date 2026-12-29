@@ -14,5 +14,6 @@
 - Add per-group detail lookup and bounded member pagination (12 entries per page by default), including missing-group, empty-group, zero-page-size fallback and page-boundary handling.
 - Document sorted-input preconditions for binary-search group lookups.
 - Add group IDs for each inspector page and validated group selection that resets the member page only after a valid selection.
+- Wire clickable group selectors, selected-group member detail and member-page navigation into the popup UI (Geode build and in-game layout verification still pending).
 - Add regression checks for sorted, de-duplicated member slots, reverse lookup, exact member-slot report output and overflow formatting.
 - Add standalone regression tests for page content and snapshot analysis.
