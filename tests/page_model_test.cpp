@@ -38,7 +38,7 @@ int main() {
     assert(one.selectedPercentTenths == 1000);
     assert(one.triggerObjects == 1);
     assert(one.nonTriggerObjects == 0);
-    assert(formatLevelSnapshot(1, 1, 1) == "LEVEL SNAPSHOT: 1 object | 1 selected (100.0%) | 1 triggers.");
+    assert(formatLevelSnapshot(1, 1, 1) == "LEVEL SNAPSHOT: 1 object | 1 selected (100.0%) | 1 trigger.");
 
     auto typical = makeLevelSnapshot(127, 3, 18);
     assert(typical.totalObjects == 127);
