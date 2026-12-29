@@ -48,14 +48,14 @@ constexpr PageContent getPageContent(OasisPage page) noexcept {
     return {"UNKNOWN", "This Project Oasis page is not available."};
 }
 
-inline std::string formatLevelSnapshot(int objectCount) {
+inline std::string formatLevelSnapshot(int objectCount, int selectedCount) {
     if (objectCount < 0) {
         return "LEVEL SNAPSHOT: No level is open.";
     }
-    if (objectCount == 1) {
-        return "LEVEL SNAPSHOT: 1 object in this level.";
-    }
-    return "LEVEL SNAPSHOT: " + std::to_string(objectCount) + " objects in this level.";
+
+    auto const objectLabel = objectCount == 1 ? " object" : " objects";
+    return "LEVEL SNAPSHOT: " + std::to_string(objectCount) + objectLabel
+        + " | " + std::to_string(selectedCount < 0 ? 0 : selectedCount) + " selected.";
 }
 
 } // namespace oasis
