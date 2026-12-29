@@ -25,7 +25,7 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 - `tests/page_model_test.cpp`: standalone regression tests.
 - `.github/workflows/build.yml`: unit-test and Windows Geode build workflow.
 
-The current control center is an early foundation. Counts are a read-only snapshot captured when the popup opens; they do not update while it remains open. The Groups tab lists regular group IDs and the number of objects assigned to each, sorted by group ID. Duplicate object/group pairs and invalid IDs are excluded from the detailed list. Group statistics cover regular object groups stored in Geometry Dash 2.2091's `m_groups` array; they do not yet include color groups, opacity groups, or advanced parent/child relationship diagnostics. Group slots are read with a maximum of ten entries per object, matching the binding's fixed-size array. See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md).
+The current control center is an early foundation. Counts are a read-only snapshot captured when the popup opens; they do not update while it remains open. The Groups tab lists regular group IDs and the number of objects assigned to each, sorted by group ID, with seven groups per page and previous/next navigation. Duplicate object/group pairs and invalid IDs are excluded from the detailed list. Group statistics cover regular object groups stored in Geometry Dash 2.2091's `m_groups` array; they do not yet include color groups, opacity groups, or advanced parent/child relationship diagnostics. Group slots are read with a maximum of ten entries per object, matching the binding's fixed-size array. See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md).
 
 ## Documentation
 
