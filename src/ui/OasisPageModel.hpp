@@ -205,9 +205,20 @@ inline std::string formatGroupInspector(
         + "/" + std::to_string(pageCount);
     for (auto index = start; index < end; ++index) {
         auto const& group = groups[index];
-        result += "\nGROUP " + std::to_string(group.groupId)
+        result += "\\nGROUP " + std::to_string(group.groupId)
             + "  |  " + std::to_string(group.objectCount)
-            + (group.objectCount == 1 ? " object" : " objects");
+            + (group.objectCount == 1 ? " object" : " objects")
+            + "  |  editor slots: ";
+        constexpr std::size_t visibleSlots = 8;
+        auto const shown = std::min(group.objectIndices.size(), visibleSlots);
+        for (std::size_t slot = 0; slot < shown; ++slot) {
+            if (slot != 0) result += ", ";
+            result += std::to_string(group.objectIndices[slot]);
+        }
+        if (group.objectIndices.size() > visibleSlots) {
+            result += " +" + std::to_string(group.objectIndices.size() - visibleSlots)
+                + " more";
+        }
     }
     return result;
 }
