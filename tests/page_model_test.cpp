@@ -36,6 +36,18 @@ int main() {
     assert(report.find("UNGROUPED: 36") != std::string::npos);
     assert(report.find("MEMBERSHIPS: 116") != std::string::npos);
 
+    auto groupDetails = analyzeGroups({
+        {4, 12}, {2, 7}, {1, 12}, {4, 7}, {4, 12},
+        {-1, 8}, {3, 0}, {5, -2}, {2, 7}
+    });
+    assert(groupDetails.size() == 2);
+    assert(groupDetails[0].groupId == 7 && groupDetails[0].objectCount == 2);
+    assert(groupDetails[1].groupId == 12 && groupDetails[1].objectCount == 2);
+    auto groupReport = formatGroupInspector(groupDetails);
+    assert(groupReport.find("GROUP 7  |  2 objects") != std::string::npos);
+    assert(groupReport.find("GROUP 12  |  2 objects") != std::string::npos);
+    assert(formatGroupInspector({}) == "GROUP INSPECTOR: No regular groups found.");
+
     auto negative = makeLevelSnapshot(8, -4, -2, -3, -9, -5);
     assert(negative.selectedObjects == 0 && negative.triggerObjects == 0);
     assert(negative.uniqueGroups == 0 && negative.groupedObjects == 0);
