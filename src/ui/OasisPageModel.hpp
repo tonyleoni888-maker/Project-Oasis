@@ -143,6 +143,8 @@ struct GroupAssignment {
 struct GroupSummary {
     int groupId;
     int objectCount;
+    // Indices refer to the current getAllObjects() snapshot, not persistent GD IDs.
+    std::vector<int> objectIndices;
 };
 
 // Produces a deterministic, de-duplicated view of regular group membership.
@@ -173,9 +175,10 @@ inline std::vector<GroupSummary> analyzeGroups(
     std::vector<GroupSummary> result;
     for (auto const& assignment : assignments) {
         if (result.empty() || result.back().groupId != assignment.groupId) {
-            result.push_back({assignment.groupId, 1});
+            result.push_back({assignment.groupId, 1, {assignment.objectIndex}});
         } else {
             ++result.back().objectCount;
+            result.back().objectIndices.push_back(assignment.objectIndex);
         }
     }
     return result;
