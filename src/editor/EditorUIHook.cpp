@@ -61,7 +61,9 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
     void onOasisButton(CCObject*) {
         auto objects = m_oasisEditorLayer ? m_oasisEditorLayer->getAllObjects() : nullptr;
         auto const objectCount = objects ? objects->count() : -1;
-        auto popup = OasisPopup::create(objectCount);
+        auto selectedObjects = getSelectedObjects();
+        auto const selectedCount = m_selectedObject ? 1 : (selectedObjects ? selectedObjects->count() : 0);
+        auto popup = OasisPopup::create(objectCount, selectedCount);
         if (!popup) {
             FLAlertLayer::create(
                 "Project Oasis",
