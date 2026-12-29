@@ -1,6 +1,9 @@
 #pragma once
 
+#include <algorithm>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace oasis {
 
@@ -129,6 +132,64 @@ inline std::string formatLevelSnapshot(
         + " | GROUPED: " + std::to_string(snapshot.groupedObjects)
         + " | UNGROUPED: " + std::to_string(snapshot.ungroupedObjects)
         + " | MEMBERSHIPS: " + std::to_string(snapshot.groupMemberships);
+}
+
+
+struct GroupAssignment {
+    int objectIndex;
+    int groupId;
+};
+
+struct GroupSummary {
+    int groupId;
+    int objectCount;
+};
+
+// Produces a deterministic, de-duplicated view of regular group membership.
+// Invalid object indices and non-positive group IDs are ignored.
+inline std::vector<GroupSummary> analyzeGroups(
+    std::vector<GroupAssignment> assignments
+) {
+    assignments.erase(
+        std::remove_if(assignments.begin(), assignments.end(),
+            [](GroupAssignment const& item) {
+                return item.objectIndex < 0 || item.groupId <= 0;
+            }),
+        assignments.end()
+    );
+    std::sort(assignments.begin(), assignments.end(),
+        [](GroupAssignment const& a, GroupAssignment const& b) {
+            if (a.groupId != b.groupId) return a.groupId < b.groupId;
+            return a.objectIndex < b.objectIndex;
+        });
+    assignments.erase(
+        std::unique(assignments.begin(), assignments.end(),
+            [](GroupAssignment const& a, GroupAssignment const& b) {
+                return a.groupId == b.groupId && a.objectIndex == b.objectIndex;
+            }),
+        assignments.end()
+    );
+
+    std::vector<GroupSummary> result;
+    for (auto const& assignment : assignments) {
+        if (result.empty() || result.back().groupId != assignment.groupId) {
+            result.push_back({assignment.groupId, 1});
+        } else {
+            ++result.back().objectCount;
+        }
+    }
+    return result;
+}
+
+inline std::string formatGroupInspector(std::vector<GroupSummary> const& groups) {
+    if (groups.empty()) return "GROUP INSPECTOR: No regular groups found.";
+    std::string result = "GROUP INSPECTOR | " + std::to_string(groups.size()) + " groups";
+    for (auto const& group : groups) {
+        result += "\\nGROUP " + std::to_string(group.groupId)
+            + "  |  " + std::to_string(group.objectCount)
+            + (group.objectCount == 1 ? " object" : " objects");
+    }
+    return result;
 }
 
 } // namespace oasis
