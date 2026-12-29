@@ -51,6 +51,14 @@ int main() {
     assert(groupReport.find("editor slots: 2, 4") != std::string::npos);
     assert(groupReport.find("editor slots: 1, 4") != std::string::npos);
     assert(groupReport.find('\n') != std::string::npos);
+    auto manyMembers = analyzeGroups({
+        {9, 44}, {2, 44}, {7, 44}, {1, 44}, {8, 44},
+        {3, 44}, {6, 44}, {4, 44}, {5, 44}, {10, 44}
+    });
+    assert(manyMembers.size() == 1);
+    assert(manyMembers[0].objectCount == 10);
+    auto overflowReport = formatGroupInspector(manyMembers);
+    assert(overflowReport.find("editor slots: 1, 2, 3, 4, 5, 6, 7, 8 +2 more") != std::string::npos);
     assert(formatGroupInspector({}) == "GROUP INSPECTOR: No regular groups found.");
     std::vector<GroupSummary> manyGroups;
     for (int id = 1; id <= 16; ++id) manyGroups.push_back({id, id + 1, {}});
