@@ -61,6 +61,11 @@ int main() {
     assert(formatGroupDetail(groupDetails, 7) ==
         "GROUP 7 | 2 members | PAGE 1/1 | editor slots: 2, 4");
     assert(formatGroupDetail(groupDetails, 999) == "GROUP DETAIL: Group not found.");
+    assert(formatGroupDetail(groupDetails, 7, 0, 0) ==
+        "GROUP 7 | 2 members | PAGE 1/1 | editor slots: 2, 4");
+    std::vector<GroupSummary> emptyMembers{{88, 0, {}}};
+    assert(formatGroupDetail(emptyMembers, 88) == "GROUP 88 | No members.");
+    assert(groupMemberPageCount(1, 0) == 1);
     std::vector<GroupSummary> largeGroup{{44, 25, {}}};
     for (int slot = 0; slot < 25; ++slot) {
         largeGroup[0].objectIndices.push_back(slot * 2);
