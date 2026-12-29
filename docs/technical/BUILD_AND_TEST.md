@@ -56,9 +56,9 @@ Expected result: exit code 0 with no assertion failures. Tests cover all four pa
 - [ ] Overview, Editor, Art and 3D / AI tabs each change the displayed page.
 - [ ] Opening a level in the editor displays the OASIS editor launch button.
 - [ ] Clicking the editor button opens the same control center.
-- [ ] The control center reports the current level's total object count.
-- [ ] The control center reports the current selection count (including a single selected object).
-- [ ] Both counts match the editor's actual state after selecting and deselecting objects.
+- [ ] The popup's on-open snapshot reports the current level's total object count.
+- [ ] The popup's on-open snapshot reports the current selection count, including a single selected object.
+- [ ] Close and reopen the popup after selecting/deselecting objects; the snapshot should reflect the new state.
 - [ ] Closing either popup returns control to the game/editor.
 - [ ] Restarting the game still loads the mod.
 - [ ] No new crash log or repeated error appears.
