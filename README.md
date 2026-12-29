@@ -23,9 +23,11 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 - [Phase 0 plan](docs/plans/PHASE_0_FOUNDATION.md)
 - [EdiTool 1.5 feature inventory](docs/research/EDITOOL_1_5_FEATURE_INVENTORY.md)
 - [Reference log](docs/research/REFERENCE_LOG.md)
+- [Geode / GD 2.2091 baseline research](docs/technical/GEODE_BASELINE.md)
 - [Architecture](docs/architecture/ARCHITECTURE.md)
 - [Compatibility policy](docs/architecture/COMPATIBILITY.md)
 - [Quality gates](docs/QUALITY_GATES.md)
+- [Contribution guidelines](CONTRIBUTING.md)
 
 ## License
 
