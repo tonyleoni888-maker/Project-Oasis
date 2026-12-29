@@ -54,16 +54,23 @@ struct LevelSnapshot {
     int unselectedObjects;
     int triggerObjects;
     int nonTriggerObjects;
+    int uniqueGroups;
+    int groupedObjects;
+    int ungroupedObjects;
+    int groupMemberships;
     int selectedPercentTenths;
 };
 
 inline LevelSnapshot makeLevelSnapshot(
     int objectCount,
     int selectedCount,
-    int triggerCount = 0
+    int triggerCount = 0,
+    int uniqueGroupCount = 0,
+    int groupedObjectCount = 0,
+    int groupMembershipCount = 0
 ) noexcept {
     if (objectCount < 0) {
-        return {-1, 0, 0, 0, 0, 0};
+        return {-1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     }
 
     auto const selected = selectedCount < 0
@@ -74,21 +81,36 @@ inline LevelSnapshot makeLevelSnapshot(
         : (triggerCount > objectCount ? objectCount : triggerCount);
     auto const unselected = objectCount - selected;
     auto const nonTriggers = objectCount - triggers;
+    auto const groups = uniqueGroupCount < 0 ? 0 : uniqueGroupCount;
+    auto const grouped = groupedObjectCount < 0
+        ? 0
+        : (groupedObjectCount > objectCount ? objectCount : groupedObjectCount);
+    auto const memberships = groupMembershipCount < grouped ? grouped
+        : (groupMembershipCount < 0 ? 0 : groupMembershipCount);
     auto const percentTenths = objectCount == 0
         ? 0
         : static_cast<int>(
             (static_cast<long long>(selected) * 1000LL + objectCount / 2) / objectCount
         );
 
-    return {objectCount, selected, unselected, triggers, nonTriggers, percentTenths};
+    return {
+        objectCount, selected, unselected, triggers, nonTriggers,
+        groups, grouped, objectCount - grouped, memberships, percentTenths
+    };
 }
 
 inline std::string formatLevelSnapshot(
     int objectCount,
     int selectedCount,
-    int triggerCount = 0
+    int triggerCount = 0,
+    int uniqueGroupCount = 0,
+    int groupedObjectCount = 0,
+    int groupMembershipCount = 0
 ) {
-    auto const snapshot = makeLevelSnapshot(objectCount, selectedCount, triggerCount);
+    auto const snapshot = makeLevelSnapshot(
+        objectCount, selectedCount, triggerCount,
+        uniqueGroupCount, groupedObjectCount, groupMembershipCount
+    );
     if (snapshot.totalObjects < 0) {
         return "LEVEL SNAPSHOT: No level is open.";
     }
@@ -97,11 +119,16 @@ inline std::string formatLevelSnapshot(
     auto const percentWhole = snapshot.selectedPercentTenths / 10;
     auto const percentDecimal = snapshot.selectedPercentTenths % 10;
 
-    auto const triggerLabel = snapshot.triggerObjects == 1 ? " trigger." : " triggers.";
-    return "LEVEL SNAPSHOT: " + std::to_string(snapshot.totalObjects) + objectLabel
-        + " | " + std::to_string(snapshot.selectedObjects) + " selected ("
-        + std::to_string(percentWhole) + "." + std::to_string(percentDecimal) + "%)"
-        + " | " + std::to_string(snapshot.triggerObjects) + triggerLabel;
+    auto const triggerLabel = snapshot.triggerObjects == 1 ? " trigger" : " triggers";
+    auto const groupLabel = snapshot.uniqueGroups == 1 ? " group" : " groups";
+    return "OBJECTS: " + std::to_string(snapshot.totalObjects) + objectLabel
+        + " | SELECTED: " + std::to_string(snapshot.selectedObjects) + " ("
+        + std::to_string(percentWhole) + "." + std::to_string(percentDecimal) + "%)\\n"
+        + "TRIGGERS: " + std::to_string(snapshot.triggerObjects) + triggerLabel
+        + " | GROUPS: " + std::to_string(snapshot.uniqueGroups) + groupLabel
+        + " | GROUPED: " + std::to_string(snapshot.groupedObjects)
+        + " | UNGROUPED: " + std::to_string(snapshot.ungroupedObjects)
+        + " | MEMBERSHIPS: " + std::to_string(snapshot.groupMemberships);
 }
 
 } // namespace oasis
