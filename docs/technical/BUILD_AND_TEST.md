@@ -36,14 +36,14 @@ The official Geode CLI is the preferred route because it configures the correct 
 
 ## Run the standalone page-model tests
 
-The navigation/content model has no Geometry Dash dependency and can be tested independently:
+The navigation/content model and snapshot formatting have no Geometry Dash dependency and can be tested independently:
 
 ```powershell
 clang++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/page_model_test.cpp -o build/page_model_test.exe
 .\build\page_model_test.exe
 ```
 
-Expected output: no assertion failures and exit code 0. The test covers all four page definitions and verifies that planned tools are not represented as implemented.
+Expected result: exit code 0 with no assertion failures. The tests cover all four page definitions, honest planned-feature status text, and object-count formatting for no level, zero objects, one object and a populated level.
 
 ## In-game smoke-test checklist
 
@@ -52,17 +52,19 @@ Expected output: no assertion failures and exit code 0. The test covers all four
 - [ ] Geometry Dash starts without a crash.
 - [ ] Project Oasis appears in the Geode mod list.
 - [ ] The main menu displays the OASIS launch button.
-- [ ] Clicking it opens the Project Oasis control center.
+- [ ] Clicking it opens the Project Oasis control center and reports that no level is open.
 - [ ] Overview, Editor, Art and 3D / AI tabs each change the displayed page.
 - [ ] Opening a level in the editor displays the OASIS editor launch button.
 - [ ] Clicking the editor button opens the same control center.
+- [ ] The control center reports the current level's object count.
+- [ ] The displayed object count matches the level's actual object count.
 - [ ] Closing either popup returns control to the game/editor.
 - [ ] Restarting the game still loads the mod.
 - [ ] No new crash log or repeated error appears.
 
 ## Current verification status
 
-**Partially verified.** The page-content model test was compiled and passed with GCC using C++23, strict warnings and pedantic mode. The Geode-dependent popup, main-menu hook and EditorUI hook have been committed but have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced in the user's Windows environment. Do not mark the Geode build gate complete until those checks pass.
+**Partially verified.** Page definitions and snapshot formatting were compiled and passed with both Clang and GCC using C++23, strict warnings and pedantic mode. The Geode-dependent popup, main-menu hook and EditorUI hook have been committed but have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced in the user's Windows environment. Do not mark the Geode build gate complete until those checks pass.
 
 ## Troubleshooting
 
