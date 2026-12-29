@@ -7,6 +7,7 @@
 #include <unordered_set>
 
 #include "../ui/OasisPopup.hpp"
+#include "../ui/OasisPageModel.hpp"
 
 using namespace geode::prelude;
 
@@ -68,6 +69,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         int groupedObjectCount = 0;
         int groupMembershipCount = 0;
         std::unordered_set<int> uniqueGroupIds;
+        std::vector<oasis::GroupAssignment> groupAssignments;
         if (objects) {
             for (unsigned int i = 0; i < objects->count(); ++i) {
                 auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
@@ -82,6 +84,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
                         hasRegularGroup = true;
                         ++groupMembershipCount;
                         uniqueGroupIds.insert(groupId);
+                        groupAssignments.push_back({static_cast<int>(i), groupId});
                     }
                     if (hasRegularGroup) ++groupedObjectCount;
                 }
@@ -92,7 +95,8 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         auto popup = OasisPopup::create(
             objectCount, selectedCount, triggerCount,
             static_cast<int>(uniqueGroupIds.size()),
-            groupedObjectCount, groupMembershipCount
+            groupedObjectCount, groupMembershipCount,
+            oasis::analyzeGroups(std::move(groupAssignments))
         );
         if (!popup) {
             FLAlertLayer::create(
