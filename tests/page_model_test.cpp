@@ -47,6 +47,21 @@ int main() {
     assert(groupReport.find("GROUP 7  |  2 objects") != std::string::npos);
     assert(groupReport.find("GROUP 12  |  2 objects") != std::string::npos);
     assert(formatGroupInspector({}) == "GROUP INSPECTOR: No regular groups found.");
+    std::vector<GroupSummary> manyGroups;
+    for (int id = 1; id <= 16; ++id) manyGroups.push_back({id, id + 1});
+    assert(groupInspectorPageCount(manyGroups.size(), 7) == 3);
+    auto firstPage = formatGroupInspector(manyGroups, 0, 7);
+    auto secondPage = formatGroupInspector(manyGroups, 1, 7);
+    auto lastPage = formatGroupInspector(manyGroups, 99, 7);
+    assert(firstPage.find("PAGE 1/3") != std::string::npos);
+    assert(firstPage.find("GROUP 7  |  8 objects") != std::string::npos);
+    assert(firstPage.find("GROUP 8  |") == std::string::npos);
+    assert(secondPage.find("PAGE 2/3") != std::string::npos);
+    assert(secondPage.find("GROUP 8  |  9 objects") != std::string::npos);
+    assert(lastPage.find("PAGE 3/3") != std::string::npos);
+    assert(lastPage.find("GROUP 16  |  17 objects") != std::string::npos);
+    assert(groupInspectorPageCount(0, 7) == 0);
+    assert(groupInspectorPageCount(3, 0) == 1);
 
     auto negative = makeLevelSnapshot(8, -4, -2, -3, -9, -5);
     assert(negative.selectedObjects == 0 && negative.triggerObjects == 0);
