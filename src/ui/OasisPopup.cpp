@@ -10,7 +10,8 @@ using namespace geode::prelude;
 
 bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
-    std::vector<oasis::GroupSummary> groupSummaries) {
+    std::vector<oasis::GroupSummary> groupSummaries,
+    EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     if (!Popup::init(430.f, 260.f)) {
         return false;
     }
@@ -22,6 +23,8 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     m_groupedObjectCount = groupedObjectCount;
     m_groupMembershipCount = groupMembershipCount;
     m_groupSummaries = std::move(groupSummaries);
+    m_editorUI = editorUI;
+    m_editorLayer = editorLayer;
     this->setTitle("PROJECT OASIS", "goldFont.fnt", 0.7f, 20.f);
 
     auto const size = m_mainLayer->getContentSize();
@@ -208,15 +211,69 @@ void OasisPopup::onSelectPage(CCObject* sender) {
     if (tag >= 100 && tag < 107) {
         auto const index = static_cast<std::size_t>(tag - 100);
         if (index < m_groupPageIds.size()) {
-            oasis::selectGroup(
-                m_groupSummaries, m_groupPageIds[index],
-                m_selectedGroupId, m_memberPage
-            );
+            auto const groupId = m_groupPageIds[index];
+            if (oasis::selectGroup(
+                m_groupSummaries, groupId, m_selectedGroupId, m_memberPage
+            )) {
+                selectGroupMembers(groupId);
+            }
             refreshPage(4);
         }
         return;
     }
     if (tag >= 0 && tag <= 4) refreshPage(tag);
+}
+
+void OasisPopup::selectGroupMembers(int groupId) {
+    if (!m_editorUI || !m_editorLayer || groupId <= 0) {
+        log::warn("Project Oasis: group selection is unavailable because the editor is no longer active.");
+        return;
+    }
+
+    auto objects = m_editorLayer->getAllObjects();
+    if (!objects) {
+        FLAlertLayer::create(
+            "Project Oasis",
+            "The current level objects could not be read. The existing selection was left unchanged.",
+            "OK"
+        )->show();
+        return;
+    }
+
+    auto selected = CCArray::create();
+    if (!selected) {
+        log::warn("Project Oasis: could not allocate a group selection array.");
+        return;
+    }
+
+    for (unsigned int i = 0; i < objects->count(); ++i) {
+        auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
+        if (!object || !object->m_groups || object->m_groupCount <= 0) continue;
+
+        auto const count = std::min<int>(object->m_groupCount, 10);
+        bool belongsToGroup = false;
+        for (int groupIndex = 0; groupIndex < count; ++groupIndex) {
+            if (static_cast<int>((*object->m_groups)[groupIndex]) == groupId) {
+                belongsToGroup = true;
+                break;
+            }
+        }
+        if (belongsToGroup) selected->addObject(object);
+    }
+
+    if (selected->count() == 0) {
+        FLAlertLayer::create(
+            "Project Oasis",
+            "No current objects belong to this group. The existing editor selection was left unchanged.",
+            "OK"
+        )->show();
+        return;
+    }
+
+    // Only replace the selection after a non-empty live result is ready.
+    m_editorUI->deselectAll();
+    m_editorUI->selectObjects(selected, true);
+    log::info("Project Oasis: selected {} objects from group {}.", selected->count(), groupId);
 }
 
 void OasisPopup::refreshPage(int page) {
@@ -302,11 +359,12 @@ void OasisPopup::refreshPage(int page) {
 
 OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCount,
     int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
-    std::vector<oasis::GroupSummary> groupSummaries) {
+    std::vector<oasis::GroupSummary> groupSummaries,
+    EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     auto ret = new OasisPopup();
     if (ret && ret->init(objectCount, selectedCount, triggerCount,
         uniqueGroupCount, groupedObjectCount, groupMembershipCount,
-        std::move(groupSummaries))) {
+        std::move(groupSummaries), editorUI, editorLayer)) {
         ret->autorelease();
         return ret;
     }
