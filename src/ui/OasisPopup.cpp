@@ -117,7 +117,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
             continue;
         }
 
-        button->setTag(i);
+        button->setTag(i == 5 ? 12 : i);
         button->setID(ids[i]);
         button->setPosition(ccp(-165.f + static_cast<float>(i) * 66.f, -100.f));
         navMenu->addChild(button);
