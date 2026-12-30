@@ -134,15 +134,24 @@ int main() {
 
     auto triggerSlots = analyzeTriggers({9, 2, 9, -1, 4, 2, 0});
     assert((triggerSlots.objectIndices == std::vector<int>{0, 2, 4, 9}));
+    assert(triggerInspectorPageCount(triggerSlots.objectIndices.size(), 2) == 2);
     assert(formatTriggerInspector(triggerSlots) ==
-        "TRIGGER INSPECTOR | 4 triggers\nEditor object slots: 0, 2, 4, 9"
-        "\nRead-only overview; no trigger properties are changed.");
+        "TRIGGER INSPECTOR | 4 triggers\\nPAGE 1/1 | editor slots: 0, 2, 4, 9"
+        "\\nRead-only overview; no trigger properties are changed.");
     auto noTriggers = analyzeTriggers({-1, -8});
     assert(noTriggers.objectIndices.empty());
+    assert(triggerInspectorPageCount(0, 8) == 0);
     assert(formatTriggerInspector(noTriggers) ==
-        "TRIGGER INSPECTOR | 0 triggers\nNo trigger objects found.");
+        "TRIGGER INSPECTOR | 0 triggers\\nNo trigger objects found.");
     auto oneTrigger = analyzeTriggers({3, 3});
-    assert(formatTriggerInspector(oneTrigger, 1).find("1 trigger") != std::string::npos);
+    assert(formatTriggerInspector(oneTrigger).find("1 trigger") != std::string::npos);
     auto manyTriggers = analyzeTriggers({0, 1, 2, 3, 4});
-    assert(formatTriggerInspector(manyTriggers, 2).find("0, 1 +3 more") != std::string::npos);
+    assert(triggerInspectorPageCount(manyTriggers.objectIndices.size(), 2) == 3);
+    auto triggerPage1 = formatTriggerInspector(manyTriggers, 0, 2);
+    auto triggerPage2 = formatTriggerInspector(manyTriggers, 1, 2);
+    auto triggerPage3 = formatTriggerInspector(manyTriggers, 99, 2);
+    assert(triggerPage1.find("PAGE 1/3 | editor slots: 0, 1") != std::string::npos);
+    assert(triggerPage2.find("PAGE 2/3 | editor slots: 2, 3") != std::string::npos);
+    assert(triggerPage3.find("PAGE 3/3 | editor slots: 4") != std::string::npos);
+    assert(formatTriggerInspector(manyTriggers, 0, 0).find("PAGE 1/1") != std::string::npos);
 }
