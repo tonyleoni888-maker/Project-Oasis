@@ -366,7 +366,7 @@ void OasisPopup::refreshPage(int page) {
     if (m_memberNextButton) m_memberNextButton->setVisible(false);
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (page == static_cast<int>(oasis::OasisPage::Editor) && m_pageDescription) {
-        auto description = std::string(content.description) + "\\n\\n"
+        auto description = std::string(content.description) + "\n\n"
             + oasis::formatTriggerInspector(m_triggerInspector);
         m_pageDescription->setString(description.c_str());
         return;
