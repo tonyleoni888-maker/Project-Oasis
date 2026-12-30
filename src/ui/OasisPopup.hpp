@@ -3,6 +3,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/ui/Popup.hpp>
 #include "OasisPageModel.hpp"
+#include "GroupDiagnostics.hpp"
 
 class OasisPopup final : public geode::Popup {
 protected:
@@ -10,6 +11,8 @@ protected:
     cocos2d::CCLabelBMFont* m_pageDescription = nullptr;
     cocos2d::CCLabelBMFont* m_levelStats = nullptr;
     cocos2d::CCLabelBMFont* m_groupDetail = nullptr;
+    cocos2d::CCLabelBMFont* m_groupDiagnosticsLabel = nullptr;
+    oasis::GroupDiagnostics m_groupDiagnostics;
     // Fixed seven slots keep button tags aligned with group-page indices.
     std::vector<cocos2d::CCMenuItemLabel*> m_groupSelectButtons;
     std::vector<int> m_groupPageIds;
@@ -33,6 +36,7 @@ protected:
     bool init(int objectCount, int selectedCount, int triggerCount,
         int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
         std::vector<oasis::GroupSummary> groupSummaries,
+        oasis::GroupDiagnostics groupDiagnostics,
         EditorUI* editorUI, LevelEditorLayer* editorLayer);
     void selectGroupMembers(int groupId);
     void onSelectPage(cocos2d::CCObject* sender);
@@ -42,5 +46,6 @@ public:
     static OasisPopup* create(int objectCount = -1, int selectedCount = 0, int triggerCount = 0,
         int uniqueGroupCount = 0, int groupedObjectCount = 0, int groupMembershipCount = 0,
         std::vector<oasis::GroupSummary> groupSummaries = {},
+        oasis::GroupDiagnostics groupDiagnostics = {},
         EditorUI* editorUI = nullptr, LevelEditorLayer* editorLayer = nullptr);
 };
