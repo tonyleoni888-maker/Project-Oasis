@@ -61,6 +61,9 @@ Expected result: exit code 0 with no assertion failures. Tests cover page defini
 - [ ] The selected percentage is correct for empty, partially selected and fully selected levels.
 - [ ] The trigger count matches the number of trigger objects in the level.
 - [ ] Unique regular group count, grouped/ungrouped object counts and membership count match a manually checked test level.
+- [ ] Clicking a Group Inspector group selects exactly its current regular-group members in the Geometry Dash editor.
+- [ ] Change object order or group membership while the popup is open; clicking a group must use live memberships, not stale snapshot slot indices.
+- [ ] Clicking a group with no current members must leave the existing editor selection unchanged.
 - [ ] Close and reopen the popup after editing selections/groups; the snapshot should reflect the new state.
 - [ ] Closing either popup returns control to the game/editor.
 - [ ] Restarting the game still loads the mod.
@@ -68,7 +71,7 @@ Expected result: exit code 0 with no assertion failures. Tests cover page defini
 
 ## Current verification status
 
-**Partially verified.** Page definitions and snapshot analysis were compiled and passed with both Clang and GCC using C++23, strict warnings and pedantic mode. Tests cover selected/unselected counts, one-decimal percentage rounding, trigger counts, unique regular group IDs, grouped/ungrouped objects, membership totals and invalid input bounds. The editor hook reads `GameObject::m_groups` and `m_groupCount` from the official 2.2091 binding; it limits iteration to the fixed ten-element array and ignores non-positive IDs. This source-level API check does not replace a real Geode SDK compile. The Geode-dependent popup, main-menu hook and EditorUI hook have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced.
+**Partially verified.** Page definitions and snapshot analysis were compiled and passed with both Clang and GCC using C++23, strict warnings and pedantic mode. Tests cover selected/unselected counts, one-decimal percentage rounding, trigger counts, unique regular group IDs, grouped/ungrouped objects, membership totals and invalid input bounds. The editor hook and Group Inspector read `GameObject::m_groups` and `m_groupCount` from the official 2.2091 binding; iteration is limited to the fixed ten-element array and ignores non-positive IDs. The live group-selection action uses `EditorUI::deselectAll()` and `EditorUI::selectObjects(CCArray*, bool)` after preparing a non-empty current member array. This source-level API check does not replace a real Geode SDK compile. The Geode-dependent popup, main-menu hook and EditorUI hook have not yet been compiled against the user's local Geode v6.1.0 SDK. No generated `.geode` package or in-game test has been produced.
 
 ## Troubleshooting
 
