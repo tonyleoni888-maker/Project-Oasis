@@ -20,6 +20,7 @@ protected:
     std::vector<cocos2d::CCMenuItemLabel*> m_analyzerFilterButtons;
     cocos2d::CCMenuItemLabel* m_analyzerPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_analyzerNextButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_analyzerRefreshButton = nullptr;
     oasis::AnalysisFilter m_analysisFilter = oasis::AnalysisFilter::All;
     int m_analysisPage = 0;
     // Fixed seven slots keep button tags aligned with group-page indices.
@@ -56,6 +57,7 @@ protected:
         EditorUI* editorUI, LevelEditorLayer* editorLayer);
     void selectGroupMembers(int groupId);
     void selectTriggerObjects();
+    bool refreshAnalyzerSnapshot();
     void onSelectPage(cocos2d::CCObject* sender);
     void refreshPage(int page);
 
