@@ -175,7 +175,7 @@ int main() {
         {{8, 99}, {1, 7}, {2, 7}, {3, 8}, {4, 77}},
         {{1, 7}, {2, 7}, {3, 8}}
     );
-    assert(manyTargetRefs.links.size() == 2);
-    assert(manyTargetRefs.missingTargets.size() == 3);
+    assert(manyTargetRefs.links.size() == 3);
+    assert(manyTargetRefs.missingTargets.size() == 2);
     assert(formatTriggerTargets(manyTargetRefs, 2).find("+3 more references") != std::string::npos);
 }
