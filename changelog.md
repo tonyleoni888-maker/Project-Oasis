@@ -23,5 +23,7 @@
 - Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.
 - Treat single-member groups as review candidates only; no automatic cleanup or mutation is performed.
 - Add standalone regression tests for diagnostics and include them in GitHub Actions.
-- Actual group editing remains deferred until a verified native undo-safe API is available.
-- Geode build and in-game selection behavior remain unverified.
+- Correct the Geode metadata version format to geode: 6.1.0 after the first Windows CI configure step rejected the prefixed value v6.1.0.
+- Research the official 2.2091 group-editing bindings and document why a native undo-safe write path is not yet approved.
+- Actual group editing remains deferred until the full native undo/redo path is verified.
+- The corrected Windows Geode build is pending; no .geode package or in-game test is claimed.
