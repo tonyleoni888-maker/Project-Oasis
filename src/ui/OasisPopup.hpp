@@ -4,6 +4,7 @@
 #include <Geode/ui/Popup.hpp>
 #include "OasisPageModel.hpp"
 #include "GroupDiagnostics.hpp"
+#include "../analysis/LevelAnalyzer.hpp"
 
 class OasisPopup final : public geode::Popup {
 protected:
@@ -15,6 +16,7 @@ protected:
     oasis::GroupDiagnostics m_groupDiagnostics;
     oasis::TriggerInspector m_triggerInspector;
     oasis::TriggerTargetInspector m_triggerTargets;
+    oasis::LevelAnalysisReport m_levelAnalysis;
     // Fixed seven slots keep button tags aligned with group-page indices.
     std::vector<cocos2d::CCMenuItemLabel*> m_groupSelectButtons;
     std::vector<int> m_groupPageIds;
@@ -45,6 +47,7 @@ protected:
         oasis::GroupDiagnostics groupDiagnostics,
         oasis::TriggerInspector triggerInspector,
         oasis::TriggerTargetInspector triggerTargets,
+        oasis::LevelAnalysisReport levelAnalysis,
         EditorUI* editorUI, LevelEditorLayer* editorLayer);
     void selectGroupMembers(int groupId);
     void selectTriggerObjects();
@@ -58,5 +61,6 @@ public:
         oasis::GroupDiagnostics groupDiagnostics = {},
         oasis::TriggerInspector triggerInspector = {},
         oasis::TriggerTargetInspector triggerTargets = {},
+        oasis::LevelAnalysisReport levelAnalysis = {},
         EditorUI* editorUI = nullptr, LevelEditorLayer* editorLayer = nullptr);
 };
