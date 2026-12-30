@@ -411,13 +411,13 @@ inline std::string formatTriggerTargets(
     std::string result = "CONFIGURED TARGET GROUPS | "
         + std::to_string(total) + " references | "
         + std::to_string(inspector.missingTargets.size()) + " missing";
-    if (total == 0) return result + "\\nNo positive target-group IDs found.";
+    if (total == 0) return result + "\nNo positive target-group IDs found.";
     if (visibleReferences == 0) visibleReferences = 5;
 
     std::size_t shown = 0;
     for (auto const& link : inspector.links) {
         if (shown >= visibleReferences) break;
-        result += "\\nTRIGGER SLOT " + std::to_string(link.triggerObjectIndex)
+        result += "\nTRIGGER SLOT " + std::to_string(link.triggerObjectIndex)
             + " -> GROUP " + std::to_string(link.targetGroupId)
             + " (" + std::to_string(link.targetObjectIndices.size())
             + (link.targetObjectIndices.size() == 1 ? " object)" : " objects)");
@@ -425,14 +425,14 @@ inline std::string formatTriggerTargets(
     }
     for (auto const& missing : inspector.missingTargets) {
         if (shown >= visibleReferences) break;
-        result += "\\nTRIGGER SLOT " + std::to_string(missing.triggerObjectIndex)
+        result += "\nTRIGGER SLOT " + std::to_string(missing.triggerObjectIndex)
             + " -> GROUP " + std::to_string(missing.targetGroupId) + " (missing)";
         ++shown;
     }
     if (total > shown) {
-        result += "\\n+" + std::to_string(total - shown) + " more references";
+        result += "\n+" + std::to_string(total - shown) + " more references";
     }
-    result += "\\nRead-only property analysis; no trigger or group data is changed.";
+    result += "\nRead-only property analysis; no trigger or group data is changed.";
     return result;
 }
 
