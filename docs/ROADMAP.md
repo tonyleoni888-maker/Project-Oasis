@@ -21,10 +21,9 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Show up to eight current editor object-slot indices per group, with overflow count; document that these are snapshot positions, not persistent object IDs.
 - [x] Add tested reverse lookup from object slot to group IDs and per-group detail pagination with safe missing-group and page-boundary handling.
 - [x] Implement clickable group selectors that scan live editor objects and replace selection only after finding current members; build and in-game verification remain open.
-- [x] Add regression tests for duplicate memberships, invalid group IDs and object indices, and empty group data.
-- [x] Add standalone page-model and snapshot-analysis regression tests; passed with Clang and GCC C++23.
-- [x] Document the official Geode v6.1.0 Popup and EditorUI API assumptions.
-- [x] Add GitHub Actions workflow for page-model tests and Windows Geode build.
+- [x] Add a pure read-only diagnostics model for invalid slots, invalid group IDs, duplicate assignments and single-member groups.
+- [x] Add standalone tests for the group diagnostics model and include them in CI.
+- [x] Document that single-member groups are review candidates, not automatically corrupt or safe to delete.
 - [ ] Verify the GitHub Actions workflow runs and both jobs pass.
 - [ ] Compile the Geode-dependent UI against the matching SDK.
 - [ ] Build the mod and produce a `.geode` package.
