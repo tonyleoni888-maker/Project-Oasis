@@ -24,6 +24,12 @@ jobs:
       - name: Run page model tests
         run: ./page_model_test
 
+      - name: Compile Level Analyzer tests
+        run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/level_analysis_test.cpp -o level_analysis_test
+
+      - name: Run Level Analyzer tests
+        run: ./level_analysis_test
+
       - name: Compile group diagnostics tests
         run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/group_diagnostics_test.cpp -o group_diagnostics_test
 
