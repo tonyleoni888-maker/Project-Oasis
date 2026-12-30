@@ -1,5 +1,6 @@
 #include "OasisPopup.hpp"
 #include "OasisPageModel.hpp"
+#include "GroupDiagnostics.hpp"
 
 #include <Geode/Geode.hpp>
 
@@ -11,6 +12,7 @@ using namespace geode::prelude;
 bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
     std::vector<oasis::GroupSummary> groupSummaries,
+    oasis::GroupDiagnostics groupDiagnostics,
     EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     if (!Popup::init(430.f, 260.f)) {
         return false;
@@ -23,6 +25,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     m_groupedObjectCount = groupedObjectCount;
     m_groupMembershipCount = groupMembershipCount;
     m_groupSummaries = std::move(groupSummaries);
+    m_groupDiagnostics = std::move(groupDiagnostics);
     m_editorUI = editorUI;
     m_editorLayer = editorLayer;
     this->setTitle("PROJECT OASIS", "goldFont.fnt", 0.7f, 20.f);
@@ -51,6 +54,13 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     m_groupDetail->setPosition(ccp(size.width / 2.f, 82.f));
     m_groupDetail->setVisible(false);
     m_mainLayer->addChild(m_groupDetail);
+
+    m_groupDiagnosticsLabel = CCLabelBMFont::create("", "bigFont.fnt");
+    if (!m_groupDiagnosticsLabel) return false;
+    m_groupDiagnosticsLabel->setScale(0.30f);
+    m_groupDiagnosticsLabel->setPosition(ccp(size.width / 2.f, 42.f));
+    m_groupDiagnosticsLabel->setVisible(false);
+    m_mainLayer->addChild(m_groupDiagnosticsLabel);
 
     m_levelStats = CCLabelBMFont::create("", "bigFont.fnt");
     if (!m_levelStats) {
@@ -281,6 +291,7 @@ void OasisPopup::refreshPage(int page) {
         if (m_levelStats) m_levelStats->setVisible(false);
         if (m_pageDescription) m_pageDescription->setVisible(false);
         if (m_groupDetail) m_groupDetail->setVisible(true);
+        if (m_groupDiagnosticsLabel) m_groupDiagnosticsLabel->setVisible(true);
         if (m_pageTitle) m_pageTitle->setString("GROUP INSPECTOR");
         m_groupPageIds = oasis::groupIdsOnPage(m_groupSummaries, m_groupPage, 7);
         if (!m_groupPageIds.empty()
@@ -312,6 +323,8 @@ void OasisPopup::refreshPage(int page) {
                     m_groupSummaries, m_selectedGroupId, m_memberPage, 12
                 );
             m_groupDetail->setString(detail.c_str());
+            auto diagnostics = oasis::formatGroupDiagnostics(m_groupDiagnostics);
+            m_groupDiagnosticsLabel->setString(diagnostics.c_str());
         }
         auto const groupPageCount = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
         auto const* selected = oasis::findGroup(m_groupSummaries, m_selectedGroupId);
@@ -341,6 +354,7 @@ void OasisPopup::refreshPage(int page) {
     if (m_levelStats) m_levelStats->setVisible(true);
     if (m_pageDescription) m_pageDescription->setVisible(true);
     if (m_groupDetail) m_groupDetail->setVisible(false);
+    if (m_groupDiagnosticsLabel) m_groupDiagnosticsLabel->setVisible(false);
     for (auto button : m_groupSelectButtons) {
         if (button) button->setVisible(false);
     }
@@ -360,11 +374,12 @@ void OasisPopup::refreshPage(int page) {
 OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCount,
     int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
     std::vector<oasis::GroupSummary> groupSummaries,
+    oasis::GroupDiagnostics groupDiagnostics,
     EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     auto ret = new OasisPopup();
     if (ret && ret->init(objectCount, selectedCount, triggerCount,
         uniqueGroupCount, groupedObjectCount, groupMembershipCount,
-        std::move(groupSummaries), editorUI, editorLayer)) {
+        std::move(groupSummaries), std::move(groupDiagnostics), editorUI, editorLayer)) {
         ret->autorelease();
         return ret;
     }
