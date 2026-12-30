@@ -12,13 +12,15 @@
 using namespace geode::prelude;
 
 class $modify(ProjectOasisEditorUI, EditorUI) {
-    LevelEditorLayer* m_oasisEditorLayer = nullptr;
+    struct Fields {
+        LevelEditorLayer* m_oasisEditorLayer = nullptr;
+    };
 
     bool init(LevelEditorLayer* editorLayer) {
         if (!EditorUI::init(editorLayer)) {
             return false;
         }
-        m_oasisEditorLayer = editorLayer;
+        m_fields->m_oasisEditorLayer = editorLayer;
 
         auto buttonSprite = ButtonSprite::create(
             "OASIS",
@@ -63,7 +65,8 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
     }
 
     void onOasisButton(CCObject*) {
-        auto objects = m_oasisEditorLayer ? m_oasisEditorLayer->getAllObjects() : nullptr;
+        auto editorLayer = m_fields->m_oasisEditorLayer;
+        auto objects = editorLayer ? editorLayer->getAllObjects() : nullptr;
         auto const objectCount = objects ? static_cast<int>(objects->count()) : -1;
         int triggerCount = 0;
         int groupedObjectCount = 0;
@@ -97,7 +100,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
             static_cast<int>(uniqueGroupIds.size()),
             groupedObjectCount, groupMembershipCount,
             oasis::analyzeGroups(std::move(groupAssignments)),
-            this, m_oasisEditorLayer
+            this, editorLayer
         );
         if (!popup) {
             FLAlertLayer::create(
