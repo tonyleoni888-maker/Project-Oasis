@@ -3,6 +3,7 @@
 #include "../ui/GroupDiagnostics.hpp"
 #include "../ui/OasisPageModel.hpp"
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -117,7 +118,7 @@ inline std::string formatLevelAnalysisPage(
     auto const pages = pageSize == 0 ? 0 : (issues.size() + pageSize - 1) / pageSize;
     if (pages == 0) {
         return "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
-            + "\\nNo findings in this filter.";
+            + "\nNo findings in this filter.";
     }
     if (page >= pages) page = pages - 1;
     auto const start = page * pageSize;
@@ -128,10 +129,10 @@ inline std::string formatLevelAnalysisPage(
         auto const& issue = issues[i];
         char const* severity = issue.severity == AnalysisSeverity::Error ? "ERROR"
             : issue.severity == AnalysisSeverity::Warning ? "WARNING" : "INFO";
-        result += "\\n[" + std::string(severity) + "] " + issue.code
+        result += "\n[" + std::string(severity) + "] " + issue.code
             + ": " + std::to_string(issue.count) + " — " + issue.summary;
     }
-    result += "\\nRead-only report; no level data was changed.";
+    result += "\nRead-only report; no level data was changed.";
     return result;
 }
 
