@@ -75,6 +75,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         std::unordered_set<int> uniqueGroupIds;
         std::vector<oasis::GroupAssignment> groupAssignments;
         std::vector<int> triggerObjectIndices;
+        std::vector<oasis::TriggerTargetAssignment> triggerTargets;
         if (objects) {
             for (unsigned int i = 0; i < objects->count(); ++i) {
                 auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
@@ -82,6 +83,13 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
                 if (object->isTrigger()) {
                     ++triggerCount;
                     triggerObjectIndices.push_back(static_cast<int>(i));
+                    if (auto effect = geode::typeinfo_cast<EffectGameObject*>(object)) {
+                        if (effect->m_targetGroupID > 0) {
+                            triggerTargets.push_back({
+                                static_cast<int>(i), effect->m_targetGroupID
+                            });
+                        }
+                    }
                 }
                 if (object->m_groups && object->m_groupCount > 0) {
                     auto const groupCount = std::min<int>(object->m_groupCount, 10);
@@ -107,6 +115,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
             oasis::analyzeGroups(groupAssignments),
             oasis::diagnoseGroups(groupAssignments, objectCount),
             oasis::analyzeTriggers(std::move(triggerObjectIndices)),
+            oasis::analyzeTriggerTargets(std::move(triggerTargets), groupAssignments),
             this, editorLayer
         );
         if (!popup) {
