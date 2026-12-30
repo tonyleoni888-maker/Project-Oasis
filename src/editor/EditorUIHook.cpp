@@ -74,11 +74,15 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         int groupMembershipCount = 0;
         std::unordered_set<int> uniqueGroupIds;
         std::vector<oasis::GroupAssignment> groupAssignments;
+        std::vector<int> triggerObjectIndices;
         if (objects) {
             for (unsigned int i = 0; i < objects->count(); ++i) {
                 auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
                 if (!object) continue;
-                if (object->isTrigger()) ++triggerCount;
+                if (object->isTrigger()) {
+                    ++triggerCount;
+                    triggerObjectIndices.push_back(static_cast<int>(i));
+                }
                 if (object->m_groups && object->m_groupCount > 0) {
                     auto const groupCount = std::min<int>(object->m_groupCount, 10);
                     bool hasRegularGroup = false;
@@ -102,6 +106,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
             groupedObjectCount, groupMembershipCount,
             oasis::analyzeGroups(groupAssignments),
             oasis::diagnoseGroups(groupAssignments, objectCount),
+            oasis::analyzeTriggers(std::move(triggerObjectIndices)),
             this, editorLayer
         );
         if (!popup) {
