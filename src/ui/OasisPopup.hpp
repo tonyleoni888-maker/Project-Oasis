@@ -13,6 +13,7 @@ protected:
     cocos2d::CCLabelBMFont* m_groupDetail = nullptr;
     cocos2d::CCLabelBMFont* m_groupDiagnosticsLabel = nullptr;
     oasis::GroupDiagnostics m_groupDiagnostics;
+    oasis::TriggerInspector m_triggerInspector;
     // Fixed seven slots keep button tags aligned with group-page indices.
     std::vector<cocos2d::CCMenuItemLabel*> m_groupSelectButtons;
     std::vector<int> m_groupPageIds;
@@ -37,6 +38,7 @@ protected:
         int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
         std::vector<oasis::GroupSummary> groupSummaries,
         oasis::GroupDiagnostics groupDiagnostics,
+        oasis::TriggerInspector triggerInspector,
         EditorUI* editorUI, LevelEditorLayer* editorLayer);
     void selectGroupMembers(int groupId);
     void onSelectPage(cocos2d::CCObject* sender);
@@ -47,5 +49,6 @@ public:
         int uniqueGroupCount = 0, int groupedObjectCount = 0, int groupMembershipCount = 0,
         std::vector<oasis::GroupSummary> groupSummaries = {},
         oasis::GroupDiagnostics groupDiagnostics = {},
+        oasis::TriggerInspector triggerInspector = {},
         EditorUI* editorUI = nullptr, LevelEditorLayer* editorLayer = nullptr);
 };
