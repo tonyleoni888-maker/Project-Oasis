@@ -1,6 +1,7 @@
 #include "OasisPopup.hpp"
 #include "OasisPageModel.hpp"
 #include "GroupDiagnostics.hpp"
+#include "../analysis/LevelAnalyzer.hpp"
 
 #include <Geode/Geode.hpp>
 
@@ -15,6 +16,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     oasis::GroupDiagnostics groupDiagnostics,
     oasis::TriggerInspector triggerInspector,
     oasis::TriggerTargetInspector triggerTargets,
+    oasis::LevelAnalysisReport levelAnalysis,
     EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     if (!Popup::init(430.f, 260.f)) {
         return false;
@@ -30,6 +32,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     m_groupDiagnostics = std::move(groupDiagnostics);
     m_triggerInspector = std::move(triggerInspector);
     m_triggerTargets = std::move(triggerTargets);
+    m_levelAnalysis = std::move(levelAnalysis);
     m_editorUI = editorUI;
     m_editorLayer = editorLayer;
     this->setTitle("PROJECT OASIS", "goldFont.fnt", 0.7f, 20.f);
@@ -96,7 +99,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         "project-oasis-tab-groups",
     };
 
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < 6; ++i) {
         auto label = CCLabelBMFont::create(labels[i], "bigFont.fnt");
         if (!label) {
             continue;
@@ -114,7 +117,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
 
         button->setTag(i);
         button->setID(ids[i]);
-        button->setPosition(ccp(-160.f + static_cast<float>(i) * 80.f, -100.f));
+        button->setPosition(ccp(-165.f + static_cast<float>(i) * 66.f, -100.f));
         navMenu->addChild(button);
     }
 
@@ -253,7 +256,7 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         refreshPage(4);
         return;
     }
-    if (tag == 9) {
+    if (tag == 12) {\n        refreshPage(5);\n        return;\n    }\n    if (tag == 9) {
         selectTriggerObjects();
         return;
     }
@@ -453,7 +456,7 @@ void OasisPopup::refreshPage(int page) {
         }
         return;
     }
-    if (m_levelStats) m_levelStats->setVisible(true);
+    if (m_pageDescription) m_pageDescription->setScale(0.48f);\n    if (m_levelStats) m_levelStats->setVisible(true);
     if (m_pageDescription) m_pageDescription->setVisible(true);
     if (m_groupDetail) m_groupDetail->setVisible(false);
     if (m_groupDiagnosticsLabel) m_groupDiagnosticsLabel->setVisible(false);
@@ -513,7 +516,7 @@ OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCo
     if (ret && ret->init(objectCount, selectedCount, triggerCount,
         uniqueGroupCount, groupedObjectCount, groupMembershipCount,
         std::move(groupSummaries), std::move(groupDiagnostics),
-        std::move(triggerInspector), std::move(triggerTargets), editorUI, editorLayer)) {
+        std::move(triggerInspector), std::move(triggerTargets),\n        std::move(levelAnalysis), editorUI, editorLayer)) {
         ret->autorelease();
         return ret;
     }
