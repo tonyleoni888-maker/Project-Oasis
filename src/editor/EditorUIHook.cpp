@@ -9,6 +9,7 @@
 #include "../ui/OasisPopup.hpp"
 #include "../ui/OasisPageModel.hpp"
 #include "../ui/GroupDiagnostics.hpp"
+#include "../analysis/LevelAnalyzer.hpp"
 
 using namespace geode::prelude;
 
@@ -108,7 +109,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         }
         auto selectedObjects = getSelectedObjects();
         auto const selectedCount = m_selectedObject ? 1 : (selectedObjects ? selectedObjects->count() : 0);
-        auto popup = OasisPopup::create(
+        auto groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);\n        auto triggerTargetInspector = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);\n        auto levelAnalysis = oasis::analyzeLevel(groupDiagnostics, triggerTargetInspector);\n        auto popup = OasisPopup::create(
             objectCount, selectedCount, triggerCount,
             static_cast<int>(uniqueGroupIds.size()),
             groupedObjectCount, groupMembershipCount,
