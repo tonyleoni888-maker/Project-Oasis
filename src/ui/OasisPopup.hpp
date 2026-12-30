@@ -17,6 +17,11 @@ protected:
     oasis::TriggerInspector m_triggerInspector;
     oasis::TriggerTargetInspector m_triggerTargets;
     oasis::LevelAnalysisReport m_levelAnalysis;
+    std::vector<cocos2d::CCMenuItemLabel*> m_analyzerFilterButtons;
+    cocos2d::CCMenuItemLabel* m_analyzerPrevButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_analyzerNextButton = nullptr;
+    oasis::AnalysisFilter m_analysisFilter = oasis::AnalysisFilter::All;
+    int m_analysisPage = 0;
     // Fixed seven slots keep button tags aligned with group-page indices.
     std::vector<cocos2d::CCMenuItemLabel*> m_groupSelectButtons;
     std::vector<int> m_groupPageIds;
