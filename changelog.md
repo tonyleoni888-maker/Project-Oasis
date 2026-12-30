@@ -34,3 +34,4 @@
 - Verify both standalone test suites and the Windows Geode build successfully in GitHub Actions on 2026-12-30.
 - Produce the CI artifact `geode-build-win`, containing `elizium.project-oasis.geode`.
 - In-game load, interaction, layout and undo/redo behavior remain unverified; group mutation remains deferred pending undo-safe API verification.
+- Fix escaped newline sequences in the configured trigger target report so entries render on separate lines.
