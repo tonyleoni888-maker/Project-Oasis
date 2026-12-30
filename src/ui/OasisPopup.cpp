@@ -258,7 +258,7 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         refreshPage(4);
         return;
     }
-    if (tag == 12) {\n        refreshPage(5);\n        return;\n    }\n    if (tag == 12) {
+    if (tag == 12) {
         refreshPage(5);
         return;
     }
