@@ -27,3 +27,9 @@ Use this log to record primary references used to verify EdiTool 1.5 behavior an
 - A marketing description is not proof of detailed behavior.
 - Do not infer missing feature details from a feature name.
 - Mark stale or conflicting references and explain the conflict.
+
+## REF-017 — Spawn remap data model (Geometry Dash 2.2091)
+- Source: `geode-sdk/bindings`, `bindings/2.2091/GeometryDash.bro` (official generated bindings).
+- Verified declarations: `SpawnTriggerAction` stores its remap keys and has constructors accepting a `std::vector<int> const& remapKeys`; `GJBaseGameLayer::generateSpawnRemap()`, `applyRemap(EffectGameObject*, std::vector<int> const&, std::unordered_map<int, int>&)`, and `restoreRemap(...)` are declared.
+- Important correction: the inspected 2.2091 bindings do not declare a `SpawnTriggerGameObject` class or per-object `m_remapObjects` / `m_remapKeys` fields. The remap-key vector found near the earlier search result belongs to an action structure, not a generic spawn-trigger object.
+- Status: research only. Do not infer the meaning/order of remap-key entries or claim a full source-to-destination remap graph from these declarations alone. A safe read-only inspector needs further verified runtime/serialization evidence before implementation.
