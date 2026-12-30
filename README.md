@@ -19,7 +19,7 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 ## Current source
 
 - `src/main.cpp`: main-menu launch button.
-- `src/editor/EditorUIHook.cpp`: editor launch button, object/selection retrieval, trigger classification, safe `EffectGameObject` type checks, configured target-group extraction, regular group membership scan, and editor context hand-off for live group selection.
+- `src/editor/EditorUIHook.cpp`: editor launch button, object/selection retrieval, trigger classification, safe `EffectGameObject` type checks, configured target-group extraction, regular group membership scan (including invalid IDs for diagnostics), and editor context hand-off for live group selection.
 - `src/ui/OasisPopup.cpp`: interactive Overview / Editor / Art / 3D & AI / Groups control center.
 - `src/ui/OasisPageModel.hpp`: page content, validated level snapshot analysis, deterministic group aggregation, trigger-slot pagination, and configured target-group reference analysis.
 - `src/ui/GroupDiagnostics.hpp`: non-destructive diagnostics for invalid slots, invalid group IDs, duplicate assignments, and single-member groups.
