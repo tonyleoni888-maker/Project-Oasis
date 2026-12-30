@@ -240,6 +240,57 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         }
     }
 
+    constexpr char const* analyzerLabels[] = { "ALL", "ERRORS", "WARN", "INFO" };
+    for (int i = 0; i < 4; ++i) {
+        auto label = CCLabelBMFont::create(analyzerLabels[i], "bigFont.fnt");
+        if (!label) {
+            m_analyzerFilterButtons.push_back(nullptr);
+            continue;
+        }
+        label->setScale(0.40f);
+        auto button = CCMenuItemLabel::create(
+            label, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (!button) {
+            m_analyzerFilterButtons.push_back(nullptr);
+            continue;
+        }
+        button->setTag(20 + i);
+        button->setID("project-oasis-analyzer-filter-" + std::to_string(i));
+        button->setPosition(ccp(-126.f + static_cast<float>(i) * 84.f, 52.f));
+        button->setVisible(false);
+        navMenu->addChild(button);
+        m_analyzerFilterButtons.push_back(button);
+    }
+
+    auto analyzerPrevLabel = CCLabelBMFont::create("PREV", "bigFont.fnt");
+    auto analyzerNextLabel = CCLabelBMFont::create("NEXT", "bigFont.fnt");
+    if (analyzerPrevLabel && analyzerNextLabel) {
+        analyzerPrevLabel->setScale(0.40f);
+        analyzerNextLabel->setScale(0.40f);
+        m_analyzerPrevButton = CCMenuItemLabel::create(
+            analyzerPrevLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        m_analyzerNextButton = CCMenuItemLabel::create(
+            analyzerNextLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_analyzerPrevButton && m_analyzerNextButton) {
+            m_analyzerPrevButton->setTag(24);
+            m_analyzerNextButton->setTag(25);
+            m_analyzerPrevButton->setID("project-oasis-analyzer-prev");
+            m_analyzerNextButton->setID("project-oasis-analyzer-next");
+            m_analyzerPrevButton->setPosition(ccp(-55.f, 28.f));
+            m_analyzerNextButton->setPosition(ccp(55.f, 28.f));
+            m_analyzerPrevButton->setVisible(false);
+            m_analyzerNextButton->setVisible(false);
+            navMenu->addChild(m_analyzerPrevButton);
+            navMenu->addChild(m_analyzerNextButton);
+        } else {
+            m_analyzerPrevButton = nullptr;
+            m_analyzerNextButton = nullptr;
+        }
+    }
+
     refreshPage(static_cast<int>(oasis::OasisPage::Overview));
     auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount,
         m_uniqueGroupCount, m_groupedObjectCount, m_groupMembershipCount);
@@ -259,6 +310,21 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         return;
     }
     if (tag == 12) {
+        refreshPage(5);
+        return;
+    }
+    if (tag >= 20 && tag <= 23) {
+        m_analysisFilter = static_cast<oasis::AnalysisFilter>(tag - 20);
+        m_analysisPage = 0;
+        refreshPage(5);
+        return;
+    }
+    if (tag == 24 || tag == 25) {
+        auto const pageCount = oasis::levelAnalysisPageCount(
+            m_levelAnalysis, m_analysisFilter, 3
+        );
+        if (tag == 24 && m_analysisPage > 0) --m_analysisPage;
+        if (tag == 25 && m_analysisPage + 1 < static_cast<int>(pageCount)) ++m_analysisPage;
         refreshPage(5);
         return;
     }
@@ -412,14 +478,41 @@ void OasisPopup::refreshPage(int page) {
         if (m_memberNextButton) m_memberNextButton->setVisible(false);
         if (m_triggerPrevButton) m_triggerPrevButton->setVisible(false);
         if (m_triggerNextButton) m_triggerNextButton->setVisible(false);
+        for (std::size_t i = 0; i < m_analyzerFilterButtons.size(); ++i) {
+            auto button = m_analyzerFilterButtons[i];
+            if (!button) continue;
+            button->setVisible(true);
+            button->setColor(static_cast<int>(m_analysisFilter) == static_cast<int>(i)
+                ? ccc3(255, 220, 90) : ccc3(255, 255, 255));
+        }
+        auto const analyzerPages = oasis::levelAnalysisPageCount(
+            m_levelAnalysis, m_analysisFilter, 3
+        );
+        if (m_analyzerPrevButton) {
+            m_analyzerPrevButton->setVisible(analyzerPages > 1);
+            m_analyzerPrevButton->setEnabled(m_analysisPage > 0);
+        }
+        if (m_analyzerNextButton) {
+            m_analyzerNextButton->setVisible(analyzerPages > 1);
+            m_analyzerNextButton->setEnabled(
+                m_analysisPage + 1 < static_cast<int>(analyzerPages)
+            );
+        }
         if (m_pageTitle) m_pageTitle->setString("LEVEL ANALYZER");
         if (m_pageDescription) {
             m_pageDescription->setScale(0.38f);
-            auto report = oasis::formatLevelAnalysis(m_levelAnalysis);
+            auto report = oasis::formatLevelAnalysisPage(
+                m_levelAnalysis, m_analysisFilter, static_cast<std::size_t>(m_analysisPage), 3
+            );
             m_pageDescription->setString(report.c_str());
         }
         return;
     }
+    for (auto button : m_analyzerFilterButtons) {
+        if (button) button->setVisible(false);
+    }
+    if (m_analyzerPrevButton) m_analyzerPrevButton->setVisible(false);
+    if (m_analyzerNextButton) m_analyzerNextButton->setVisible(false);
     if (page == 4) {
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_levelStats) m_levelStats->setVisible(false);
