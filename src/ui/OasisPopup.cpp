@@ -479,7 +479,7 @@ void OasisPopup::refreshPage(int page) {
         }
         auto description = std::string(content.description) + "\n\n"
             + oasis::formatTriggerInspector(m_triggerInspector, m_triggerPage, 8)
-            + "\\n" + oasis::formatTriggerTargets(m_triggerTargets, 2);
+            + "\n" + oasis::formatTriggerTargets(m_triggerTargets, 2);
         m_pageDescription->setString(description.c_str());
         auto const pageCount = oasis::triggerInspectorPageCount(
             m_triggerInspector.objectIndices.size(), 8
