@@ -27,15 +27,20 @@ protected:
     cocos2d::CCMenuItemLabel* m_groupPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_groupNextButton = nullptr;
     int m_groupPage = 0;
+    EditorUI* m_editorUI = nullptr;
+    LevelEditorLayer* m_editorLayer = nullptr;
 
     bool init(int objectCount, int selectedCount, int triggerCount,
         int uniqueGroupCount, int groupedObjectCount, int groupMembershipCount,
-        std::vector<oasis::GroupSummary> groupSummaries);
+        std::vector<oasis::GroupSummary> groupSummaries,
+        EditorUI* editorUI, LevelEditorLayer* editorLayer);
+    void selectGroupMembers(int groupId);
     void onSelectPage(cocos2d::CCObject* sender);
     void refreshPage(int page);
 
 public:
     static OasisPopup* create(int objectCount = -1, int selectedCount = 0, int triggerCount = 0,
         int uniqueGroupCount = 0, int groupedObjectCount = 0, int groupMembershipCount = 0,
-        std::vector<oasis::GroupSummary> groupSummaries = {});
+        std::vector<oasis::GroupSummary> groupSummaries = {},
+        EditorUI* editorUI = nullptr, LevelEditorLayer* editorLayer = nullptr);
 };
