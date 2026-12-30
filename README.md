@@ -4,7 +4,7 @@
 
 Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to preserve and improve the EdiTool 1.5 feature set while adding a broader professional editor toolkit, advanced workflows, 3D/animation pipelines, and optional AI assistance.
 
-> **Current status: early source foundation; Windows build verified in CI.** The main-menu and editor launch buttons, five-tab control center, read-only level snapshot, Group Inspector, and read-only group diagnostics, trigger-list pagination, configured trigger target-group reference analysis, and a tested read-only Level Analyzer model are implemented. The standalone C++ model/diagnostic tests pass, and the Windows Geode build completed successfully in GitHub Actions on 2026-12-30. A build artifact containing `elizium.project-oasis.geode` was produced. In-game behavior and layout have not yet been verified.
+> **Current status: early source foundation; Windows build verified in CI.** The main-menu and editor launch buttons, five-tab control center, read-only level snapshot, Group Inspector, and read-only group diagnostics, trigger-list pagination, configured trigger target-group reference analysis, and a read-only Level Analyzer model with regression tests added to CI are implemented. The standalone C++ model/diagnostic tests pass, and the Windows Geode build completed successfully in GitHub Actions on 2026-12-30. A build artifact containing `elizium.project-oasis.geode` was produced. In-game behavior and layout have not yet been verified.
 
 ## Project principles
 
