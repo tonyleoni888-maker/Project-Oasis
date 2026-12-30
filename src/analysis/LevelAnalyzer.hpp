@@ -76,4 +76,63 @@ inline std::string formatLevelAnalysis(LevelAnalysisReport const& report) {
     return result;
 }
 
+enum class AnalysisFilter { All, Errors, Warnings, Info };
+
+inline char const* analysisFilterName(AnalysisFilter filter) {
+    switch (filter) {
+        case AnalysisFilter::Errors: return "ERRORS";
+        case AnalysisFilter::Warnings: return "WARNINGS";
+        case AnalysisFilter::Info: return "INFO";
+        case AnalysisFilter::All: default: return "ALL";
+    }
+}
+
+inline std::vector<LevelAnalysisIssue> filterLevelAnalysis(
+    LevelAnalysisReport const& report, AnalysisFilter filter
+) {
+    std::vector<LevelAnalysisIssue> result;
+    for (auto const& issue : report.issues) {
+        bool matches = filter == AnalysisFilter::All
+            || (filter == AnalysisFilter::Errors && issue.severity == AnalysisSeverity::Error)
+            || (filter == AnalysisFilter::Warnings && issue.severity == AnalysisSeverity::Warning)
+            || (filter == AnalysisFilter::Info && issue.severity == AnalysisSeverity::Info);
+        if (matches) result.push_back(issue);
+    }
+    return result;
+}
+
+inline std::size_t levelAnalysisPageCount(
+    LevelAnalysisReport const& report, AnalysisFilter filter, std::size_t pageSize = 3
+) {
+    if (pageSize == 0) return 0;
+    auto const issues = filterLevelAnalysis(report, filter);
+    return (issues.size() + pageSize - 1) / pageSize;
+}
+
+inline std::string formatLevelAnalysisPage(
+    LevelAnalysisReport const& report, AnalysisFilter filter,
+    std::size_t page, std::size_t pageSize = 3
+) {
+    auto const issues = filterLevelAnalysis(report, filter);
+    auto const pages = pageSize == 0 ? 0 : (issues.size() + pageSize - 1) / pageSize;
+    if (pages == 0) {
+        return "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
+            + "\\nNo findings in this filter.";
+    }
+    if (page >= pages) page = pages - 1;
+    auto const start = page * pageSize;
+    auto const end = std::min(start + pageSize, issues.size());
+    std::string result = "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
+        + " | PAGE " + std::to_string(page + 1) + "/" + std::to_string(pages);
+    for (auto i = start; i < end; ++i) {
+        auto const& issue = issues[i];
+        char const* severity = issue.severity == AnalysisSeverity::Error ? "ERROR"
+            : issue.severity == AnalysisSeverity::Warning ? "WARNING" : "INFO";
+        result += "\\n[" + std::string(severity) + "] " + issue.code
+            + ": " + std::to_string(issue.count) + " — " + issue.summary;
+    }
+    result += "\\nRead-only report; no level data was changed.";
+    return result;
+}
+
 } // namespace oasis
