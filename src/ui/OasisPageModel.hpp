@@ -335,4 +335,42 @@ inline std::string formatGroupInspector(
     return result;
 }
 
-} // namespace oasis
+
+struct TriggerInspector {
+    std::vector<int> objectIndices;
+};
+
+inline TriggerInspector analyzeTriggers(std::vector<int> objectIndices) {
+    objectIndices.erase(
+        std::remove_if(objectIndices.begin(), objectIndices.end(),
+            [](int index) { return index < 0; }),
+        objectIndices.end()
+    );
+    std::sort(objectIndices.begin(), objectIndices.end());
+    objectIndices.erase(std::unique(objectIndices.begin(), objectIndices.end()),
+        objectIndices.end());
+    return {std::move(objectIndices)};
+}
+
+inline std::string formatTriggerInspector(
+    TriggerInspector const& triggers,
+    std::size_t visibleSlots = 16
+) {
+    std::string result = "TRIGGER INSPECTOR | "
+        + std::to_string(triggers.objectIndices.size())
+        + (triggers.objectIndices.size() == 1 ? " trigger" : " triggers");
+    if (triggers.objectIndices.empty()) return result + "\\nNo trigger objects found.";
+    if (visibleSlots == 0) visibleSlots = 16;
+    result += "\\nEditor object slots: ";
+    auto const shown = std::min(triggers.objectIndices.size(), visibleSlots);
+    for (std::size_t i = 0; i < shown; ++i) {
+        if (i != 0) result += ", ";
+        result += std::to_string(triggers.objectIndices[i]);
+    }
+    if (triggers.objectIndices.size() > shown) {
+        result += " +" + std::to_string(triggers.objectIndices.size() - shown) + " more";
+    }
+    result += "\\nRead-only overview; no trigger properties are changed.";
+    return result;
+}
+\n} // namespace oasis
