@@ -350,6 +350,7 @@ void OasisPopup::selectTriggerObjects() {
 
 void OasisPopup::refreshPage(int page) {
     if (page == 4) {
+        if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_levelStats) m_levelStats->setVisible(false);
         if (m_pageDescription) m_pageDescription->setVisible(false);
         if (m_groupDetail) m_groupDetail->setVisible(true);
@@ -430,6 +431,11 @@ void OasisPopup::refreshPage(int page) {
     }
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (page == static_cast<int>(oasis::OasisPage::Editor) && m_pageDescription) {
+        if (m_pageTitle) m_pageTitle->setString(content.title);
+        if (m_selectTriggersButton) {
+            m_selectTriggersButton->setVisible(true);
+            m_selectTriggersButton->setEnabled(true);
+        }
         auto description = std::string(content.description) + "\n\n"
             + oasis::formatTriggerInspector(m_triggerInspector);
         m_pageDescription->setString(description.c_str());
