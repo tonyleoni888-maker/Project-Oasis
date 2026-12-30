@@ -291,6 +291,21 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         }
     }
 
+    auto analyzerRefreshLabel = CCLabelBMFont::create("REFRESH", "bigFont.fnt");
+    if (analyzerRefreshLabel) {
+        analyzerRefreshLabel->setScale(0.40f);
+        m_analyzerRefreshButton = CCMenuItemLabel::create(
+            analyzerRefreshLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_analyzerRefreshButton) {
+            m_analyzerRefreshButton->setTag(26);
+            m_analyzerRefreshButton->setID("project-oasis-analyzer-refresh");
+            m_analyzerRefreshButton->setPosition(ccp(0.f, 28.f));
+            m_analyzerRefreshButton->setVisible(false);
+            navMenu->addChild(m_analyzerRefreshButton);
+        }
+    }
+
     refreshPage(static_cast<int>(oasis::OasisPage::Overview));
     auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount,
         m_uniqueGroupCount, m_groupedObjectCount, m_groupMembershipCount);
@@ -317,6 +332,15 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         m_analysisFilter = static_cast<oasis::AnalysisFilter>(tag - 20);
         m_analysisPage = 0;
         refreshPage(5);
+        return;
+    }
+    if (tag == 26) {
+        if (refreshAnalyzerSnapshot()) refreshPage(5);
+        else FLAlertLayer::create(
+            "Project Oasis",
+            "The current editor level could not be refreshed. The previous report was kept.",
+            "OK"
+        )->show();
         return;
     }
     if (tag == 24 || tag == 25) {
@@ -462,6 +486,47 @@ void OasisPopup::selectTriggerObjects() {
     log::info("Project Oasis: selected {} trigger objects.", selected->count());
 }
 
+bool OasisPopup::refreshAnalyzerSnapshot() {
+    if (!m_editorLayer) return false;
+    auto objects = m_editorLayer->getAllObjects();
+    if (!objects) return false;
+
+    std::vector<oasis::GroupAssignment> groupAssignments;
+    std::vector<oasis::TriggerTargetAssignment> triggerTargets;
+    std::vector<int> triggerObjectIndices;
+    auto const objectCount = static_cast<int>(objects->count());
+    for (unsigned int i = 0; i < objects->count(); ++i) {
+        auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
+        if (!object) continue;
+        if (object->isTrigger()) {
+            triggerObjectIndices.push_back(static_cast<int>(i));
+            if (auto effect = typeinfo_cast<EffectGameObject*>(object)) {
+                if (effect->m_targetGroupID > 0) {
+                    triggerTargets.push_back({
+                        static_cast<int>(i), effect->m_targetGroupID
+                    });
+                }
+            }
+        }
+        if (object->m_groups && object->m_groupCount > 0) {
+            auto const count = std::min<int>(object->m_groupCount, 10);
+            for (int groupIndex = 0; groupIndex < count; ++groupIndex) {
+                auto const groupId = static_cast<int>((*object->m_groups)[groupIndex]);
+                if (groupId > 0) {
+                    groupAssignments.push_back({static_cast<int>(i), groupId});
+                }
+            }
+        }
+    }
+
+    m_groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);
+    m_triggerTargets = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);
+    m_triggerInspector = oasis::analyzeTriggers(std::move(triggerObjectIndices));
+    m_levelAnalysis = oasis::analyzeLevel(m_groupDiagnostics, m_triggerTargets);
+    m_analysisPage = 0;
+    return true;
+}
+
 void OasisPopup::refreshPage(int page) {
     if (page == 5) {
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
@@ -498,6 +563,7 @@ void OasisPopup::refreshPage(int page) {
                 m_analysisPage + 1 < static_cast<int>(analyzerPages)
             );
         }
+        if (m_analyzerRefreshButton) m_analyzerRefreshButton->setVisible(true);
         if (m_pageTitle) m_pageTitle->setString("LEVEL ANALYZER");
         if (m_pageDescription) {
             m_pageDescription->setScale(0.38f);
@@ -513,6 +579,7 @@ void OasisPopup::refreshPage(int page) {
     }
     if (m_analyzerPrevButton) m_analyzerPrevButton->setVisible(false);
     if (m_analyzerNextButton) m_analyzerNextButton->setVisible(false);
+    if (m_analyzerRefreshButton) m_analyzerRefreshButton->setVisible(false);
     if (page == 4) {
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_levelStats) m_levelStats->setVisible(false);
