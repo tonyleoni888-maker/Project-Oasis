@@ -4,7 +4,7 @@
 
 Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to preserve and improve the EdiTool 1.5 feature set while adding a broader professional editor toolkit, advanced workflows, 3D/animation pipelines, and optional AI assistance.
 
-> **Current status: early source foundation.** The mod has main-menu and editor launch buttons, an interactive five-tab control center, and an on-open read-only snapshot showing object and selection counts, selection percentage, trigger count, unique regular group IDs, grouped/ungrouped objects, and group memberships. The pure C++ snapshot model and regression tests pass locally with Clang and GCC. The Geode-dependent source still needs a Windows SDK build and in-game verification; advanced editing features are not yet implemented.
+> **Current status: early source foundation; Windows build verified in CI.** The main-menu and editor launch buttons, five-tab control center, read-only level snapshot, Group Inspector, and read-only group diagnostics are implemented. The standalone C++ model/diagnostic tests pass, and the Windows Geode build completed successfully in GitHub Actions on 2026-12-30. A build artifact containing `elizium.project-oasis.geode` was produced. In-game behavior and layout have not yet been verified.
 
 ## Project principles
 
@@ -26,7 +26,7 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 - `tests/page_model_test.cpp` and `tests/group_diagnostics_test.cpp`: standalone regression tests.
 - `.github/workflows/build.yml`: model and diagnostics tests plus Windows Geode build workflow.
 
-The current control center is an early foundation. Counts are a read-only snapshot captured when the popup opens; they do not update while it remains open. The Groups tab lists regular group IDs and the number of objects assigned to each, sorted by group ID, with seven groups per page and previous/next navigation. It also shows up to eight current editor object-slot indices per group (with a remaining-count indicator for larger groups). These are positions in the current `getAllObjects()` snapshot, not stable object IDs; they can change after edits and are diagnostic references only. The underlying group-analysis model supports reverse lookup from an editor object slot to all of its regular group IDs, per-group detail pagination (12 entries per page by default), and safe page/group selection helpers. Clickable group selectors build a fresh selection from the live editor object list when clicked; the existing selection is replaced only after a non-empty live match list has been built. This source implementation still requires a Geode SDK build and in-game verification.
+The current control center is an early foundation. Counts are a read-only snapshot captured when the popup opens; they do not update while it remains open. The Groups tab lists regular group IDs and the number of objects assigned to each, sorted by group ID, with seven groups per page and previous/next navigation. It also shows up to eight current editor object-slot indices per group (with a remaining-count indicator for larger groups). These are positions in the current `getAllObjects()` snapshot, not stable object IDs; they can change after edits and are diagnostic references only. The underlying group-analysis model supports reverse lookup from an editor object slot to all of its regular group IDs, per-group detail pagination (12 entries per page by default), and safe page/group selection helpers. Clickable group selectors build a fresh selection from the live editor object list when clicked; the existing selection is replaced only after a non-empty live match list has been built.
 
 The new `GroupDiagnostics` model is read-only. It counts invalid object-slot references, non-positive group IDs, repeated valid object/group pairs, and groups with exactly one distinct object member. A single-member group is only a review candidate, not automatically classified as corrupt or deleted. Diagnostics do not write to Geometry Dash objects. Actual add/remove/repair operations are deliberately deferred until a native undo-safe editor API is verified. Group statistics cover regular object groups stored in Geometry Dash 2.2091's `m_groups` array; they do not yet include color groups, opacity groups, or advanced parent/child relationship diagnostics. Group slots are read with a maximum of ten entries per object, matching the binding's fixed-size array. See [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md).
 
@@ -36,6 +36,7 @@ The new `GroupDiagnostics` model is read-only. It counts invalid object-slot ref
 - [Roadmap](docs/ROADMAP.md)
 - [Phase 0 plan](docs/plans/PHASE_0_FOUNDATION.md)
 - [EdiTool 1.5 feature inventory](docs/research/EDITOOL_1_5_FEATURE_INVENTORY.md)
+- [Group editing and undo research](docs/research/GROUP_EDITING_RESEARCH.md)
 - [Reference log](docs/research/REFERENCE_LOG.md)
 - [Geode / GD 2.2091 baseline research](docs/technical/GEODE_BASELINE.md)
 - [Build and smoke-test guide](docs/technical/BUILD_AND_TEST.md)
