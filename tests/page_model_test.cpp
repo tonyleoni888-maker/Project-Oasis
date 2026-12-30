@@ -169,7 +169,7 @@ int main() {
     auto targetReport = formatTriggerTargets(targetInspector);
     assert(targetReport.find("2 references | 1 missing") != std::string::npos);
     assert(targetReport.find('\n') != std::string::npos);
-    assert(targetReport.find("\\\\n") == std::string::npos);
+    assert(targetReport.find("\\n") == std::string::npos);
     assert(targetReport.find("TRIGGER SLOT 9 -> GROUP 7 (3 objects)") != std::string::npos);
     assert(targetReport.find("TRIGGER SLOT 3 -> GROUP 99 (missing)") != std::string::npos);
     assert(formatTriggerTargets({}).find("0 references | 0 missing") != std::string::npos);
