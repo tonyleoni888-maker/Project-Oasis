@@ -97,11 +97,13 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
                     bool hasRegularGroup = false;
                     for (int groupIndex = 0; groupIndex < groupCount; ++groupIndex) {
                         auto const groupId = static_cast<int>((*object->m_groups)[groupIndex]);
+                        // Keep invalid IDs in the diagnostic input; analyzeGroups()
+                        // and target resolution independently ignore non-positive IDs.
+                        groupAssignments.push_back({static_cast<int>(i), groupId});
                         if (groupId <= 0) continue;
                         hasRegularGroup = true;
                         ++groupMembershipCount;
                         uniqueGroupIds.insert(groupId);
-                        groupAssignments.push_back({static_cast<int>(i), groupId});
                     }
                     if (hasRegularGroup) ++groupedObjectCount;
                 }
