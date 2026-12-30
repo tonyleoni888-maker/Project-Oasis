@@ -35,3 +35,6 @@
 - Produce the CI artifact `geode-build-win`, containing `elizium.project-oasis.geode`.
 - In-game load, interaction, layout and undo/redo behavior remain unverified; group mutation remains deferred pending undo-safe API verification.
 - Fix escaped newline sequences in the configured trigger target report so entries render on separate lines.
+- Add a pure read-only Level Analyzer model that aggregates invalid object slots, invalid group IDs, duplicate assignments, unresolved configured trigger targets, and single-member review candidates with error/warning/info severity.
+- Add standalone Level Analyzer regression tests for clean reports, severity totals, missing target references, and the non-error classification of single-member groups.
+- Correct the Editor tab separator so the trigger target report starts on a new line.
