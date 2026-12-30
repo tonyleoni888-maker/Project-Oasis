@@ -20,6 +20,9 @@ protected:
     cocos2d::CCMenuItemLabel* m_memberPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_memberNextButton = nullptr;
     cocos2d::CCMenuItemLabel* m_selectTriggersButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_triggerPrevButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_triggerNextButton = nullptr;
+    int m_triggerPage = 0;
     int m_selectedGroupId = 0;
     int m_memberPage = 0;
     int m_objectCount = -1;
