@@ -4,7 +4,7 @@
 
 Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to preserve and improve the EdiTool 1.5 feature set while adding a broader professional editor toolkit, advanced workflows, 3D/animation pipelines, and optional AI assistance.
 
-> **Current status: early source foundation; Windows build verified in CI.** The main-menu and editor launch buttons, six-tab control center, read-only level snapshot, Group Inspector, and read-only group diagnostics, trigger-list pagination, configured trigger target-group reference analysis, and a read-only Level Analyzer model with regression tests added to CI are implemented. The Level Analyzer is now exposed in its own control-center tab. The standalone C++ model/diagnostic tests pass, and the Windows Geode build completed successfully in GitHub Actions on 2026-12-30. A build artifact containing `elizium.project-oasis.geode` was produced. In-game behavior and layout have not yet been verified.
+> **Current status: early source foundation; Windows build verified in CI.** The main-menu and editor launch buttons, six-tab control center, read-only level snapshot, Group Inspector, and read-only group diagnostics, trigger-list pagination, configured trigger target-group reference analysis, and a read-only Level Analyzer model with regression tests added to CI are implemented. The Level Analyzer is exposed in its own control-center tab with severity filters and paginated findings. Earlier foundation tests and a Windows build passed in GitHub Actions on 2026-12-30; the latest filter/pagination changes are awaiting a fresh CI result. A build artifact containing `elizium.project-oasis.geode` was produced. In-game behavior and layout have not yet been verified.
 
 ## Project principles
 
@@ -23,7 +23,7 @@ Project Oasis is a feature-expanded successor to EdiTool 1.5. Its purpose is to 
 - `src/ui/OasisPopup.cpp`: interactive Overview / Editor / Art / 3D & AI / Groups control center.
 - `src/ui/OasisPageModel.hpp`: page content, validated level snapshot analysis, deterministic group aggregation, trigger-slot pagination, and configured target-group reference analysis.
 - `src/ui/GroupDiagnostics.hpp`: non-destructive diagnostics for invalid slots, invalid group IDs, duplicate assignments, and single-member groups.
-- `src/analysis/LevelAnalyzer.hpp`: deterministic severity aggregation of those diagnostics and unresolved configured trigger targets, displayed in the ANALYZE tab.
+- `src/analysis/LevelAnalyzer.hpp`: deterministic severity aggregation, severity filtering, and paginated read-only findings displayed in the ANALYZE tab.
 - `tests/page_model_test.cpp`, `tests/group_diagnostics_test.cpp`, and `tests/level_analysis_test.cpp`: standalone regression tests.
 - `.github/workflows/build.yml`: model and diagnostics tests plus Windows Geode build workflow.
 
