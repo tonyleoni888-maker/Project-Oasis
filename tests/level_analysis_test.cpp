@@ -42,6 +42,26 @@ int main() {
     assert(singletonReport.errorCount == 0 && singletonReport.warningCount == 0);
     assert(singletonReport.infoCount == 1);
 
+    auto errors = filterLevelAnalysis(report, AnalysisFilter::Errors);
+    auto warnings = filterLevelAnalysis(report, AnalysisFilter::Warnings);
+    auto infos = filterLevelAnalysis(report, AnalysisFilter::Info);
+    auto all = filterLevelAnalysis(report, AnalysisFilter::All);
+    assert(errors.size() == 2 && warnings.size() == 2 && infos.size() == 1);
+    assert(all.size() == 5);
+    assert(levelAnalysisPageCount(report, AnalysisFilter::All, 2) == 3);
+    assert(levelAnalysisPageCount(report, AnalysisFilter::Errors, 1) == 2);
+    assert(levelAnalysisPageCount(report, AnalysisFilter::Info, 3) == 1);
+    assert(levelAnalysisPageCount(report, AnalysisFilter::Warnings, 0) == 0);
+    auto firstPage = formatLevelAnalysisPage(report, AnalysisFilter::All, 0, 2);
+    auto lastPage = formatLevelAnalysisPage(report, AnalysisFilter::All, 99, 2);
+    auto emptyPage = formatLevelAnalysisPage(report, AnalysisFilter::Info, 5, 0);
+    assert(firstPage.find("PAGE 1/3") != std::string::npos);
+    assert(firstPage.find("invalid-object-slot") != std::string::npos);
+    assert(firstPage.find("missing-trigger-target") == std::string::npos);
+    assert(lastPage.find("PAGE 3/3") != std::string::npos);
+    assert(lastPage.find("single-member-group") != std::string::npos);
+    assert(emptyPage.find("No findings in this filter") != std::string::npos);
+
     TriggerTargetInspector resolvedOnly;
     resolvedOnly.links = {{2, 5, {0, 1}}};
     auto resolvedReport = analyzeLevel({}, resolvedOnly);
