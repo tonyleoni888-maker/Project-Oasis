@@ -352,23 +352,34 @@ inline TriggerInspector analyzeTriggers(std::vector<int> objectIndices) {
     return {std::move(objectIndices)};
 }
 
+inline std::size_t triggerInspectorPageCount(
+    std::size_t triggerCount,
+    std::size_t pageSize = 8
+) noexcept {
+    if (triggerCount == 0) return 0;
+    if (pageSize == 0) pageSize = 8;
+    return (triggerCount + pageSize - 1) / pageSize;
+}
+
 inline std::string formatTriggerInspector(
     TriggerInspector const& triggers,
-    std::size_t visibleSlots = 16
+    int pageIndex = 0,
+    std::size_t pageSize = 8
 ) {
     std::string result = "TRIGGER INSPECTOR | "
         + std::to_string(triggers.objectIndices.size())
         + (triggers.objectIndices.size() == 1 ? " trigger" : " triggers");
     if (triggers.objectIndices.empty()) return result + "\nNo trigger objects found.";
-    if (visibleSlots == 0) visibleSlots = 16;
-    result += "\nEditor object slots: ";
-    auto const shown = std::min(triggers.objectIndices.size(), visibleSlots);
-    for (std::size_t i = 0; i < shown; ++i) {
-        if (i != 0) result += ", ";
-        result += std::to_string(triggers.objectIndices[i]);
-    }
-    if (triggers.objectIndices.size() > shown) {
-        result += " +" + std::to_string(triggers.objectIndices.size() - shown) + " more";
+    if (pageSize == 0) pageSize = 8;
+    auto const pageCount = triggerInspectorPageCount(triggers.objectIndices.size(), pageSize);
+    auto const safePage = std::max(0, std::min(pageIndex, static_cast<int>(pageCount - 1)));
+    auto const start = static_cast<std::size_t>(safePage) * pageSize;
+    auto const end = std::min(triggers.objectIndices.size(), start + pageSize);
+    result += "\nPAGE " + std::to_string(safePage + 1)
+        + "/" + std::to_string(pageCount) + " | editor slots: ";
+    for (auto index = start; index < end; ++index) {
+        if (index != start) result += ", ";
+        result += std::to_string(triggers.objectIndices[index]);
     }
     result += "\nRead-only overview; no trigger properties are changed.";
     return result;
