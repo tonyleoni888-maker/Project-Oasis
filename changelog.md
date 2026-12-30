@@ -20,7 +20,7 @@
 - Harden group-selector construction so failed UI element creation cannot shift button-to-group index mapping; null slots are safely skipped during refresh.
 - Add live Group Inspector selection: clicking a group scans the current editor objects for that regular group and replaces the selection only when at least one current member is found; empty/unavailable results preserve the existing selection.
 - Re-read current object/group membership at click time rather than relying on potentially stale snapshot slot indices.
-- Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.
+- Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.\n- Add a read-only Trigger Inspector overview in the Editor tab, listing sorted unique editor object slots classified by `GameObject::isTrigger()`, with total count and overflow handling.\n- Add regression tests for empty, duplicate, invalid, single and overflow trigger-slot inputs.
 - Display the read-only diagnostics report directly in the Groups tab alongside selected-group member details.
 - Treat single-member groups as review candidates only; no automatic cleanup or mutation is performed.
 - Add standalone regression tests for diagnostics and include them in GitHub Actions.
