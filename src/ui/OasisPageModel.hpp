@@ -359,9 +359,9 @@ inline std::string formatTriggerInspector(
     std::string result = "TRIGGER INSPECTOR | "
         + std::to_string(triggers.objectIndices.size())
         + (triggers.objectIndices.size() == 1 ? " trigger" : " triggers");
-    if (triggers.objectIndices.empty()) return result + "\\nNo trigger objects found.";
+    if (triggers.objectIndices.empty()) return result + "\nNo trigger objects found.";
     if (visibleSlots == 0) visibleSlots = 16;
-    result += "\\nEditor object slots: ";
+    result += "\nEditor object slots: ";
     auto const shown = std::min(triggers.objectIndices.size(), visibleSlots);
     for (std::size_t i = 0; i < shown; ++i) {
         if (i != 0) result += ", ";
@@ -370,7 +370,7 @@ inline std::string formatTriggerInspector(
     if (triggers.objectIndices.size() > shown) {
         result += " +" + std::to_string(triggers.objectIndices.size() - shown) + " more";
     }
-    result += "\\nRead-only overview; no trigger properties are changed.";
+    result += "\nRead-only overview; no trigger properties are changed.";
     return result;
 }
 \n} // namespace oasis
