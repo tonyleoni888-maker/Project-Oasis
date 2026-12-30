@@ -205,6 +205,34 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         }
     }
 
+    auto triggerPrevLabel = CCLabelBMFont::create("TRIGGER PREV", "bigFont.fnt");
+    auto triggerNextLabel = CCLabelBMFont::create("TRIGGER NEXT", "bigFont.fnt");
+    if (triggerPrevLabel && triggerNextLabel) {
+        triggerPrevLabel->setScale(0.36f);
+        triggerNextLabel->setScale(0.36f);
+        m_triggerPrevButton = CCMenuItemLabel::create(
+            triggerPrevLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        m_triggerNextButton = CCMenuItemLabel::create(
+            triggerNextLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_triggerPrevButton && m_triggerNextButton) {
+            m_triggerPrevButton->setTag(10);
+            m_triggerNextButton->setTag(11);
+            m_triggerPrevButton->setID("project-oasis-trigger-prev");
+            m_triggerNextButton->setID("project-oasis-trigger-next");
+            m_triggerPrevButton->setPosition(ccp(-76.f, -44.f));
+            m_triggerNextButton->setPosition(ccp(76.f, -44.f));
+            m_triggerPrevButton->setVisible(false);
+            m_triggerNextButton->setVisible(false);
+            navMenu->addChild(m_triggerPrevButton);
+            navMenu->addChild(m_triggerNextButton);
+        } else {
+            m_triggerPrevButton = nullptr;
+            m_triggerNextButton = nullptr;
+        }
+    }
+
     refreshPage(static_cast<int>(oasis::OasisPage::Overview));
     auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount,
         m_uniqueGroupCount, m_groupedObjectCount, m_groupMembershipCount);
@@ -225,6 +253,15 @@ void OasisPopup::onSelectPage(CCObject* sender) {
     }
     if (tag == 9) {
         selectTriggerObjects();
+        return;
+    }
+    if (tag == 10 || tag == 11) {
+        auto const pageCount = oasis::triggerInspectorPageCount(
+            m_triggerInspector.objectIndices.size(), 8
+        );
+        if (tag == 10 && m_triggerPage > 0) --m_triggerPage;
+        if (tag == 11 && m_triggerPage + 1 < static_cast<int>(pageCount)) ++m_triggerPage;
+        refreshPage(static_cast<int>(oasis::OasisPage::Editor));
         return;
     }
     if (tag == 7 || tag == 8) {
@@ -429,6 +466,8 @@ void OasisPopup::refreshPage(int page) {
         m_selectTriggersButton->setVisible(page == static_cast<int>(oasis::OasisPage::Editor));
         m_selectTriggersButton->setEnabled(m_triggerInspector.objectIndices.size() > 0);
     }
+    if (m_triggerPrevButton) m_triggerPrevButton->setVisible(false);
+    if (m_triggerNextButton) m_triggerNextButton->setVisible(false);
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (page == static_cast<int>(oasis::OasisPage::Editor) && m_pageDescription) {
         if (m_pageTitle) m_pageTitle->setString(content.title);
@@ -437,8 +476,19 @@ void OasisPopup::refreshPage(int page) {
             m_selectTriggersButton->setEnabled(!m_triggerInspector.objectIndices.empty());
         }
         auto description = std::string(content.description) + "\n\n"
-            + oasis::formatTriggerInspector(m_triggerInspector);
+            + oasis::formatTriggerInspector(m_triggerInspector, m_triggerPage, 8);
         m_pageDescription->setString(description.c_str());
+        auto const pageCount = oasis::triggerInspectorPageCount(
+            m_triggerInspector.objectIndices.size(), 8
+        );
+        if (m_triggerPrevButton) {
+            m_triggerPrevButton->setVisible(pageCount > 1);
+            m_triggerPrevButton->setEnabled(m_triggerPage > 0);
+        }
+        if (m_triggerNextButton) {
+            m_triggerNextButton->setVisible(pageCount > 1);
+            m_triggerNextButton->setEnabled(m_triggerPage + 1 < static_cast<int>(pageCount));
+        }
         return;
     }
     if (m_pageTitle) {
