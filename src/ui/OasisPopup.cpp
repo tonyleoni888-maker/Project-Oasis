@@ -190,6 +190,21 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         }
     }
 
+    auto triggerSelectLabel = CCLabelBMFont::create("SELECT TRIGGERS", "bigFont.fnt");
+    if (triggerSelectLabel) {
+        triggerSelectLabel->setScale(0.42f);
+        m_selectTriggersButton = CCMenuItemLabel::create(
+            triggerSelectLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_selectTriggersButton) {
+            m_selectTriggersButton->setTag(9);
+            m_selectTriggersButton->setID("project-oasis-select-triggers");
+            m_selectTriggersButton->setPosition(ccp(0.f, -66.f));
+            m_selectTriggersButton->setVisible(false);
+            navMenu->addChild(m_selectTriggersButton);
+        }
+    }
+
     refreshPage(static_cast<int>(oasis::OasisPage::Overview));
     auto snapshot = oasis::formatLevelSnapshot(m_objectCount, m_selectedCount, m_triggerCount,
         m_uniqueGroupCount, m_groupedObjectCount, m_groupMembershipCount);
@@ -206,6 +221,10 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         if (tag == 5 && m_groupPage > 0) --m_groupPage;
         if (tag == 6 && m_groupPage + 1 < pageCount) ++m_groupPage;
         refreshPage(4);
+        return;
+    }
+    if (tag == 9) {
+        selectTriggerObjects();
         return;
     }
     if (tag == 7 || tag == 8) {
@@ -288,6 +307,47 @@ void OasisPopup::selectGroupMembers(int groupId) {
     log::info("Project Oasis: selected {} objects from group {}.", selected->count(), groupId);
 }
 
+void OasisPopup::selectTriggerObjects() {
+    if (!m_editorUI || !m_editorLayer) {
+        log::warn("Project Oasis: trigger selection is unavailable because the editor is no longer active.");
+        return;
+    }
+
+    auto objects = m_editorLayer->getAllObjects();
+    if (!objects) {
+        FLAlertLayer::create(
+            "Project Oasis",
+            "The current level objects could not be read. The existing selection was left unchanged.",
+            "OK"
+        )->show();
+        return;
+    }
+
+    auto selected = CCArray::create();
+    if (!selected) {
+        log::warn("Project Oasis: could not allocate a trigger selection array.");
+        return;
+    }
+
+    for (unsigned int i = 0; i < objects->count(); ++i) {
+        auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
+        if (object && object->isTrigger()) selected->addObject(object);
+    }
+
+    if (selected->count() == 0) {
+        FLAlertLayer::create(
+            "Project Oasis",
+            "No trigger objects were found. The existing editor selection was left unchanged.",
+            "OK"
+        )->show();
+        return;
+    }
+
+    m_editorUI->deselectAll();
+    m_editorUI->selectObjects(selected, true);
+    log::info("Project Oasis: selected {} trigger objects.", selected->count());
+}
+
 void OasisPopup::refreshPage(int page) {
     if (page == 4) {
         if (m_levelStats) m_levelStats->setVisible(false);
@@ -364,6 +424,10 @@ void OasisPopup::refreshPage(int page) {
     if (m_groupNextButton) m_groupNextButton->setVisible(false);
     if (m_memberPrevButton) m_memberPrevButton->setVisible(false);
     if (m_memberNextButton) m_memberNextButton->setVisible(false);
+    if (m_selectTriggersButton) {
+        m_selectTriggersButton->setVisible(page == static_cast<int>(oasis::OasisPage::Editor));
+        m_selectTriggersButton->setEnabled(m_triggerInspector.objectIndices.size() > 0);
+    }
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (page == static_cast<int>(oasis::OasisPage::Editor) && m_pageDescription) {
         auto description = std::string(content.description) + "\n\n"
