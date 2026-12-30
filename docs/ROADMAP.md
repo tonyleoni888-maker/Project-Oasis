@@ -30,6 +30,9 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [ ] Compile the Geode-dependent UI against the matching SDK.
 - [ ] Build the mod and produce a `.geode` package.
 - [ ] Load it in Geometry Dash 2.2091 and verify both launch buttons, all tabs and snapshot values.
+- [x] Add a pure read-only Level Analyzer model that aggregates verified group diagnostics and unresolved configured trigger targets into error/warning/info findings.
+- [x] Add standalone regression tests for the Level Analyzer and include them in CI.
+- [ ] Expose the Level Analyzer in a readable in-game panel with pagination if needed.
 - [ ] Complete evidence-backed EdiTool 1.5 feature inventory.
 
 ## Phase 1 — Minimal stable Geode core
