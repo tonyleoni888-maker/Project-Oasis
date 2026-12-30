@@ -434,7 +434,7 @@ void OasisPopup::refreshPage(int page) {
         if (m_pageTitle) m_pageTitle->setString(content.title);
         if (m_selectTriggersButton) {
             m_selectTriggersButton->setVisible(true);
-            m_selectTriggersButton->setEnabled(true);
+            m_selectTriggersButton->setEnabled(!m_triggerInspector.objectIndices.empty());
         }
         auto description = std::string(content.description) + "\n\n"
             + oasis::formatTriggerInspector(m_triggerInspector);
