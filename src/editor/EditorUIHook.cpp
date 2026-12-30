@@ -96,7 +96,8 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
             objectCount, selectedCount, triggerCount,
             static_cast<int>(uniqueGroupIds.size()),
             groupedObjectCount, groupMembershipCount,
-            oasis::analyzeGroups(std::move(groupAssignments))
+            oasis::analyzeGroups(std::move(groupAssignments)),
+            this, m_oasisEditorLayer
         );
         if (!popup) {
             FLAlertLayer::create(
