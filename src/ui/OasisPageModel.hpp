@@ -340,6 +340,102 @@ struct TriggerInspector {
     std::vector<int> objectIndices;
 };
 
+// The binding's EffectGameObject::m_targetGroupID is property 51.
+// These records describe configured target-group references, not proof that
+// the target is activated during every possible gameplay path.
+struct TriggerTargetAssignment {
+    int triggerObjectIndex;
+    int targetGroupId;
+};
+
+struct TriggerTargetLink {
+    int triggerObjectIndex;
+    int targetGroupId;
+    std::vector<int> targetObjectIndices;
+};
+
+struct TriggerTargetInspector {
+    std::vector<TriggerTargetLink> links;
+    std::vector<TriggerTargetAssignment> missingTargets;
+};
+
+inline TriggerTargetInspector analyzeTriggerTargets(
+    std::vector<TriggerTargetAssignment> targets,
+    std::vector<GroupAssignment> memberships
+) {
+    targets.erase(
+        std::remove_if(targets.begin(), targets.end(),
+            [](TriggerTargetAssignment const& target) {
+                return target.triggerObjectIndex < 0 || target.targetGroupId <= 0;
+            }),
+        targets.end()
+    );
+    std::sort(targets.begin(), targets.end(),
+        [](TriggerTargetAssignment const& a, TriggerTargetAssignment const& b) {
+            if (a.triggerObjectIndex != b.triggerObjectIndex) {
+                return a.triggerObjectIndex < b.triggerObjectIndex;
+            }
+            return a.targetGroupId < b.targetGroupId;
+        });
+    targets.erase(
+        std::unique(targets.begin(), targets.end(),
+            [](TriggerTargetAssignment const& a, TriggerTargetAssignment const& b) {
+                return a.triggerObjectIndex == b.triggerObjectIndex
+                    && a.targetGroupId == b.targetGroupId;
+            }),
+        targets.end()
+    );
+
+    auto const groups = analyzeGroups(std::move(memberships));
+    TriggerTargetInspector result;
+    for (auto const& target : targets) {
+        auto const* group = findGroup(groups, target.targetGroupId);
+        if (!group || group->objectIndices.empty()) {
+            result.missingTargets.push_back(target);
+            continue;
+        }
+        result.links.push_back({
+            target.triggerObjectIndex,
+            target.targetGroupId,
+            group->objectIndices
+        });
+    }
+    return result;
+}
+
+inline std::string formatTriggerTargets(
+    TriggerTargetInspector const& inspector,
+    std::size_t visibleReferences = 5
+) {
+    auto const total = inspector.links.size() + inspector.missingTargets.size();
+    std::string result = "CONFIGURED TARGET GROUPS | "
+        + std::to_string(total) + " references | "
+        + std::to_string(inspector.missingTargets.size()) + " missing";
+    if (total == 0) return result + "\\nNo positive target-group IDs found.";
+    if (visibleReferences == 0) visibleReferences = 5;
+
+    std::size_t shown = 0;
+    for (auto const& link : inspector.links) {
+        if (shown >= visibleReferences) break;
+        result += "\\nTRIGGER SLOT " + std::to_string(link.triggerObjectIndex)
+            + " -> GROUP " + std::to_string(link.targetGroupId)
+            + " (" + std::to_string(link.targetObjectIndices.size())
+            + (link.targetObjectIndices.size() == 1 ? " object)" : " objects)");
+        ++shown;
+    }
+    for (auto const& missing : inspector.missingTargets) {
+        if (shown >= visibleReferences) break;
+        result += "\\nTRIGGER SLOT " + std::to_string(missing.triggerObjectIndex)
+            + " -> GROUP " + std::to_string(missing.targetGroupId) + " (missing)";
+        ++shown;
+    }
+    if (total > shown) {
+        result += "\\n+" + std::to_string(total - shown) + " more references";
+    }
+    result += "\\nRead-only property analysis; no trigger or group data is changed.";
+    return result;
+}
+
 inline TriggerInspector analyzeTriggers(std::vector<int> objectIndices) {
     objectIndices.erase(
         std::remove_if(objectIndices.begin(), objectIndices.end(),
