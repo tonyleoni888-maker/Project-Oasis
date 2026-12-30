@@ -373,4 +373,5 @@ inline std::string formatTriggerInspector(
     result += "\nRead-only overview; no trigger properties are changed.";
     return result;
 }
-\n} // namespace oasis
+
+} // namespace oasis
