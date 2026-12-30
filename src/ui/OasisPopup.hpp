@@ -19,6 +19,7 @@ protected:
     std::vector<int> m_groupPageIds;
     cocos2d::CCMenuItemLabel* m_memberPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_memberNextButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_selectTriggersButton = nullptr;
     int m_selectedGroupId = 0;
     int m_memberPage = 0;
     int m_objectCount = -1;
@@ -41,6 +42,7 @@ protected:
         oasis::TriggerInspector triggerInspector,
         EditorUI* editorUI, LevelEditorLayer* editorLayer);
     void selectGroupMembers(int groupId);
+    void selectTriggerObjects();
     void onSelectPage(cocos2d::CCObject* sender);
     void refreshPage(int page);
 
