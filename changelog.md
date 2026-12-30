@@ -23,6 +23,8 @@
 - Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.\n- Add a read-only Trigger Inspector overview in the Editor tab, listing sorted unique editor object slots classified by `GameObject::isTrigger()`, with total count and overflow handling.
 - Add live **SELECT TRIGGERS** action: re-read current editor objects on click and select all objects for which `isTrigger()` returns true; preserve the prior selection if no live matches are found or the object list is unavailable.
 - Disable the trigger selection action when the popup snapshot contains no triggers.\n- Add bounded trigger-list pagination with previous/next controls, page-boundary clamping and page counts.
+- Read `EffectGameObject::m_targetGroupID` only after a safe Geode type check and resolve configured positive target-group references against the regular group snapshot.
+- Report missing configured target groups without changing trigger or group data.
 - Add regression tests for empty, duplicate, invalid, single and paginated trigger-slot inputs.
 - Display the read-only diagnostics report directly in the Groups tab alongside selected-group member details.
 - Treat single-member groups as review candidates only; no automatic cleanup or mutation is performed.
