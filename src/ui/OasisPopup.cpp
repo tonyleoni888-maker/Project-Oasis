@@ -512,9 +512,8 @@ bool OasisPopup::refreshAnalyzerSnapshot() {
             auto const count = std::min<int>(object->m_groupCount, 10);
             for (int groupIndex = 0; groupIndex < count; ++groupIndex) {
                 auto const groupId = static_cast<int>((*object->m_groups)[groupIndex]);
-                if (groupId > 0) {
-                    groupAssignments.push_back({static_cast<int>(i), groupId});
-                }
+                // Preserve non-positive IDs for the diagnostics pass.
+                groupAssignments.push_back({static_cast<int>(i), groupId});
             }
         }
     }
