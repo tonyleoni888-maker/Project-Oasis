@@ -8,6 +8,7 @@
 
 #include "../ui/OasisPopup.hpp"
 #include "../ui/OasisPageModel.hpp"
+#include "../ui/GroupDiagnostics.hpp"
 
 using namespace geode::prelude;
 
@@ -99,7 +100,8 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
             objectCount, selectedCount, triggerCount,
             static_cast<int>(uniqueGroupIds.size()),
             groupedObjectCount, groupMembershipCount,
-            oasis::analyzeGroups(std::move(groupAssignments)),
+            oasis::analyzeGroups(groupAssignments),
+            oasis::diagnoseGroups(groupAssignments, objectCount),
             this, editorLayer
         );
         if (!popup) {
