@@ -37,4 +37,4 @@
 - Fix escaped newline sequences in the configured trigger target report so entries render on separate lines.
 - Add a pure read-only Level Analyzer model that aggregates invalid object slots, invalid group IDs, duplicate assignments, unresolved configured trigger targets, and single-member review candidates with error/warning/info severity.
 - Add standalone Level Analyzer regression tests for clean reports, severity totals, missing target references, and the non-error classification of single-member groups.
-- Correct the Editor tab separator so the trigger target report starts on a new line.
+- Correct the Editor tab separator so the trigger target report starts on a new line.\n- Add a dedicated ANALYZE tab to the control center, displaying the aggregated read-only level findings with error, warning, and info totals.
