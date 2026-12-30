@@ -14,7 +14,7 @@
 - Add per-group detail lookup and bounded member pagination (12 entries per page by default), including missing-group, empty-group, zero-page-size fallback and page-boundary handling.
 - Document sorted-input preconditions for binary-search group lookups.
 - Add group IDs for each inspector page and validated group selection that resets the member page only after a valid selection.
-- Wire clickable group selectors, selected-group member detail and member-page navigation into the popup UI (Geode build and in-game layout verification still pending).
+- Wire clickable group selectors, selected-group member detail and member-page navigation into the popup UI.
 - Add regression checks for sorted, de-duplicated member slots, reverse lookup, exact member-slot report output and overflow formatting.
 - Add standalone regression tests for page content and snapshot analysis.
 - Harden group-selector construction so failed UI element creation cannot shift button-to-group index mapping; null slots are safely skipped during refresh.
@@ -25,5 +25,6 @@
 - Add standalone regression tests for diagnostics and include them in GitHub Actions.
 - Correct the Geode metadata version format to geode: 6.1.0 after the first Windows CI configure step rejected the prefixed value v6.1.0.
 - Research the official 2.2091 group-editing bindings and document why a native undo-safe write path is not yet approved.
-- Actual group editing remains deferred until the full native undo/redo path is verified.
-- The corrected Windows Geode build is pending; no .geode package or in-game test is claimed.
+- Verify both standalone test suites and the Windows Geode build successfully in GitHub Actions on 2026-12-30.
+- Produce the CI artifact `geode-build-win`, containing `elizium.project-oasis.geode`.
+- In-game load, interaction, layout and undo/redo behavior remain unverified; group mutation remains deferred pending undo-safe API verification.
