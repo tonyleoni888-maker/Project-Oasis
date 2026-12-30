@@ -90,6 +90,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         "ART",
         "3D / AI",
         "GROUPS",
+        "ANALYZE",
     };
     constexpr char const* ids[] = {
         "project-oasis-tab-overview",
@@ -97,6 +98,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         "project-oasis-tab-art",
         "project-oasis-tab-pipeline",
         "project-oasis-tab-groups",
+        "project-oasis-tab-analyze",
     };
 
     for (int i = 0; i < 6; ++i) {
@@ -256,7 +258,11 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         refreshPage(4);
         return;
     }
-    if (tag == 12) {\n        refreshPage(5);\n        return;\n    }\n    if (tag == 9) {
+    if (tag == 12) {\n        refreshPage(5);\n        return;\n    }\n    if (tag == 12) {
+        refreshPage(5);
+        return;
+    }
+    if (tag == 9) {
         selectTriggerObjects();
         return;
     }
@@ -391,6 +397,29 @@ void OasisPopup::selectTriggerObjects() {
 }
 
 void OasisPopup::refreshPage(int page) {
+    if (page == 5) {
+        if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
+        if (m_levelStats) m_levelStats->setVisible(false);
+        if (m_pageDescription) m_pageDescription->setVisible(true);
+        if (m_groupDetail) m_groupDetail->setVisible(false);
+        if (m_groupDiagnosticsLabel) m_groupDiagnosticsLabel->setVisible(false);
+        for (auto button : m_groupSelectButtons) {
+            if (button) button->setVisible(false);
+        }
+        if (m_groupPrevButton) m_groupPrevButton->setVisible(false);
+        if (m_groupNextButton) m_groupNextButton->setVisible(false);
+        if (m_memberPrevButton) m_memberPrevButton->setVisible(false);
+        if (m_memberNextButton) m_memberNextButton->setVisible(false);
+        if (m_triggerPrevButton) m_triggerPrevButton->setVisible(false);
+        if (m_triggerNextButton) m_triggerNextButton->setVisible(false);
+        if (m_pageTitle) m_pageTitle->setString("LEVEL ANALYZER");
+        if (m_pageDescription) {
+            m_pageDescription->setScale(0.38f);
+            auto report = oasis::formatLevelAnalysis(m_levelAnalysis);
+            m_pageDescription->setString(report.c_str());
+        }
+        return;
+    }
     if (page == 4) {
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_levelStats) m_levelStats->setVisible(false);
@@ -456,7 +485,8 @@ void OasisPopup::refreshPage(int page) {
         }
         return;
     }
-    if (m_pageDescription) m_pageDescription->setScale(0.48f);\n    if (m_levelStats) m_levelStats->setVisible(true);
+    if (m_pageDescription) m_pageDescription->setScale(0.48f);\n    if (m_pageDescription) m_pageDescription->setScale(0.48f);
+    if (m_levelStats) m_levelStats->setVisible(true);
     if (m_pageDescription) m_pageDescription->setVisible(true);
     if (m_groupDetail) m_groupDetail->setVisible(false);
     if (m_groupDiagnosticsLabel) m_groupDiagnosticsLabel->setVisible(false);
@@ -511,12 +541,14 @@ OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCo
     oasis::GroupDiagnostics groupDiagnostics,
     oasis::TriggerInspector triggerInspector,
     oasis::TriggerTargetInspector triggerTargets,
+    oasis::LevelAnalysisReport levelAnalysis,
     EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     auto ret = new OasisPopup();
     if (ret && ret->init(objectCount, selectedCount, triggerCount,
         uniqueGroupCount, groupedObjectCount, groupMembershipCount,
         std::move(groupSummaries), std::move(groupDiagnostics),
-        std::move(triggerInspector), std::move(triggerTargets),\n        std::move(levelAnalysis), editorUI, editorLayer)) {
+        std::move(triggerInspector), std::move(triggerTargets),
+        std::move(levelAnalysis), editorUI, editorLayer)) {
         ret->autorelease();
         return ret;
     }
