@@ -20,4 +20,8 @@
 - Harden group-selector construction so failed UI element creation cannot shift button-to-group index mapping; null slots are safely skipped during refresh.
 - Add live Group Inspector selection: clicking a group scans the current editor objects for that regular group and replaces the selection only when at least one current member is found; empty/unavailable results preserve the existing selection.
 - Re-read current object/group membership at click time rather than relying on potentially stale snapshot slot indices.
+- Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.
+- Treat single-member groups as review candidates only; no automatic cleanup or mutation is performed.
+- Add standalone regression tests for diagnostics and include them in GitHub Actions.
+- Actual group editing remains deferred until a verified native undo-safe API is available.
 - Geode build and in-game selection behavior remain unverified.
