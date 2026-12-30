@@ -16,6 +16,8 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Read the current selected-object count, including single-object selection.
 - [x] Calculate selected/unselected counts and a rounded one-decimal selection percentage with bounds validation.
 - [x] Count trigger objects using the verified Geometry Dash 2.2091 GameObject binding.
+- [x] Read `EffectGameObject::m_targetGroupID` through a safe type check and resolve configured positive target-group references against the regular group snapshot.
+- [x] Report configured references whose target group is missing; keep the analysis read-only.
 - [x] Count unique regular group IDs, grouped/ungrouped objects, and regular group memberships from the 2.2091 GameObject group array.
 - [x] Add a read-only Group Inspector tab with deterministic group-ID ordering and per-group object counts.
 - [x] Show up to eight current editor object-slot indices per group, with overflow count; document that these are snapshot positions, not persistent object IDs.
