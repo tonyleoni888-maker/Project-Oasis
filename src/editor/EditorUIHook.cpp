@@ -83,7 +83,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
                 if (object->isTrigger()) {
                     ++triggerCount;
                     triggerObjectIndices.push_back(static_cast<int>(i));
-                    if (auto effect = geode::typeinfo_cast<EffectGameObject*>(object)) {
+                    if (auto effect = typeinfo_cast<EffectGameObject*>(object)) {
                         if (effect->m_targetGroupID > 0) {
                             triggerTargets.push_back({
                                 static_cast<int>(i), effect->m_targetGroupID
