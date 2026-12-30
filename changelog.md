@@ -21,6 +21,7 @@
 - Add live Group Inspector selection: clicking a group scans the current editor objects for that regular group and replaces the selection only when at least one current member is found; empty/unavailable results preserve the existing selection.
 - Re-read current object/group membership at click time rather than relying on potentially stale snapshot slot indices.
 - Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.
+- Display the read-only diagnostics report directly in the Groups tab alongside selected-group member details.
 - Treat single-member groups as review candidates only; no automatic cleanup or mutation is performed.
 - Add standalone regression tests for diagnostics and include them in GitHub Actions.
 - Correct the Geode metadata version format to geode: 6.1.0 after the first Windows CI configure step rejected the prefixed value v6.1.0.
