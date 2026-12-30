@@ -154,4 +154,28 @@ int main() {
     assert(triggerPage2.find("PAGE 2/3 | editor slots: 2, 3") != std::string::npos);
     assert(triggerPage3.find("PAGE 3/3 | editor slots: 4") != std::string::npos);
     assert(formatTriggerInspector(manyTriggers, 0, 0).find("PAGE 1/1") != std::string::npos);
+
+    auto targetInspector = analyzeTriggerTargets(
+        {{9, 7}, {3, 99}, {9, 7}, {-1, 8}, {8, 0}, {2, -4}},
+        {{1, 7}, {2, 7}, {4, 8}, {4, 7}, {-1, 9}, {5, 0}}
+    );
+    assert(targetInspector.links.size() == 1);
+    assert(targetInspector.links[0].triggerObjectIndex == 9);
+    assert(targetInspector.links[0].targetGroupId == 7);
+    assert((targetInspector.links[0].targetObjectIndices == std::vector<int>{1, 2, 4}));
+    assert(targetInspector.missingTargets.size() == 1);
+    assert(targetInspector.missingTargets[0].triggerObjectIndex == 3);
+    assert(targetInspector.missingTargets[0].targetGroupId == 99);
+    auto targetReport = formatTriggerTargets(targetInspector);
+    assert(targetReport.find("1 references | 1 missing") != std::string::npos);
+    assert(targetReport.find("TRIGGER SLOT 9 -> GROUP 7 (3 objects)") != std::string::npos);
+    assert(targetReport.find("TRIGGER SLOT 3 -> GROUP 99 (missing)") != std::string::npos);
+    assert(formatTriggerTargets({}).find("0 references | 0 missing") != std::string::npos);
+    auto manyTargetRefs = analyzeTriggerTargets(
+        {{8, 99}, {1, 7}, {2, 7}, {3, 8}, {4, 77}},
+        {{1, 7}, {2, 7}, {3, 8}}
+    );
+    assert(manyTargetRefs.links.size() == 2);
+    assert(manyTargetRefs.missingTargets.size() == 3);
+    assert(formatTriggerTargets(manyTargetRefs, 2).find("+3 more references") != std::string::npos);
 }
