@@ -24,6 +24,12 @@ jobs:
       - name: Run page model tests
         run: ./page_model_test
 
+      - name: Compile group diagnostics tests
+        run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/group_diagnostics_test.cpp -o group_diagnostics_test
+
+      - name: Run group diagnostics tests
+        run: ./group_diagnostics_test
+
   build-windows:
     name: Build Windows Geode mod
     runs-on: ubuntu-latest
