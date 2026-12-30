@@ -109,7 +109,7 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         }
         auto selectedObjects = getSelectedObjects();
         auto const selectedCount = m_selectedObject ? 1 : (selectedObjects ? selectedObjects->count() : 0);
-        auto groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);auto groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);
+        auto groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);
         auto triggerTargetInspector = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);
         auto levelAnalysis = oasis::analyzeLevel(groupDiagnostics, triggerTargetInspector);
         auto popup = OasisPopup::create(
