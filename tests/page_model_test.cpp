@@ -136,13 +136,13 @@ int main() {
     assert((triggerSlots.objectIndices == std::vector<int>{0, 2, 4, 9}));
     assert(triggerInspectorPageCount(triggerSlots.objectIndices.size(), 2) == 2);
     assert(formatTriggerInspector(triggerSlots) ==
-        "TRIGGER INSPECTOR | 4 triggers\\nPAGE 1/1 | editor slots: 0, 2, 4, 9"
-        "\\nRead-only overview; no trigger properties are changed.");
+        "TRIGGER INSPECTOR | 4 triggers\nPAGE 1/1 | editor slots: 0, 2, 4, 9"
+        "\nRead-only overview; no trigger properties are changed.");
     auto noTriggers = analyzeTriggers({-1, -8});
     assert(noTriggers.objectIndices.empty());
     assert(triggerInspectorPageCount(0, 8) == 0);
     assert(formatTriggerInspector(noTriggers) ==
-        "TRIGGER INSPECTOR | 0 triggers\\nNo trigger objects found.");
+        "TRIGGER INSPECTOR | 0 triggers\nNo trigger objects found.");
     auto oneTrigger = analyzeTriggers({3, 3});
     assert(formatTriggerInspector(oneTrigger).find("1 trigger") != std::string::npos);
     auto manyTriggers = analyzeTriggers({0, 1, 2, 3, 4});
