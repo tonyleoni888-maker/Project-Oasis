@@ -109,14 +109,18 @@ class $modify(ProjectOasisEditorUI, EditorUI) {
         }
         auto selectedObjects = getSelectedObjects();
         auto const selectedCount = m_selectedObject ? 1 : (selectedObjects ? selectedObjects->count() : 0);
-        auto groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);\n        auto triggerTargetInspector = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);\n        auto levelAnalysis = oasis::analyzeLevel(groupDiagnostics, triggerTargetInspector);\n        auto popup = OasisPopup::create(
+        auto groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);\n        auto triggerTargetInspector = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);\n        auto levelAnalysis = oasis::analyzeLevel(groupDiagnostics, triggerTargetInspector);\n        auto groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);
+        auto triggerTargetInspector = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);
+        auto levelAnalysis = oasis::analyzeLevel(groupDiagnostics, triggerTargetInspector);
+        auto popup = OasisPopup::create(
             objectCount, selectedCount, triggerCount,
             static_cast<int>(uniqueGroupIds.size()),
             groupedObjectCount, groupMembershipCount,
             oasis::analyzeGroups(groupAssignments),
-            oasis::diagnoseGroups(groupAssignments, objectCount),
+            std::move(groupDiagnostics),
             oasis::analyzeTriggers(std::move(triggerObjectIndices)),
-            oasis::analyzeTriggerTargets(std::move(triggerTargets), groupAssignments),
+            std::move(triggerTargetInspector),
+            std::move(levelAnalysis),
             this, editorLayer
         );
         if (!popup) {
