@@ -14,6 +14,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     std::vector<oasis::GroupSummary> groupSummaries,
     oasis::GroupDiagnostics groupDiagnostics,
     oasis::TriggerInspector triggerInspector,
+    oasis::TriggerTargetInspector triggerTargets,
     EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     if (!Popup::init(430.f, 260.f)) {
         return false;
@@ -28,6 +29,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
     m_groupSummaries = std::move(groupSummaries);
     m_groupDiagnostics = std::move(groupDiagnostics);
     m_triggerInspector = std::move(triggerInspector);
+    m_triggerTargets = std::move(triggerTargets);
     m_editorUI = editorUI;
     m_editorLayer = editorLayer;
     this->setTitle("PROJECT OASIS", "goldFont.fnt", 0.7f, 20.f);
@@ -476,7 +478,8 @@ void OasisPopup::refreshPage(int page) {
             m_selectTriggersButton->setEnabled(!m_triggerInspector.objectIndices.empty());
         }
         auto description = std::string(content.description) + "\n\n"
-            + oasis::formatTriggerInspector(m_triggerInspector, m_triggerPage, 8);
+            + oasis::formatTriggerInspector(m_triggerInspector, m_triggerPage, 8)
+            + "\\n" + oasis::formatTriggerTargets(m_triggerTargets, 2);
         m_pageDescription->setString(description.c_str());
         auto const pageCount = oasis::triggerInspectorPageCount(
             m_triggerInspector.objectIndices.size(), 8
@@ -504,12 +507,13 @@ OasisPopup* OasisPopup::create(int objectCount, int selectedCount, int triggerCo
     std::vector<oasis::GroupSummary> groupSummaries,
     oasis::GroupDiagnostics groupDiagnostics,
     oasis::TriggerInspector triggerInspector,
+    oasis::TriggerTargetInspector triggerTargets,
     EditorUI* editorUI, LevelEditorLayer* editorLayer) {
     auto ret = new OasisPopup();
     if (ret && ret->init(objectCount, selectedCount, triggerCount,
         uniqueGroupCount, groupedObjectCount, groupMembershipCount,
         std::move(groupSummaries), std::move(groupDiagnostics),
-        std::move(triggerInspector), editorUI, editorLayer)) {
+        std::move(triggerInspector), std::move(triggerTargets), editorUI, editorLayer)) {
         ret->autorelease();
         return ret;
     }
