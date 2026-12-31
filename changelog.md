@@ -62,3 +62,8 @@
 - Inspect the inline Geometry Dash 2.2091 `SetGroupIDLayer::addGroupID` and `removeGroupID` implementations. Both update object and editor group state and refresh group buttons, but neither visible body registers an `UndoObject`; popup transaction behavior remains unverified.
 - Document the binary-only `EditorUI::replaceGroupID` declaration and keep all Project Oasis group/property mutation disabled until native undo/redo restoration is proven.
 - Repair the REF-015/REF-016 reference-log row boundary and add dedicated references for undo/redo and SetGroupIDLayer research.
+
+- Add a pure C++ read-only object search/filter model for object slot, object/trigger type, regular group membership and configured trigger target text; support combined filters and bounded result pagination.
+- Add standalone regression tests for case-insensitive query matching, object-type filters, group filters, combined constraints, empty results, pagination boundaries and source-snapshot immutability.
+- Register the object search test executable in GitHub Actions. The new sixth test group and Windows build are awaiting CI verification.
+- Object search is currently a tested model only; no in-game search controls or live editor integration are claimed yet.
