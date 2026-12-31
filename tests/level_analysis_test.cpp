@@ -34,6 +34,8 @@ int main() {
     assert(formatted.find("3 errors | 5 warnings | 2 info") != std::string::npos);
     assert(formatted.find("[ERROR] invalid-object-slot: 2") != std::string::npos);
     assert(formatted.find("[WARNING] missing-trigger-target: 2") != std::string::npos);
+    assert(formatted.find("TRIGGER SLOT 4 -> GROUP 99") != std::string::npos);
+    assert(formatted.find("TRIGGER SLOT 7 -> GROUP 100") != std::string::npos);
     assert(formatted.find("[INFO] single-member-group: 2") != std::string::npos);
     assert(formatted.find("no level data was changed") != std::string::npos);
 
@@ -83,6 +85,10 @@ int main() {
     assert(lastPage.find("PAGE 3/3") != std::string::npos);
     assert(lastPage.find("single-member-group") != std::string::npos);
     assert(emptyPage.find("No findings in this filter") != std::string::npos);
+    auto warningPage = formatLevelAnalysisPage(report, AnalysisFilter::Warnings, 1, 1);
+    assert(warningPage.find("missing-trigger-target") != std::string::npos);
+    assert(warningPage.find("TRIGGER SLOT 4 -> GROUP 99") != std::string::npos);
+    assert(warningPage.find("TRIGGER SLOT 7 -> GROUP 100") == std::string::npos);
     assert(firstPage.find('\n') != std::string::npos);
     assert(firstPage.find("\\n") == std::string::npos);
 
