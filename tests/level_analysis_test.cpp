@@ -88,7 +88,20 @@ int main() {
     auto warningPage = formatLevelAnalysisPage(report, AnalysisFilter::Warnings, 1, 1);
     assert(warningPage.find("missing-trigger-target") != std::string::npos);
     assert(warningPage.find("TRIGGER SLOT 4 -> GROUP 99") != std::string::npos);
-    assert(warningPage.find("TRIGGER SLOT 7 -> GROUP 100") == std::string::npos);
+    assert(warningPage.find("TRIGGER SLOT 7 -> GROUP 100") != std::string::npos);
+
+    LevelAnalysisReport manyDetails;
+    manyDetails.issues.push_back({
+        "missing-trigger-target", AnalysisSeverity::Warning, 5,
+        "Configured trigger target groups could not be resolved.",
+        {"TRIGGER SLOT 1 -> GROUP 91", "TRIGGER SLOT 2 -> GROUP 92",
+         "TRIGGER SLOT 3 -> GROUP 93", "TRIGGER SLOT 4 -> GROUP 94",
+         "TRIGGER SLOT 5 -> GROUP 95"}
+    });
+    auto boundedDetailsPage = formatLevelAnalysisPage(manyDetails, AnalysisFilter::All, 0, 3);
+    assert(boundedDetailsPage.find("TRIGGER SLOT 4 -> GROUP 94") != std::string::npos);
+    assert(boundedDetailsPage.find("TRIGGER SLOT 5 -> GROUP 95") == std::string::npos);
+    assert(boundedDetailsPage.find("+1 more trigger references") != std::string::npos);
     assert(firstPage.find('\n') != std::string::npos);
     assert(firstPage.find("\\n") == std::string::npos);
 
