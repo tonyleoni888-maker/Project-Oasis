@@ -61,7 +61,7 @@ int main() {
     assert(lastPage.find("PAGE 3/3") != std::string::npos);
     assert(lastPage.find("single-member-group") != std::string::npos);
     assert(emptyPage.find("No findings in this filter") != std::string::npos);
-    assert(firstPage.find('\\n') != std::string::npos);
+    assert(firstPage.find('\n') != std::string::npos);
     assert(firstPage.find("\\n") == std::string::npos);
 
     TriggerTargetInspector resolvedOnly;
