@@ -35,11 +35,11 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Run all five existing standalone C++ test groups in GitHub Actions.
 - [x] Add a pure C++ read-only object search/filter model with object-type, regular-group, text-query and result-pagination support.
 - [x] Add regression tests for object search, combined filters, case-insensitive matching, empty results and page boundaries.
-- [ ] Verify the new sixth standalone test group and Windows build in GitHub Actions.
-- [ ] Integrate tested object search/filter model into the in-game Editor UI after the CI gate passes.
+- [x] Verify all six standalone test groups and the Windows Geode build in GitHub Actions (run 52959637885).
+- [x] Integrate the tested object search/filter model into the in-game Editor UI (text query, object-type filter, regular-group filter and paginated results; runtime layout verification remains open).
 - [x] Compile the Windows Geode mod in GitHub Actions and produce the `geode-build-win` artifact.
 - [ ] Install the produced package and load it in Geometry Dash 2.2091; verify both launch buttons, all tabs, snapshot values and layout.
-- [ ] Verify Analyzer filters, pagination, refresh and Object Inspector behavior in-game.
+- [ ] Verify Analyzer filters, pagination, refresh, Object Search controls and Object Inspector behavior in-game.
 - [x] Map the documented 2.2091 undo/redo arrays, command enum, UndoObject snapshots, and selected native registration paths.
 - [x] Inspect the inline native `onAssignNewGroupID` path and verify that `replaceGroupID` is declaration/binary-mapped only in the inspected bindings.
 - [x] Inspect the Windows inline `SetGroupIDLayer::addGroupID` and `removeGroupID` paths; document that neither visible body registers an UndoObject, while popup transaction behavior remains unknown.
@@ -67,7 +67,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 ## Phase 3 — Advanced editing and analysis
 **Status: Not started**
 
-- Integrate object search and filters into the in-game Editor UI; extend to multi-selection after verified search behavior.
+- [x] Integrate object search and filters into the in-game Editor UI; extend to multi-selection only after verified search behavior.
 - Inspector and batch operations.
 - Group manager, X-Ray Loupe and Trigger Ghost.
 - Trigger visualization, analysis and debugging.
