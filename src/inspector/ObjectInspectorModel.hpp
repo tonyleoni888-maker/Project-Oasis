@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <iterator>
 #include <string>
 #include <vector>
 
@@ -40,6 +41,75 @@ inline std::vector<ObjectInspectorRecord> normalizeObjectInspectorRecords(
         records.end()
     );
     return records;
+}
+
+struct ObjectInspectorSummary {
+    std::size_t objectCount = 0;
+    std::size_t triggerCount = 0;
+    std::vector<int> uniqueGroupIds;
+    std::vector<int> commonGroupIds;
+    std::vector<int> invalidGroupIds;
+    std::vector<int> configuredTargetGroupIds;
+};
+
+// Summarize the current selection without changing any source records.
+inline ObjectInspectorSummary summarizeObjectInspectorRecords(
+    std::vector<ObjectInspectorRecord> const& records
+) {
+    ObjectInspectorSummary summary;
+    summary.objectCount = records.size();
+    std::vector<int> commonGroups;
+    bool firstRecord = true;
+    for (auto const& record : records) {
+        if (record.isTrigger) ++summary.triggerCount;
+        std::vector<int> valid;
+        for (auto const id : record.regularGroupIds) {
+            if (id > 0) valid.push_back(id);
+            else summary.invalidGroupIds.push_back(id);
+        }
+        std::sort(valid.begin(), valid.end());
+        valid.erase(std::unique(valid.begin(), valid.end()), valid.end());
+        summary.uniqueGroupIds.insert(summary.uniqueGroupIds.end(), valid.begin(), valid.end());
+        if (firstRecord) {
+            commonGroups = valid;
+            firstRecord = false;
+        } else {
+            std::vector<int> intersection;
+            std::set_intersection(commonGroups.begin(), commonGroups.end(),
+                valid.begin(), valid.end(), std::back_inserter(intersection));
+            commonGroups = std::move(intersection);
+        }
+        if (record.isTrigger && record.hasEffectTargetGroup && record.targetGroupId > 0) {
+            summary.configuredTargetGroupIds.push_back(record.targetGroupId);
+        }
+    }
+    auto normalize = [](std::vector<int>& ids) {
+        std::sort(ids.begin(), ids.end());
+        ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
+    };
+    normalize(summary.uniqueGroupIds);
+    normalize(summary.invalidGroupIds);
+    normalize(summary.configuredTargetGroupIds);
+    summary.commonGroupIds = std::move(commonGroups);
+    return summary;
+}
+
+inline std::string formatObjectInspectorSummary(ObjectInspectorSummary const& summary) {
+    auto formatIds = [](std::vector<int> const& ids) {
+        if (ids.empty()) return std::string("none");
+        std::string text;
+        for (auto const id : ids) {
+            if (!text.empty()) text += ",";
+            text += std::to_string(id);
+        }
+        return text;
+    };
+    return "SELECTION SUMMARY | OBJECTS: " + std::to_string(summary.objectCount)
+        + " | TRIGGERS: " + std::to_string(summary.triggerCount)
+        + "\\nUNIQUE GROUPS: " + formatIds(summary.uniqueGroupIds)
+        + " | COMMON TO ALL: " + formatIds(summary.commonGroupIds)
+        + "\\nINVALID GROUP IDS: " + formatIds(summary.invalidGroupIds)
+        + " | TARGET GROUPS: " + formatIds(summary.configuredTargetGroupIds);
 }
 
 inline std::string formatObjectInspectorRecord(ObjectInspectorRecord const& record) {
