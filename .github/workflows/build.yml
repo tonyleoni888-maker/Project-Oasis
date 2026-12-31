@@ -36,6 +36,12 @@ jobs:
       - name: Run Object Inspector model tests
         run: ./object_inspector_test
 
+      - name: Compile undo history model tests
+        run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/undo_history_test.cpp -o undo_history_test
+
+      - name: Run undo history model tests
+        run: ./undo_history_test
+
       - name: Compile group diagnostics tests
         run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/group_diagnostics_test.cpp -o group_diagnostics_test
 
