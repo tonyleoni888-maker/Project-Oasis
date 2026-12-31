@@ -39,6 +39,8 @@ int main() {
         "not exposed by this trigger type") != std::string::npos);
     assert(formatObjectInspectorRecord({12, true, {}, true, -3}).find(
         "invalid (-3)") != std::string::npos);
+    assert(formatObjectInspectorRecord({13, true, {}, true, 0}).find(
+        "CONFIGURED TARGET GROUP: none") != std::string::npos);
 
     assert(formatObjectInspectorPage({}).find("Select one or more objects") != std::string::npos);
     std::vector<ObjectInspectorRecord> many;
