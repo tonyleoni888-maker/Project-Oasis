@@ -63,6 +63,36 @@ int main() {
     auto emptySummary = summarizeObjectInspectorRecords({});
     assert(emptySummary.objectCount == 0 && emptySummary.commonGroupIds.empty());
 
+    auto diff = compareObjectInspectorSnapshots(
+        {
+            {2, false, {3, 5}, false, 0},
+            {4, true, {8}, true, 12},
+            {9, false, {7}, false, 0}
+        },
+        {
+            {2, true, {3, 6}, true, 15},
+            {4, true, {8}, true, 12},
+            {10, false, {11}, false, 0}
+        }
+    );
+    assert(diff.size() == 3);
+    assert(diff[0].objectIndex == 2 && diff[0].existedBefore && diff[0].existsAfter);
+    assert(diff[0].typeChanged && diff[0].targetChanged);
+    assert((diff[0].addedGroupIds == std::vector<int>{6}));
+    assert((diff[0].removedGroupIds == std::vector<int>{5}));
+    assert(diff[1].objectIndex == 9 && diff[1].existedBefore && !diff[1].existsAfter);
+    assert((diff[1].removedGroupIds == std::vector<int>{7}));
+    assert(diff[2].objectIndex == 10 && !diff[2].existedBefore && diff[2].existsAfter);
+    assert((diff[2].addedGroupIds == std::vector<int>{11}));
+    assert(formatObjectInspectorDiff({}).find("no changes detected") != std::string::npos);
+    assert(formatObjectInspectorDiff(diff).find("transient editor slots") != std::string::npos);
+
+    auto unchangedDiff = compareObjectInspectorSnapshots(
+        {{1, false, {2, 2}, false, 0}},
+        {{1, false, {2}, false, 0}}
+    );
+    assert(unchangedDiff.empty());
+
     auto trigger = formatObjectInspectorRecord(normalized[2]);
     assert(trigger.find("OBJECT SLOT 7 | TYPE: TRIGGER") != std::string::npos);
     assert(trigger.find("REGULAR GROUPS: 2, 9") != std::string::npos);
