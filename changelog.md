@@ -51,3 +51,8 @@
 - Treat a zero target-group ID as unconfigured rather than a malformed negative ID.
 - Add regression coverage for the unconfigured target-group display.
 - Correct the Windows build failure caused by a literal escaped newline in the popup page refresh code.
+
+- Map the Geometry Dash 2.2091 undo/redo arrays, history helpers, UndoObject snapshots and declared UndoCommand values in a dedicated research note.
+- Document why a generic transform snapshot is not yet approved for group-membership edits.
+- Add a tested read-only undo/redo history status model and show native stack entry counts in the Editor tab without invoking history actions.
+- Add the undo history model regression test to GitHub Actions.
