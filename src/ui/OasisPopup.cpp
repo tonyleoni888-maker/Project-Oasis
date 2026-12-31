@@ -479,10 +479,12 @@ void OasisPopup::onSelectPage(CCObject* sender) {
             for (auto const& group : m_groupSummaries) ids.push_back(group.groupId);
             std::sort(ids.begin(), ids.end());
             auto found = std::find(ids.begin(), ids.end(), m_objectSearchFilter.requiredGroupId);
-            if (found == ids.end() || ++found == ids.end()) {
+            if (m_objectSearchFilter.requiredGroupId == 0) {
+                m_objectSearchFilter.requiredGroupId = ids.front();
+            } else if (found == ids.end() || std::next(found) == ids.end()) {
                 m_objectSearchFilter.requiredGroupId = 0;
             } else {
-                m_objectSearchFilter.requiredGroupId = *found;
+                m_objectSearchFilter.requiredGroupId = *std::next(found);
             }
         }
         rebuildObjectSearchResults();
@@ -679,7 +681,7 @@ bool OasisPopup::refreshObjectInspectorSnapshot() {
     searchableRecords.reserve(objects->count());
     for (unsigned int i = 0; i < objects->count(); ++i) {
         auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
-        if (!object || selectedSet.find(object) == selectedSet.end()) continue;
+        if (!object) continue;
 
         oasis::ObjectInspectorRecord record;
         record.objectIndex = static_cast<int>(i);
@@ -759,6 +761,11 @@ bool OasisPopup::refreshAnalyzerSnapshot() {
 
 void OasisPopup::refreshPage(int page) {
     if (page == 5) {
+        if (m_objectSearchInput) m_objectSearchInput->setVisible(false);
+        if (m_objectTypeButton) m_objectTypeButton->setVisible(false);
+        if (m_objectGroupButton) m_objectGroupButton->setVisible(false);
+        if (m_searchPrevButton) m_searchPrevButton->setVisible(false);
+        if (m_searchNextButton) m_searchNextButton->setVisible(false);
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_objectPrevButton) m_objectPrevButton->setVisible(false);
         if (m_objectNextButton) m_objectNextButton->setVisible(false);
@@ -817,6 +824,11 @@ void OasisPopup::refreshPage(int page) {
     if (m_analyzerNextButton) m_analyzerNextButton->setVisible(false);
     if (m_analyzerRefreshButton) m_analyzerRefreshButton->setVisible(false);
     if (page == 4) {
+        if (m_objectSearchInput) m_objectSearchInput->setVisible(false);
+        if (m_objectTypeButton) m_objectTypeButton->setVisible(false);
+        if (m_objectGroupButton) m_objectGroupButton->setVisible(false);
+        if (m_searchPrevButton) m_searchPrevButton->setVisible(false);
+        if (m_searchNextButton) m_searchNextButton->setVisible(false);
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_levelStats) m_levelStats->setVisible(false);
         if (m_pageDescription) m_pageDescription->setVisible(false);
