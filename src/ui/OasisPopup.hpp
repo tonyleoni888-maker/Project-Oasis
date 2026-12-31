@@ -49,6 +49,7 @@ protected:
     std::vector<oasis::ObjectInspectorRecord> m_objectInspectorRecords;
     std::vector<oasis::ObjectInspectorRecord> m_previousObjectInspectorRecords;
     bool m_hasObjectInspectorSnapshot = false;
+    bool m_hasPreviousObjectInspectorSnapshot = false;
     oasis::UndoHistorySnapshot m_undoHistory;
     int m_objectInspectorPage = 0;
     cocos2d::CCMenuItemLabel* m_triggerPrevButton = nullptr;
