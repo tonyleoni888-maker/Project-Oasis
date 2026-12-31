@@ -779,6 +779,7 @@ bool OasisPopup::refreshObjectInspectorSnapshot() {
     rebuildObjectSearchResults();
     if (m_hasObjectInspectorSnapshot) {
         m_previousObjectInspectorRecords = m_objectInspectorRecords;
+        m_hasPreviousObjectInspectorSnapshot = true;
     }
     m_objectInspectorRecords = oasis::normalizeObjectInspectorRecords(std::move(records));
     m_hasObjectInspectorSnapshot = true;
