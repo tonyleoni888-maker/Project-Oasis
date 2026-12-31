@@ -64,8 +64,9 @@ inline std::vector<ObjectInspectorRecord> searchObjects(
     ObjectSearchFilter const& filter
 ) {
     std::vector<ObjectInspectorRecord> results;
-    results.reserve(records.size());
-    for (auto const& record : records) {
+    auto orderedRecords = normalizeObjectInspectorRecords(records);
+    results.reserve(orderedRecords.size());
+    for (auto const& record : orderedRecords) {
         if (objectMatchesSearch(record, filter)) results.push_back(record);
     }
     return results;
