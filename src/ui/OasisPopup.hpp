@@ -39,6 +39,7 @@ protected:
     cocos2d::CCMenuItemLabel* m_objectGroupButton = nullptr;
     cocos2d::CCMenuItemLabel* m_searchPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_searchNextButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_selectSearchResultsButton = nullptr;
     std::vector<oasis::ObjectInspectorRecord> m_objectSearchRecords;
     std::vector<oasis::ObjectInspectorRecord> m_objectSearchResults;
     oasis::ObjectSearchFilter m_objectSearchFilter;
@@ -76,6 +77,7 @@ protected:
         EditorUI* editorUI, LevelEditorLayer* editorLayer);
     void selectGroupMembers(int groupId);
     void selectTriggerObjects();
+    void selectSearchResults();
     bool refreshAnalyzerSnapshot();
     bool refreshObjectInspectorSnapshot();
     void rebuildObjectSearchResults();
