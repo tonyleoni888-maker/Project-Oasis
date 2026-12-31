@@ -6,6 +6,7 @@
 #include "GroupDiagnostics.hpp"
 #include "../analysis/LevelAnalyzer.hpp"
 #include "../inspector/ObjectInspectorModel.hpp"
+#include "../inspector/UndoHistoryModel.hpp"
 
 class OasisPopup final : public geode::Popup {
 protected:
@@ -34,6 +35,7 @@ protected:
     cocos2d::CCMenuItemLabel* m_objectPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_objectNextButton = nullptr;
     std::vector<oasis::ObjectInspectorRecord> m_objectInspectorRecords;
+    oasis::UndoHistorySnapshot m_undoHistory;
     int m_objectInspectorPage = 0;
     cocos2d::CCMenuItemLabel* m_triggerPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_triggerNextButton = nullptr;
