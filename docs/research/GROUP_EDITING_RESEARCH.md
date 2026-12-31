@@ -24,6 +24,10 @@ The bindings expose:
 
 The inspected inline implementation of EditorUI::onAssignNewGroupID() gets a free group ID, calls GameObject::addToGroup and LevelEditorLayer::addToGroup for selected objects, then refreshes the object info label. The inspected LevelEditorLayer::addObjectToGroup implementation calls GameObject::addToGroup and LevelEditorLayer::addToGroup. Neither short inline body visibly constructs or registers an UndoObject.
 
+## Undo/redo lifecycle follow-up
+
+The broader undo/redo surface is documented in [UNDO_REDO_RESEARCH.md](UNDO_REDO_RESEARCH.md). The 2.2091 bindings declare the undo and redo arrays, `handleAction`, `addToUndoList`, and the six `UndoCommand` values (Delete, New, Paste, DeleteMulti, Transform, Select). No group-specific command is declared. The inspected `GameObjectCopy` state contains transform fields but does not list regular group memberships. These findings do not prove group editing can never be made undo-safe, but they make it unsafe to assume the generic transform snapshot is sufficient.
+
 ## Engineering conclusion
 
 These observations are not enough to conclude that every native group-edit path is non-undoable: other methods or indirect calls may create history entries. They are, however, insufficient evidence to safely invoke these methods from Project Oasis as an undoable batch operation.
