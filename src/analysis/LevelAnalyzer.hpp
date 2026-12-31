@@ -16,6 +16,7 @@ struct LevelAnalysisIssue {
     AnalysisSeverity severity;
     int count;
     char const* summary;
+    std::vector<std::string> details;
 };
 
 struct LevelAnalysisReport {
@@ -33,9 +34,10 @@ inline LevelAnalysisReport analyzeLevel(
 ) {
     LevelAnalysisReport report;
     auto add = [&report](char const* code, AnalysisSeverity severity,
-                         int count, char const* summary) {
+                         int count, char const* summary,
+                         std::vector<std::string> details = {}) {
         if (count <= 0) return;
-        report.issues.push_back({code, severity, count, summary});
+        report.issues.push_back({code, severity, count, summary, std::move(details)});
         switch (severity) {
             case AnalysisSeverity::Error: report.errorCount += count; break;
             case AnalysisSeverity::Warning: report.warningCount += count; break;
@@ -48,9 +50,18 @@ inline LevelAnalysisReport analyzeLevel(
         groups.invalidGroupAssignments, "Assignments contain non-positive group IDs.");
     add("duplicate-group-assignment", AnalysisSeverity::Warning,
         groups.duplicateAssignments, "Repeated object/group assignments were found.");
+    std::vector<std::string> missingTargetDetails;
+    missingTargetDetails.reserve(triggerTargets.missingTargets.size());
+    for (auto const& missing : triggerTargets.missingTargets) {
+        missingTargetDetails.push_back(
+            "TRIGGER SLOT " + std::to_string(missing.triggerObjectIndex)
+            + " -> GROUP " + std::to_string(missing.targetGroupId)
+        );
+    }
     add("missing-trigger-target", AnalysisSeverity::Warning,
         static_cast<int>(triggerTargets.missingTargets.size()),
-        "Configured trigger target groups could not be resolved.");
+        "Configured trigger target groups could not be resolved.",
+        std::move(missingTargetDetails));
     add("single-member-group", AnalysisSeverity::Info,
         static_cast<int>(groups.singleMemberGroupIds.size()),
         "Single-member groups are review candidates, not errors.");
@@ -72,6 +83,7 @@ inline std::string formatLevelAnalysis(LevelAnalysisReport const& report) {
         result += "\n[" + std::string(severity) + "] "
             + issue.code + ": " + std::to_string(issue.count)
             + " — " + issue.summary;
+        for (auto const& detail : issue.details) result += "\n  " + detail;
     }
     result += "\nRead-only checks only; no level data was changed.";
     return result;
@@ -151,6 +163,15 @@ inline std::string formatLevelAnalysisPage(
             : issue.severity == AnalysisSeverity::Warning ? "WARNING" : "INFO";
         result += "\n[" + std::string(severity) + "] " + issue.code
             + ": " + std::to_string(issue.count) + " — " + issue.summary;
+        constexpr std::size_t maxDetailsPerIssue = 4;
+        auto const shownDetails = std::min(maxDetailsPerIssue, issue.details.size());
+        for (std::size_t detail = 0; detail < shownDetails; ++detail) {
+            result += "\n  " + issue.details[detail];
+        }
+        if (issue.details.size() > shownDetails) {
+            result += "\n  +" + std::to_string(issue.details.size() - shownDetails)
+                + " more trigger references";
+        }
     }
     result += "\nRead-only report; no level data was changed.";
     return result;
