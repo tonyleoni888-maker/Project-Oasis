@@ -646,21 +646,18 @@ void OasisPopup::selectSearchResults() {
     if (!objects) return;
 
     constexpr std::size_t pageSize = 4;
-    auto const pageCount = oasis::objectSearchPageCount(m_objectSearchResults.size(), pageSize);
-    if (pageCount == 0) {
+    auto const range = oasis::getObjectSearchPageRange(
+        m_objectSearchResults.size(), m_objectSearchPage, pageSize
+    );
+    if (range.pageCount == 0) {
         FLAlertLayer::create("Project Oasis", "No objects match the current search.", "OK")->show();
         refreshPage(static_cast<int>(oasis::OasisPage::Editor));
         return;
     }
-    auto const safePage = static_cast<std::size_t>(std::max(0, std::min(
-        m_objectSearchPage, static_cast<int>(pageCount) - 1
-    )));
-    auto const begin = safePage * pageSize;
-    auto const end = std::min(m_objectSearchResults.size(), begin + pageSize);
     auto selected = CCArray::create();
     if (!selected) return;
 
-    for (auto index = begin; index < end; ++index) {
+    for (auto index = range.begin; index < range.end; ++index) {
         auto const slot = m_objectSearchResults[index].objectIndex;
         if (slot < 0 || static_cast<unsigned int>(slot) >= objects->count()) continue;
         auto object = static_cast<GameObject*>(objects->objectAtIndex(static_cast<unsigned int>(slot)));
@@ -681,7 +678,7 @@ void OasisPopup::selectSearchResults() {
     m_editorUI->selectObjects(selected, true);
     refreshObjectInspectorSnapshot();
     refreshPage(static_cast<int>(oasis::OasisPage::Editor));
-    log::info("Project Oasis: selected {} objects from search page {}.", selected->count(), safePage + 1);
+    log::info("Project Oasis: selected {} objects from search page {}.", selected->count(), range.pageIndex + 1);
 }
 
 void OasisPopup::selectTriggerObjects() {
