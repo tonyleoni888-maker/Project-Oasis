@@ -644,7 +644,7 @@ void OasisPopup::refreshPage(int page) {
         }
         return;
     }
-    if (m_pageDescription) m_pageDescription->setScale(0.48f);\n    if (m_pageDescription) m_pageDescription->setScale(0.48f);
+    if (m_pageDescription) m_pageDescription->setScale(0.48f);
     if (m_levelStats) m_levelStats->setVisible(true);
     if (m_pageDescription) m_pageDescription->setVisible(true);
     if (m_groupDetail) m_groupDetail->setVisible(false);
