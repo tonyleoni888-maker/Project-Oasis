@@ -40,6 +40,29 @@ int main() {
     assert(normalized[2].objectIndex == 7 && normalized[2].isTrigger);
     assert((normalized[2].regularGroupIds == std::vector<int>{9, 2, 9, 0}));
 
+    auto summary = summarizeObjectInspectorRecords(normalized);
+    assert(summary.objectCount == 3);
+    assert(summary.triggerCount == 2);
+    assert((summary.uniqueGroupIds == std::vector<int>{2, 4, 9}));
+    assert(summary.commonGroupIds.empty());
+    assert((summary.invalidGroupIds == std::vector<int>{0}));
+    assert((summary.configuredTargetGroupIds == std::vector<int>{14}));
+    auto summaryText = formatObjectInspectorSummary(summary);
+    assert(summaryText.find("OBJECTS: 3 | TRIGGERS: 2") != std::string::npos);
+    assert(summaryText.find("UNIQUE GROUPS: 2,4,9") != std::string::npos);
+    assert(summaryText.find("TARGET GROUPS: 14") != std::string::npos);
+
+    auto shared = summarizeObjectInspectorRecords({
+        {1, false, {3, 5}, false, 0},
+        {2, true, {5, 3, 5}, true, 8}
+    });
+    assert((shared.commonGroupIds == std::vector<int>{3, 5}));
+    assert((shared.uniqueGroupIds == std::vector<int>{3, 5}));
+    assert((shared.configuredTargetGroupIds == std::vector<int>{8}));
+
+    auto emptySummary = summarizeObjectInspectorRecords({});
+    assert(emptySummary.objectCount == 0 && emptySummary.commonGroupIds.empty());
+
     auto trigger = formatObjectInspectorRecord(normalized[2]);
     assert(trigger.find("OBJECT SLOT 7 | TYPE: TRIGGER") != std::string::npos);
     assert(trigger.find("REGULAR GROUPS: 2, 9") != std::string::npos);
