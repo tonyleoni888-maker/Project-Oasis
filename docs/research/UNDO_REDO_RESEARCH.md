@@ -101,4 +101,4 @@ The 2.2091 binding declares `SetGroupIDLayer::create(GameObject*, CCArray*)`, `a
 
 The native undo/redo surface is mapped at the declaration and selected inline-implementation level. The inline assignment path and binary-only replacement declaration have been checked, but the complete group-write lifecycle remains unverified. Project Oasis intentionally remains read-only in this area.
 
-The current Windows CI run passed all five standalone test groups and the Windows Geode build. It produced the `geode-build-win` artifact. This confirms compilation and packaging in CI, not an in-game runtime test.
+The current Windows CI run passed all six standalone test groups and the Windows Geode build. It produced the `geode-build-win` artifact. This confirms compilation and packaging in CI, not an in-game runtime test.
