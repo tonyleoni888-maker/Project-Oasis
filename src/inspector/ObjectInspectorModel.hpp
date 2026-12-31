@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <iterator>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -106,9 +107,9 @@ inline std::string formatObjectInspectorSummary(ObjectInspectorSummary const& su
     };
     return "SELECTION SUMMARY | OBJECTS: " + std::to_string(summary.objectCount)
         + " | TRIGGERS: " + std::to_string(summary.triggerCount)
-        + "\\nUNIQUE GROUPS: " + formatIds(summary.uniqueGroupIds)
+        + "\nUNIQUE GROUPS: " + formatIds(summary.uniqueGroupIds)
         + " | COMMON TO ALL: " + formatIds(summary.commonGroupIds)
-        + "\\nINVALID GROUP IDS: " + formatIds(summary.invalidGroupIds)
+        + "\nINVALID GROUP IDS: " + formatIds(summary.invalidGroupIds)
         + " | TARGET GROUPS: " + formatIds(summary.configuredTargetGroupIds);
 }
 
@@ -247,7 +248,7 @@ inline std::string formatObjectInspectorDiff(
     if (changes.empty()) return "SNAPSHOT DIFF: no changes detected.";
     std::string result = "SNAPSHOT DIFF | CHANGED SLOTS: " + std::to_string(changes.size());
     for (auto const& change : changes) {
-        result += "\\nSLOT " + std::to_string(change.objectIndex) + ": ";
+        result += "\nSLOT " + std::to_string(change.objectIndex) + ": ";
         if (!change.existedBefore) {
             result += "ADDED TO SNAPSHOT";
         } else if (!change.existsAfter) {
@@ -276,7 +277,7 @@ inline std::string formatObjectInspectorDiff(
             if (!hasDetail) result += "CHANGED";
         }
     }
-    result += "\\nComparison uses transient editor slots, not persistent object IDs.";
+    result += "\nComparison uses transient editor slots, not persistent object IDs.";
     return result;
 }
 
