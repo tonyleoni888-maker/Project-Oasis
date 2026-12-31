@@ -10,6 +10,22 @@ int main() {
     assert(objectInspectorPageCount(1) == 1);
     assert(objectInspectorPageCount(9, 4) == 3);
     assert(objectInspectorPageCount(9, 0) == 3);
+    auto emptyRange = getObjectInspectorPageRange(0, 7, 4);
+    assert(emptyRange.begin == 0 && emptyRange.end == 0);
+    assert(emptyRange.pageIndex == 0 && emptyRange.pageCount == 0);
+    auto firstRange = getObjectInspectorPageRange(9, 0, 4);
+    assert(firstRange.begin == 0 && firstRange.end == 4);
+    assert(firstRange.pageIndex == 0 && firstRange.pageCount == 3);
+    auto middleRange = getObjectInspectorPageRange(9, 1, 4);
+    assert(middleRange.begin == 4 && middleRange.end == 8);
+    auto lastRange = getObjectInspectorPageRange(9, 2, 4);
+    assert(lastRange.begin == 8 && lastRange.end == 9);
+    auto negativeRange = getObjectInspectorPageRange(9, -1, 4);
+    assert(negativeRange.begin == 0 && negativeRange.end == 4);
+    auto oversizedRange = getObjectInspectorPageRange(9, 99, 4);
+    assert(oversizedRange.begin == 8 && oversizedRange.end == 9);
+    auto zeroSizeRange = getObjectInspectorPageRange(2, 0, 0);
+    assert(zeroSizeRange.begin == 0 && zeroSizeRange.end == 2);
 
     auto normalized = normalizeObjectInspectorRecords({
         {7, true, {9, 2, 9, 0}, true, 14},
