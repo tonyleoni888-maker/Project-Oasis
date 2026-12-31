@@ -46,7 +46,8 @@ inline bool objectMatchesSearch(
     auto query = normalizeSearchText(filter.query);
     if (query.empty()) return true;
 
-    std::string searchable = "object " + std::to_string(record.objectIndex)
+    auto const slot = std::to_string(record.objectIndex);
+    std::string searchable = "object " + slot + " slot " + slot
         + (record.isTrigger ? " trigger" : " normal");
     for (auto groupId : record.regularGroupIds) {
         searchable += " group " + std::to_string(groupId);
