@@ -87,7 +87,7 @@ int main() {
     auto diffText = formatObjectInspectorDiff(diff);
     assert(diffText.find("GROUPS ADDED: 6") != std::string::npos);
     assert(diffText.find("GROUPS REMOVED: 5") != std::string::npos);
-    assert(diffText.find("TARGET GROUP: none -> 15") != std::string::npos);
+    assert(diffText.find("TARGET GROUP: not exposed -> 15") != std::string::npos);
     assert(diffText.find("SLOT 9: REMOVED FROM SNAPSHOT (GROUPS: 7)") != std::string::npos);
     assert(diffText.find("SLOT 10: ADDED TO SNAPSHOT (GROUPS: 11)") != std::string::npos);
     assert(formatObjectInspectorDiff({}).find("no changes detected") != std::string::npos);
