@@ -45,3 +45,35 @@ For every verified feature, add:
 ## Important
 
 No proprietary EdiTool source code is assumed or copied. Feature continuity is based on observable behavior and documented requirements. Unknown details must remain explicitly unknown until evidence is available.
+
+
+## Documented EdiTool 1.4 baseline (official public documentation)
+
+The official EdiTool site currently exposes an English 1.4 feature overview and guides. These are valid evidence for the 1.4 baseline only; they do **not** prove that the same behavior is unchanged in 1.5.
+
+| Feature | Evidence-backed behavior in 1.4 | 1.5 status |
+|---|---|---|
+| Trigger Ghost | Previews Move, Rotate and Scale trigger effects in the editor; multiple preview modes are described. | Continuity in 1.5 still needs confirmation. |
+| Group Users | Shows triggers that reference a group and how they use it. | Continuity in 1.5 still needs confirmation. |
+| Orphans | Finds triggers with empty targets and groups without references. The 1.4 overview says undo restores deleted triggers, while removing group IDs skips undo history. | Continuity and exact undo behavior in 1.5 need confirmation. |
+| Text Tool gradients | Two-color gradients with 2–16 steps; direction is set using two canvas points and previewed before placement. | Continuity in 1.5 still needs confirmation. |
+| Brush Dynamics | Brush has a dedicated Dynamics mode. | Continuity in 1.5 still needs confirmation. |
+| Image Trace | SVG support is explicitly listed as an improvement in 1.4. | Confirm supported formats and behavior in 1.5. |
+| X-Ray Loupe | A one-button switch to Layout mode and individually clearable keybinds are listed as 1.4 improvements. | Confirm continuity in 1.5. |
+| Lasso Filter | Reads an object's HSV settings and selects other objects with matching values. | Confirm continuity in 1.5. |
+| Polygon tool | Middle mouse rounds the polygon; right mouse moves it; placement can occur without a separate Place click. | Confirm continuity in 1.5. |
+| 3D Editor | Dedicated 3D module with build/play workflow, cube/plane/spike primitives, faces, color settings, zones, checkpoints and teleports. | 1.4 guide evidence only; inspect the 1.5 module separately. |
+| Art Agent | Prompt-guided art generation from selected block shapes, converted into Geometry Dash objects. The guide says chat is free and drawing generations are metered. | Confirm 1.5 UI, modes, limits and output workflow. |
+
+Primary references:
+- EdiTool 1.4 overview / changelog: https://editool.ru/?lang=en
+- Installation and menu guide: https://editool.ru/guide?lang=en
+- 3D editor guide: https://editool.ru/guide-3d?lang=en
+- Art Agent guide: https://editool.ru/art-agent
+
+### EdiTool 1.5 evidence still required
+
+The public `editool.dev` landing page could not be inspected by the current research environment. A third-party indexed repost of an announcement says 1.5 was released and mentions improved right-click actions, one-click gradients, YouTube in Geometry Dash, server migration, fixes and other additions. Treat these as **reported, not verified**, until the original announcement, 1.5 changelog, or a direct product demonstration is available:
+- https://telemoon.app/channel/hashinoby (indexed repost of an Axon announcement; secondary source)
+
+Do not implement a guessed version of any reported feature. Capture the exact 1.5 menu, context-menu actions, keybinds, settings and workflows before declaring feature parity.
