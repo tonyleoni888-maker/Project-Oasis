@@ -80,6 +80,7 @@ int main() {
     auto lastPage = formatLevelAnalysisPage(report, AnalysisFilter::All, 99, 2);
     auto emptyPage = formatLevelAnalysisPage(report, AnalysisFilter::Info, 5, 0);
     assert(firstPage.find("PAGE 1/3") != std::string::npos);
+    assert(firstPage.find("TOTALS: 3 ERRORS | 5 WARNINGS | 2 INFO") != std::string::npos);
     assert(firstPage.find("invalid-object-slot") != std::string::npos);
     assert(firstPage.find("missing-trigger-target") == std::string::npos);
     assert(lastPage.find("PAGE 3/3") != std::string::npos);
