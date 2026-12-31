@@ -35,7 +35,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Expose the Level Analyzer as a dedicated read-only ANALYZE tab in the control center.
 - [x] Add severity filters, paginated findings, and manual read-only refresh.
 - [ ] Verify Analyzer filter, pagination, and refresh layout in Geometry Dash 2.2091.
-- [ ] Add a live read-only Object Inspector for the current editor selection.
+- [x] Add a live read-only Object Inspector for the current editor selection, with manual refresh and one-object pagination; Windows build and in-game verification remain open.
 - [ ] Add severity filters and paginated issue details after verifying text layout in-game.
 - [ ] Complete evidence-backed EdiTool 1.5 feature inventory.
 
