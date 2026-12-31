@@ -36,6 +36,12 @@ jobs:
       - name: Run Object Inspector model tests
         run: ./object_inspector_test
 
+      - name: Compile object search model tests
+        run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/object_search_test.cpp -o object_search_test
+
+      - name: Run object search model tests
+        run: ./object_search_test
+
       - name: Compile undo history model tests
         run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/undo_history_test.cpp -o undo_history_test
 
