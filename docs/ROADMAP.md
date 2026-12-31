@@ -32,7 +32,11 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add severity filters, paginated findings, and manual read-only refresh.
 - [x] Add a live read-only Object Inspector for the current editor selection, with manual refresh and one-object pagination.
 - [x] Add a read-only undo/redo history count to the Editor page.
-- [x] Run all five standalone C++ test groups in GitHub Actions.
+- [x] Run all five existing standalone C++ test groups in GitHub Actions.
+- [x] Add a pure C++ read-only object search/filter model with object-type, regular-group, text-query and result-pagination support.
+- [x] Add regression tests for object search, combined filters, case-insensitive matching, empty results and page boundaries.
+- [ ] Verify the new sixth standalone test group and Windows build in GitHub Actions.
+- [ ] Integrate tested object search/filter model into the in-game Editor UI after the CI gate passes.
 - [x] Compile the Windows Geode mod in GitHub Actions and produce the `geode-build-win` artifact.
 - [ ] Install the produced package and load it in Geometry Dash 2.2091; verify both launch buttons, all tabs, snapshot values and layout.
 - [ ] Verify Analyzer filters, pagination, refresh and Object Inspector behavior in-game.
@@ -63,7 +67,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 ## Phase 3 — Advanced editing and analysis
 **Status: Not started**
 
-- Search, filters and multi-selection.
+- Integrate object search and filters into the in-game Editor UI; extend to multi-selection after verified search behavior.
 - Inspector and batch operations.
 - Group manager, X-Ray Loupe and Trigger Ghost.
 - Trigger visualization, analysis and debugging.
