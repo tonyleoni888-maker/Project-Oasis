@@ -56,3 +56,9 @@
 - Document why a generic transform snapshot is not yet approved for group-membership edits.
 - Add a tested read-only undo/redo history status model and show native stack entry counts in the Editor tab without invoking history actions.
 - Add the undo history model regression test to GitHub Actions.
+
+- Verify the latest Windows CI run: all five standalone C++ test groups passed and the Windows Geode mod build completed successfully; artifact `geode-build-win` was produced.
+- Add read-only native undo/redo history counts to the Editor tab; no undo or redo actions are invoked by Project Oasis.
+- Inspect the inline Geometry Dash 2.2091 `SetGroupIDLayer::addGroupID` and `removeGroupID` implementations. Both update object and editor group state and refresh group buttons, but neither visible body registers an `UndoObject`; popup transaction behavior remains unverified.
+- Document the binary-only `EditorUI::replaceGroupID` declaration and keep all Project Oasis group/property mutation disabled until native undo/redo restoration is proven.
+- Repair the REF-015/REF-016 reference-log row boundary and add dedicated references for undo/redo and SetGroupIDLayer research.
