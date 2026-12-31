@@ -30,6 +30,12 @@ jobs:
       - name: Run Level Analyzer tests
         run: ./level_analysis_test
 
+      - name: Compile Object Inspector model tests
+        run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/object_inspector_test.cpp -o object_inspector_test
+
+      - name: Run Object Inspector model tests
+        run: ./object_inspector_test
+
       - name: Compile group diagnostics tests
         run: g++ -std=c++23 -Wall -Wextra -Werror -pedantic tests/group_diagnostics_test.cpp -o group_diagnostics_test
 
