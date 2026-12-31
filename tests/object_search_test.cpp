@@ -65,6 +65,24 @@ int main() {
     assert(objectSearchPageCount(0, 8) == 0);
     assert(objectSearchPageCount(17, 8) == 3);
     assert(objectSearchPageCount(2, 0) == 1);
+
+    auto emptyRange = getObjectSearchPageRange(0, 5, 4);
+    assert(emptyRange.begin == 0 && emptyRange.end == 0);
+    assert(emptyRange.pageIndex == 0 && emptyRange.pageCount == 0);
+    auto firstRange = getObjectSearchPageRange(10, 0, 4);
+    assert(firstRange.begin == 0 && firstRange.end == 4);
+    assert(firstRange.pageIndex == 0 && firstRange.pageCount == 3);
+    auto middleRange = getObjectSearchPageRange(10, 1, 4);
+    assert(middleRange.begin == 4 && middleRange.end == 8);
+    auto lastRange = getObjectSearchPageRange(10, 2, 4);
+    assert(lastRange.begin == 8 && lastRange.end == 10);
+    auto clampedRange = getObjectSearchPageRange(10, 99, 4);
+    assert(clampedRange.begin == 8 && clampedRange.end == 10);
+    assert(clampedRange.pageIndex == 2 && clampedRange.pageCount == 3);
+    auto negativeRange = getObjectSearchPageRange(10, -5, 4);
+    assert(negativeRange.begin == 0 && negativeRange.end == 4);
+    auto zeroSizeRange = getObjectSearchPageRange(2, 0, 0);
+    assert(zeroSizeRange.begin == 0 && zeroSizeRange.end == 2);
     auto page1 = formatObjectSearchPage(all, 0, 2);
     auto page2 = formatObjectSearchPage(all, 1, 2);
     auto page3 = formatObjectSearchPage(all, 99, 2);
