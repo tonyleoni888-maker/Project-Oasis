@@ -102,12 +102,33 @@ inline std::vector<LevelAnalysisIssue> filterLevelAnalysis(
     return result;
 }
 
+struct LevelAnalysisPageRange {
+    std::size_t begin = 0;
+    std::size_t end = 0;
+    std::size_t pageIndex = 0;
+    std::size_t pageCount = 0;
+};
+
+inline LevelAnalysisPageRange getLevelAnalysisPageRange(
+    std::size_t issueCount, std::size_t requestedPage, std::size_t pageSize = 3
+) noexcept {
+    LevelAnalysisPageRange range;
+    if (issueCount == 0 || pageSize == 0) return range;
+
+    // Division plus remainder avoids overflow in (issueCount + pageSize - 1).
+    range.pageCount = issueCount / pageSize + (issueCount % pageSize != 0 ? 1 : 0);
+    range.pageIndex = requestedPage < range.pageCount
+        ? requestedPage : range.pageCount - 1;
+    range.begin = range.pageIndex * pageSize;
+    range.end = range.begin + std::min(pageSize, issueCount - range.begin);
+    return range;
+}
+
 inline std::size_t levelAnalysisPageCount(
     LevelAnalysisReport const& report, AnalysisFilter filter, std::size_t pageSize = 3
 ) {
-    if (pageSize == 0) return 0;
     auto const issues = filterLevelAnalysis(report, filter);
-    return (issues.size() + pageSize - 1) / pageSize;
+    return getLevelAnalysisPageRange(issues.size(), 0, pageSize).pageCount;
 }
 
 inline std::string formatLevelAnalysisPage(
@@ -115,16 +136,15 @@ inline std::string formatLevelAnalysisPage(
     std::size_t page, std::size_t pageSize = 3
 ) {
     auto const issues = filterLevelAnalysis(report, filter);
-    auto const pages = pageSize == 0 ? 0 : (issues.size() + pageSize - 1) / pageSize;
-    if (pages == 0) {
+    auto const range = getLevelAnalysisPageRange(issues.size(), page, pageSize);
+    if (range.pageCount == 0) {
         return "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
             + "\nNo findings in this filter.";
     }
-    if (page >= pages) page = pages - 1;
-    auto const start = page * pageSize;
-    auto const end = std::min(start + pageSize, issues.size());
+    auto const start = range.begin;
+    auto const end = range.end;
     std::string result = "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
-        + " | PAGE " + std::to_string(page + 1) + "/" + std::to_string(pages);
+        + " | PAGE " + std::to_string(range.pageIndex + 1) + "/" + std::to_string(range.pageCount);
     for (auto i = start; i < end; ++i) {
         auto const& issue = issues[i];
         char const* severity = issue.severity == AnalysisSeverity::Error ? "ERROR"
