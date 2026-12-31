@@ -73,6 +73,8 @@ inline std::string formatObjectInspectorRecord(ObjectInspectorRecord const& reco
     if (record.isTrigger) {
         if (record.hasEffectTargetGroup && record.targetGroupId > 0) {
             result += "\nCONFIGURED TARGET GROUP: " + std::to_string(record.targetGroupId);
+        } else if (record.hasEffectTargetGroup && record.targetGroupId == 0) {
+            result += "\nCONFIGURED TARGET GROUP: none";
         } else if (record.hasEffectTargetGroup) {
             result += "\nCONFIGURED TARGET GROUP: invalid (" + std::to_string(record.targetGroupId) + ")";
         } else {
