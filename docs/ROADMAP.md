@@ -27,6 +27,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add standalone tests for the group diagnostics model and include them in CI.
 - [x] Document that single-member groups are review candidates, not automatically corrupt or safe to delete.
 - [x] Add a pure read-only Level Analyzer model that aggregates verified group diagnostics and unresolved configured trigger targets into error/warning/info findings.
+- [x] Show exact trigger-slot and missing target-group references in Analyzer findings, with bounded detail output and regression tests.
 - [x] Add standalone regression tests for the Level Analyzer and include them in CI.
 - [x] Expose the Level Analyzer as a dedicated read-only ANALYZE tab in the control center.
 - [x] Add severity filters, paginated findings, and manual read-only refresh.
