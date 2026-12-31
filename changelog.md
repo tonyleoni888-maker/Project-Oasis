@@ -20,9 +20,11 @@
 - Harden group-selector construction so failed UI element creation cannot shift button-to-group index mapping; null slots are safely skipped during refresh.
 - Add live Group Inspector selection: clicking a group scans the current editor objects for that regular group and replaces the selection only when at least one current member is found; empty/unavailable results preserve the existing selection.
 - Re-read current object/group membership at click time rather than relying on potentially stale snapshot slot indices.
-- Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.\n- Add a read-only Trigger Inspector overview in the Editor tab, listing sorted unique editor object slots classified by `GameObject::isTrigger()`, with total count and overflow handling.
+- Add a read-only group diagnostics model for invalid object slots, invalid group IDs, duplicate valid assignments, and single-member groups.
+- Add a read-only Trigger Inspector overview in the Editor tab, listing sorted unique editor object slots classified by `GameObject::isTrigger()`, with total count and overflow handling.
 - Add live **SELECT TRIGGERS** action: re-read current editor objects on click and select all objects for which `isTrigger()` returns true; preserve the prior selection if no live matches are found or the object list is unavailable.
-- Disable the trigger selection action when the popup snapshot contains no triggers.\n- Add bounded trigger-list pagination with previous/next controls, page-boundary clamping and page counts.
+- Disable the trigger selection action when the popup snapshot contains no triggers.
+- Add bounded trigger-list pagination with previous/next controls, page-boundary clamping and page counts.
 - Read `EffectGameObject::m_targetGroupID` only after a safe Geode type check and resolve configured positive target-group references against the regular group snapshot.
 - Report missing configured target groups without changing trigger or group data.
 - Add regression tests for empty, duplicate, invalid, single and paginated trigger-slot inputs.
@@ -37,6 +39,9 @@
 - Fix escaped newline sequences in the configured trigger target report so entries render on separate lines.
 - Add a pure read-only Level Analyzer model that aggregates invalid object slots, invalid group IDs, duplicate assignments, unresolved configured trigger targets, and single-member review candidates with error/warning/info severity.
 - Add standalone Level Analyzer regression tests for clean reports, severity totals, missing target references, and the non-error classification of single-member groups.
-- Correct the Editor tab separator so the trigger target report starts on a new line.\n- Add a dedicated ANALYZE tab to the control center, displaying the aggregated read-only level findings with error, warning, and info totals.
+- Correct the Editor tab separator so the trigger target report starts on a new line.
+- Add a dedicated ANALYZE tab to the control center, displaying the aggregated read-only level findings with error, warning, and info totals.
 
 - Add a REFRESH action to the ANALYZE tab that re-reads current editor objects and rebuilds group and configured trigger-target diagnostics without modifying the level.
+
+- Add a pure C++ Object Inspector model with deterministic selection ordering, group and trigger-target details, invalid-ID visibility, and paginated reports.
