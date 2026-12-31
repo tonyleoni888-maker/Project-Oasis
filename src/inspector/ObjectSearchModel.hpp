@@ -82,6 +82,30 @@ inline std::size_t objectSearchPageCount(
     return (resultCount + pageSize - 1) / pageSize;
 }
 
+struct ObjectSearchPageRange {
+    std::size_t begin = 0;
+    std::size_t end = 0;
+    std::size_t pageIndex = 0;
+    std::size_t pageCount = 0;
+};
+
+inline ObjectSearchPageRange getObjectSearchPageRange(
+    std::size_t resultCount,
+    int requestedPage,
+    std::size_t pageSize = 8
+) noexcept {
+    if (pageSize == 0) pageSize = 8;
+    ObjectSearchPageRange range;
+    range.pageCount = objectSearchPageCount(resultCount, pageSize);
+    if (range.pageCount == 0) return range;
+    auto const lastPage = range.pageCount - 1;
+    auto const nonNegativePage = static_cast<std::size_t>(std::max(0, requestedPage));
+    range.pageIndex = std::min(nonNegativePage, lastPage);
+    range.begin = range.pageIndex * pageSize;
+    range.end = std::min(resultCount, range.begin + pageSize);
+    return range;
+}
+
 inline std::string formatObjectSearchPage(
     std::vector<ObjectInspectorRecord> const& results,
     int pageIndex = 0,
@@ -90,13 +114,9 @@ inline std::string formatObjectSearchPage(
     std::string output = "OBJECT SEARCH | " + std::to_string(results.size())
         + (results.size() == 1 ? " match" : " matches");
     if (results.empty()) return output + "\nNo objects match the current filters.";
-    if (pageSize == 0) pageSize = 8;
-    auto const pages = objectSearchPageCount(results.size(), pageSize);
-    auto const safePage = std::max(0, std::min(pageIndex, static_cast<int>(pages - 1)));
-    auto const start = static_cast<std::size_t>(safePage) * pageSize;
-    auto const end = std::min(results.size(), start + pageSize);
-    output += "\nPAGE " + std::to_string(safePage + 1) + "/" + std::to_string(pages);
-    for (auto index = start; index < end; ++index) {
+    auto const range = getObjectSearchPageRange(results.size(), pageIndex, pageSize);
+    output += "\nPAGE " + std::to_string(range.pageIndex + 1) + "/" + std::to_string(range.pageCount);
+    for (auto index = range.begin; index < range.end; ++index) {
         auto const& record = results[index];
         output += "\nSLOT " + std::to_string(record.objectIndex)
             + (record.isTrigger ? " | TRIGGER" : " | OBJECT")
