@@ -2,6 +2,7 @@
 #include "OasisPageModel.hpp"
 #include "GroupDiagnostics.hpp"
 #include "../analysis/LevelAnalyzer.hpp"
+#include "../inspector/UndoHistoryModel.hpp"
 
 #include <Geode/Geode.hpp>
 
@@ -555,6 +556,13 @@ bool OasisPopup::refreshObjectInspectorSnapshot() {
     auto objects = m_editorLayer->getAllObjects();
     if (!objects) return false;
 
+    auto undoObjects = m_editorLayer->m_undoObjects;
+    auto redoObjects = m_editorLayer->m_redoObjects;
+    m_undoHistory = oasis::makeUndoHistorySnapshot(
+        undoObjects ? std::optional<std::size_t>{undoObjects->count()} : std::nullopt,
+        redoObjects ? std::optional<std::size_t>{redoObjects->count()} : std::nullopt
+    );
+
     std::unordered_set<GameObject*> selectedSet;
     auto selectedObjects = m_editorUI->getSelectedObjects();
     if (selectedObjects) {
@@ -810,7 +818,8 @@ void OasisPopup::refreshPage(int page) {
                 m_objectInspectorRecords, m_objectInspectorPage, 1
             )
             + "\n\n" + oasis::formatTriggerInspector(m_triggerInspector, m_triggerPage, 4)
-            + "\n" + oasis::formatTriggerTargets(m_triggerTargets, 2);
+            + "\n" + oasis::formatTriggerTargets(m_triggerTargets, 2)
+            + "\n\n" + oasis::formatUndoHistoryStatus(m_undoHistory);
         m_pageDescription->setString(description.c_str());
         auto const pageCount = oasis::triggerInspectorPageCount(
             m_triggerInspector.objectIndices.size(), 4
