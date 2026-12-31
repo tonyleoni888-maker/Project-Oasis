@@ -5,6 +5,7 @@
 #include "OasisPageModel.hpp"
 #include "GroupDiagnostics.hpp"
 #include "../analysis/LevelAnalyzer.hpp"
+#include "../inspector/ObjectInspectorModel.hpp"
 
 class OasisPopup final : public geode::Popup {
 protected:
@@ -29,6 +30,11 @@ protected:
     cocos2d::CCMenuItemLabel* m_memberPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_memberNextButton = nullptr;
     cocos2d::CCMenuItemLabel* m_selectTriggersButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_objectRefreshButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_objectPrevButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_objectNextButton = nullptr;
+    std::vector<oasis::ObjectInspectorRecord> m_objectInspectorRecords;
+    int m_objectInspectorPage = 0;
     cocos2d::CCMenuItemLabel* m_triggerPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_triggerNextButton = nullptr;
     int m_triggerPage = 0;
@@ -58,6 +64,7 @@ protected:
     void selectGroupMembers(int groupId);
     void selectTriggerObjects();
     bool refreshAnalyzerSnapshot();
+    bool refreshObjectInspectorSnapshot();
     void onSelectPage(cocos2d::CCObject* sender);
     void refreshPage(int page);
 
