@@ -1043,6 +1043,9 @@ void OasisPopup::refreshPage(int page) {
         auto searchReport = oasis::formatObjectSearchPage(m_objectSearchResults, m_objectSearchPage, 4);
         auto description = std::string(content.description) + "\n\n"
             + searchReport + "\n\n"
+            + oasis::formatObjectInspectorSummary(
+                oasis::summarizeObjectInspectorRecords(m_objectInspectorRecords)
+            ) + "\\n"
             + oasis::formatObjectInspectorPage(
                 m_objectInspectorRecords, m_objectInspectorPage, 1
             )
