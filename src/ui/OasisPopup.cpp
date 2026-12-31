@@ -319,6 +319,21 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         }
     }
 
+    auto selectSearchLabel = CCLabelBMFont::create("SELECT PAGE", "bigFont.fnt");
+    if (selectSearchLabel) {
+        selectSearchLabel->setScale(0.34f);
+        m_selectSearchResultsButton = CCMenuItemLabel::create(
+            selectSearchLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_selectSearchResultsButton) {
+            m_selectSearchResultsButton->setTag(34);
+            m_selectSearchResultsButton->setID("project-oasis-select-search-page");
+            m_selectSearchResultsButton->setPosition(ccp(0.f, -84.f));
+            m_selectSearchResultsButton->setVisible(false);
+            navMenu->addChild(m_selectSearchResultsButton);
+        }
+    }
+
     auto triggerPrevLabel = CCLabelBMFont::create("TRIGGER PREV", "bigFont.fnt");
     auto triggerNextLabel = CCLabelBMFont::create("TRIGGER NEXT", "bigFont.fnt");
     if (triggerPrevLabel && triggerNextLabel) {
@@ -499,6 +514,10 @@ void OasisPopup::onSelectPage(CCObject* sender) {
         refreshPage(static_cast<int>(oasis::OasisPage::Editor));
         return;
     }
+    if (tag == 34) {
+        selectSearchResults();
+        return;
+    }
     if (tag == 27) {
         if (refreshObjectInspectorSnapshot()) {
             refreshPage(static_cast<int>(oasis::OasisPage::Editor));
@@ -609,6 +628,60 @@ void OasisPopup::selectGroupMembers(int groupId) {
     m_editorUI->deselectAll();
     m_editorUI->selectObjects(selected, true);
     log::info("Project Oasis: selected {} objects from group {}.", selected->count(), groupId);
+}
+
+void OasisPopup::selectSearchResults() {
+    // Refresh before resolving slot indices: editor slots are snapshot positions, not stable IDs.
+    if (!refreshObjectInspectorSnapshot()) {
+        FLAlertLayer::create(
+            "Project Oasis",
+            "The current level could not be refreshed. The existing selection was left unchanged.",
+            "OK"
+        )->show();
+        return;
+    }
+    if (!m_editorUI || !m_editorLayer) return;
+
+    auto objects = m_editorLayer->getAllObjects();
+    if (!objects) return;
+
+    constexpr std::size_t pageSize = 4;
+    auto const pageCount = oasis::objectSearchPageCount(m_objectSearchResults.size(), pageSize);
+    if (pageCount == 0) {
+        FLAlertLayer::create("Project Oasis", "No objects match the current search.", "OK")->show();
+        refreshPage(static_cast<int>(oasis::OasisPage::Editor));
+        return;
+    }
+    auto const safePage = static_cast<std::size_t>(std::max(0, std::min(
+        m_objectSearchPage, static_cast<int>(pageCount) - 1
+    )));
+    auto const begin = safePage * pageSize;
+    auto const end = std::min(m_objectSearchResults.size(), begin + pageSize);
+    auto selected = CCArray::create();
+    if (!selected) return;
+
+    for (auto index = begin; index < end; ++index) {
+        auto const slot = m_objectSearchResults[index].objectIndex;
+        if (slot < 0 || static_cast<unsigned int>(slot) >= objects->count()) continue;
+        auto object = static_cast<GameObject*>(objects->objectAtIndex(static_cast<unsigned int>(slot)));
+        if (object) selected->addObject(object);
+    }
+
+    if (selected->count() == 0) {
+        FLAlertLayer::create(
+            "Project Oasis",
+            "No current objects could be resolved for this search page. The existing selection was left unchanged.",
+            "OK"
+        )->show();
+        refreshPage(static_cast<int>(oasis::OasisPage::Editor));
+        return;
+    }
+
+    m_editorUI->deselectAll();
+    m_editorUI->selectObjects(selected, true);
+    refreshObjectInspectorSnapshot();
+    refreshPage(static_cast<int>(oasis::OasisPage::Editor));
+    log::info("Project Oasis: selected {} objects from search page {}.", selected->count(), safePage + 1);
 }
 
 void OasisPopup::selectTriggerObjects() {
@@ -767,6 +840,7 @@ void OasisPopup::refreshPage(int page) {
         if (m_objectGroupButton) m_objectGroupButton->setVisible(false);
         if (m_searchPrevButton) m_searchPrevButton->setVisible(false);
         if (m_searchNextButton) m_searchNextButton->setVisible(false);
+        if (m_selectSearchResultsButton) m_selectSearchResultsButton->setVisible(false);
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_objectPrevButton) m_objectPrevButton->setVisible(false);
         if (m_objectNextButton) m_objectNextButton->setVisible(false);
@@ -830,6 +904,7 @@ void OasisPopup::refreshPage(int page) {
         if (m_objectGroupButton) m_objectGroupButton->setVisible(false);
         if (m_searchPrevButton) m_searchPrevButton->setVisible(false);
         if (m_searchNextButton) m_searchNextButton->setVisible(false);
+        if (m_selectSearchResultsButton) m_selectSearchResultsButton->setVisible(false);
         if (m_selectTriggersButton) m_selectTriggersButton->setVisible(false);
         if (m_levelStats) m_levelStats->setVisible(false);
         if (m_pageDescription) m_pageDescription->setVisible(false);
@@ -920,6 +995,7 @@ void OasisPopup::refreshPage(int page) {
     if (m_objectGroupButton) m_objectGroupButton->setVisible(false);
     if (m_searchPrevButton) m_searchPrevButton->setVisible(false);
     if (m_searchNextButton) m_searchNextButton->setVisible(false);
+    if (m_selectSearchResultsButton) m_selectSearchResultsButton->setVisible(false);
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (page == static_cast<int>(oasis::OasisPage::Editor) && m_pageDescription) {
         if (m_pageTitle) m_pageTitle->setString(content.title);
@@ -962,6 +1038,10 @@ void OasisPopup::refreshPage(int page) {
         if (m_searchNextButton) {
             m_searchNextButton->setVisible(searchPages > 1);
             m_searchNextButton->setEnabled(m_objectSearchPage + 1 < static_cast<int>(searchPages));
+        }
+        if (m_selectSearchResultsButton) {
+            m_selectSearchResultsButton->setVisible(!m_objectSearchResults.empty());
+            m_selectSearchResultsButton->setEnabled(!m_objectSearchResults.empty());
         }
         auto searchReport = oasis::formatObjectSearchPage(m_objectSearchResults, m_objectSearchPage, 4);
         auto description = std::string(content.description) + "\n\n"
