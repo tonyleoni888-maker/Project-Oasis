@@ -154,6 +154,132 @@ inline std::string formatObjectInspectorRecord(ObjectInspectorRecord const& reco
     return result;
 }
 
+struct ObjectInspectorDiffRecord {
+    int objectIndex = -1;
+    bool existedBefore = false;
+    bool existsAfter = false;
+    bool typeChanged = false;
+    std::vector<int> addedGroupIds;
+    std::vector<int> removedGroupIds;
+    bool targetChanged = false;
+    bool beforeHasTargetGroup = false;
+    int beforeTargetGroupId = 0;
+    bool afterHasTargetGroup = false;
+    int afterTargetGroupId = 0;
+};
+
+inline std::vector<int> normalizedValidInspectorGroups(
+    ObjectInspectorRecord const& record
+) {
+    std::vector<int> ids;
+    for (auto const id : record.regularGroupIds) {
+        if (id > 0) ids.push_back(id);
+    }
+    std::sort(ids.begin(), ids.end());
+    ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
+    return ids;
+}
+
+// Compare snapshots by current editor slot. Slots are transient positions, not
+// persistent object identities; callers must capture both snapshots in the
+// same unchanged editor level and treat the result as a best-effort comparison.
+inline std::vector<ObjectInspectorDiffRecord> compareObjectInspectorSnapshots(
+    std::vector<ObjectInspectorRecord> const& before,
+    std::vector<ObjectInspectorRecord> const& after
+) {
+    auto oldRecords = normalizeObjectInspectorRecords(before);
+    auto newRecords = normalizeObjectInspectorRecords(after);
+    std::vector<ObjectInspectorDiffRecord> changes;
+    std::size_t oldIndex = 0;
+    std::size_t newIndex = 0;
+    while (oldIndex < oldRecords.size() || newIndex < newRecords.size()) {
+        auto const oldSlot = oldIndex < oldRecords.size()
+            ? oldRecords[oldIndex].objectIndex : (std::numeric_limits<int>::max)();
+        auto const newSlot = newIndex < newRecords.size()
+            ? newRecords[newIndex].objectIndex : (std::numeric_limits<int>::max)();
+        ObjectInspectorDiffRecord change;
+        if (oldSlot < newSlot) {
+            change.objectIndex = oldSlot;
+            change.existedBefore = true;
+            change.removedGroupIds = normalizedValidInspectorGroups(oldRecords[oldIndex]);
+            change.beforeHasTargetGroup = oldRecords[oldIndex].hasEffectTargetGroup;
+            change.beforeTargetGroupId = oldRecords[oldIndex].targetGroupId;
+            ++oldIndex;
+        } else if (newSlot < oldSlot) {
+            change.objectIndex = newSlot;
+            change.existsAfter = true;
+            change.addedGroupIds = normalizedValidInspectorGroups(newRecords[newIndex]);
+            change.afterHasTargetGroup = newRecords[newIndex].hasEffectTargetGroup;
+            change.afterTargetGroupId = newRecords[newIndex].targetGroupId;
+            ++newIndex;
+        } else {
+            auto const& oldRecord = oldRecords[oldIndex++];
+            auto const& newRecord = newRecords[newIndex++];
+            change.objectIndex = oldRecord.objectIndex;
+            change.existedBefore = true;
+            change.existsAfter = true;
+            change.typeChanged = oldRecord.isTrigger != newRecord.isTrigger;
+            auto const oldGroups = normalizedValidInspectorGroups(oldRecord);
+            auto const newGroups = normalizedValidInspectorGroups(newRecord);
+            std::set_difference(newGroups.begin(), newGroups.end(),
+                oldGroups.begin(), oldGroups.end(), std::back_inserter(change.addedGroupIds));
+            std::set_difference(oldGroups.begin(), oldGroups.end(),
+                newGroups.begin(), newGroups.end(), std::back_inserter(change.removedGroupIds));
+            change.beforeHasTargetGroup = oldRecord.hasEffectTargetGroup;
+            change.beforeTargetGroupId = oldRecord.targetGroupId;
+            change.afterHasTargetGroup = newRecord.hasEffectTargetGroup;
+            change.afterTargetGroupId = newRecord.targetGroupId;
+            change.targetChanged = oldRecord.hasEffectTargetGroup != newRecord.hasEffectTargetGroup
+                || (oldRecord.hasEffectTargetGroup
+                    && oldRecord.targetGroupId != newRecord.targetGroupId);
+        }
+        bool const changed = !change.existedBefore || !change.existsAfter
+            || change.typeChanged || !change.addedGroupIds.empty()
+            || !change.removedGroupIds.empty() || change.targetChanged;
+        if (changed) changes.push_back(std::move(change));
+    }
+    return changes;
+}
+
+inline std::string formatObjectInspectorDiff(
+    std::vector<ObjectInspectorDiffRecord> const& changes
+) {
+    if (changes.empty()) return "SNAPSHOT DIFF: no changes detected.";
+    std::string result = "SNAPSHOT DIFF | CHANGED SLOTS: " + std::to_string(changes.size());
+    for (auto const& change : changes) {
+        result += "\\nSLOT " + std::to_string(change.objectIndex) + ": ";
+        if (!change.existedBefore) {
+            result += "ADDED TO SNAPSHOT";
+        } else if (!change.existsAfter) {
+            result += "REMOVED FROM SNAPSHOT";
+        } else {
+            bool hasDetail = false;
+            if (change.typeChanged) {
+                result += "TYPE CHANGED";
+                hasDetail = true;
+            }
+            if (!change.addedGroupIds.empty()) {
+                if (hasDetail) result += "; ";
+                result += "GROUPS ADDED";
+                hasDetail = true;
+            }
+            if (!change.removedGroupIds.empty()) {
+                if (hasDetail) result += "; ";
+                result += "GROUPS REMOVED";
+                hasDetail = true;
+            }
+            if (change.targetChanged) {
+                if (hasDetail) result += "; ";
+                result += "TARGET GROUP CHANGED";
+                hasDetail = true;
+            }
+            if (!hasDetail) result += "CHANGED";
+        }
+    }
+    result += "\\nComparison uses transient editor slots, not persistent object IDs.";
+    return result;
+}
+
 inline std::size_t objectInspectorPageCount(
     std::size_t recordCount, std::size_t pageSize = 4
 ) noexcept {
