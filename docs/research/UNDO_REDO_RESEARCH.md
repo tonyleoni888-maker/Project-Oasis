@@ -39,7 +39,9 @@ The inspected Windows implementation of `UndoObject::init(GameObject*, UndoComma
 
 The array-based `UndoObject::init(CCArray*, UndoCommand)` stores a retained array. `initWithTransformObjects` creates `GameObjectCopy` snapshots for the array's objects. These declarations do not establish that arbitrary group membership changes are restored by any of the available command types.
 
-## Group path observation
+## Group path observations
+
+### Inline group assignment
 
 The inspected `EditorUI::onAssignNewGroupID()` implementation:
 
@@ -51,6 +53,16 @@ The inspected `EditorUI::onAssignNewGroupID()` implementation:
 
 That inspected inline body does not visibly create or register an `UndoObject`. This is a narrow source observation, not proof that every native group editing path lacks undo support. Other code paths may use additional mechanisms.
 
+### Group replacement path
+
+The official 2.2091 `GeometryDash.bro` declares:
+
+`EditorUI::replaceGroupID(GameObject* object, int oldID, int newID)`
+
+The declaration maps to a Windows binary address; the inspected `inline/EditorUI.cpp` does **not** contain an implementation body for this method. Therefore, its mutation order, undo registration, group-cache updates, trigger interactions, and failure behavior cannot be established from the available inline source. The method is not safe to call as a presumed undo-aware wrapper merely because it is a native editor method.
+
+The available source also does not provide a complete implementation of the group-edit popup path. This investigation therefore stops at a documented evidence boundary rather than inferring the hidden implementation from the method name or binary address.
+
 ## Engineering decision
 
 **No Project Oasis group/property mutation is approved yet.**
@@ -59,11 +71,12 @@ That inspected inline body does not visibly create or register an `UndoObject`. 
 - Do not assume `UndoCommand::Transform` captures group memberships.
 - Do not treat `addToUndoList` as a complete undo implementation.
 - Do not call `handleAction` with a guessed command or fabricated `UndoObject`.
+- Do not call `replaceGroupID` until its runtime behavior is independently verified.
 - Keep group diagnostics, group selection, and Object Inspector read-only.
 
 ## Required verification before enabling writes
 
-1. Trace the full native `EditorUI::replaceGroupID` and group-edit popup paths, including every helper they call.
+1. Obtain or inspect a trustworthy implementation trace for `EditorUI::replaceGroupID` and the group-edit popup paths, including every helper they call.
 2. Determine how each command's pre-state and post-state are represented and how `handleAction` restores them.
 3. Verify whether an existing native command safely covers a group membership operation. If not, design a compatible command only after the actual command dispatcher and object snapshot semantics are understood.
 4. Build a minimal isolated test for one selected object and one group change.
@@ -72,4 +85,6 @@ That inspected inline body does not visibly create or register an `UndoObject`. 
 
 ## Current status
 
-The native undo/redo surface is mapped at the declaration and selected inline-implementation level. The group-write lifecycle remains unverified. Project Oasis intentionally remains read-only in this area.
+The native undo/redo surface is mapped at the declaration and selected inline-implementation level. The inline assignment path and binary-only replacement declaration have been checked, but the complete group-write lifecycle remains unverified. Project Oasis intentionally remains read-only in this area.
+
+The current Windows CI run passed all five standalone test groups and the Windows Geode build. It produced the `geode-build-win` artifact. This confirms compilation and packaging in CI, not an in-game runtime test.
