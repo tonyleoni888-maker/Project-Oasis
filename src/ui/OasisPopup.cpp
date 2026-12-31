@@ -8,6 +8,7 @@
 #include <Geode/Geode.hpp>
 
 #include <algorithm>
+#include <iterator>
 #include <string>
 #include <unordered_set>
 
