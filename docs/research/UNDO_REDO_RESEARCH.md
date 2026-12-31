@@ -63,6 +63,20 @@ The declaration maps to a Windows binary address; the inspected `inline/EditorUI
 
 The available source also does not provide a complete implementation of the group-edit popup path. This investigation therefore stops at a documented evidence boundary rather than inferring the hidden implementation from the method name or binary address.
 
+
+### SetGroupIDLayer add/remove operations
+
+The official `bindings/2.2091/inline/SetGroupIDLayer.cpp` provides additional directly inspectable group-edit code. Its Windows implementations of `SetGroupIDLayer::addGroupID(int)` and `removeGroupID(int)`:
+
+- Set `m_addedGroup = true`.
+- Operate on either `m_targetObject` or each object in `m_targetObjects`.
+- Call `GameObject::addToGroup` / `removeFromGroup` and update the editor layer's group index through `LevelEditorLayer::addToGroup` / `removeFromGroup`.
+- Refresh the group-ID buttons.
+
+Neither inspected inline body visibly creates or registers an `UndoObject`, nor do they visibly call an undo helper. This is stronger evidence about these specific popup add/remove paths, but it still does not establish what the non-inline `SetGroupIDLayer::init`, popup close/commit flow, or other callers may do. In particular, `m_addedGroup` could participate in behavior outside the inspected functions; its semantics are not inferred here.
+
+The 2.2091 binding declares `SetGroupIDLayer::create(GameObject*, CCArray*)`, `addGroupID`, `removeGroupID`, `onRemoveFromGroup`, and `callRemoveFromGroup`. The latter two have binary mappings rather than inspected inline bodies. Do not equate the visible add/remove methods with the entire popup transaction.
+
 ## Engineering decision
 
 **No Project Oasis group/property mutation is approved yet.**
