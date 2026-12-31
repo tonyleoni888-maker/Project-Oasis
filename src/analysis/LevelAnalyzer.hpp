@@ -156,7 +156,10 @@ inline std::string formatLevelAnalysisPage(
     auto const start = range.begin;
     auto const end = range.end;
     std::string result = "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
-        + " | PAGE " + std::to_string(range.pageIndex + 1) + "/" + std::to_string(range.pageCount);
+        + " | PAGE " + std::to_string(range.pageIndex + 1) + "/" + std::to_string(range.pageCount)
+        + "\\nTOTALS: " + std::to_string(report.errorCount) + " ERRORS | "
+        + std::to_string(report.warningCount) + " WARNINGS | "
+        + std::to_string(report.infoCount) + " INFO";
     for (auto i = start; i < end; ++i) {
         auto const& issue = issues[i];
         char const* severity = issue.severity == AnalysisSeverity::Error ? "ERROR"
