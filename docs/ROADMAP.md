@@ -35,6 +35,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Run all five existing standalone C++ test groups in GitHub Actions.
 - [x] Add a pure C++ read-only object search/filter model with object-type, regular-group, text-query and result-pagination support.
 - [x] Add regression tests for object search, combined filters, case-insensitive matching, empty results and page boundaries.
+- [x] Add a shared, tested safe search-page range helper and use it for the in-game multi-selection action (empty, negative, oversized and zero-page-size cases).
 - [x] Verify all six standalone test groups and the Windows Geode build in GitHub Actions (run 52959637885).
 - [x] Integrate the tested object search/filter model into the in-game Editor UI (text query, object-type filter, regular-group filter and paginated results; runtime layout verification remains open).
 - [x] Compile the Windows Geode mod in GitHub Actions and produce the `geode-build-win` artifact.
@@ -67,7 +68,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 ## Phase 3 — Advanced editing and analysis
 **Status: Not started**
 
-- [x] Integrate object search and filters into the in-game Editor UI; extend to multi-selection only after verified search behavior.
+- [x] Integrate object search and filters into the in-game Editor UI, including safe multi-selection of the current result page.
 - Inspector and batch operations.
 - Group manager, X-Ray Loupe and Trigger Ghost.
 - Trigger visualization, analysis and debugging.
