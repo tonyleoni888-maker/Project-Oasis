@@ -43,7 +43,6 @@ protected:
     std::vector<oasis::ObjectInspectorRecord> m_objectSearchResults;
     oasis::ObjectSearchFilter m_objectSearchFilter;
     int m_objectSearchPage = 0;
-    std::size_t m_objectSearchGroupCursor = 0;
     cocos2d::CCMenuItemLabel* m_objectPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_objectNextButton = nullptr;
     std::vector<oasis::ObjectInspectorRecord> m_objectInspectorRecords;
