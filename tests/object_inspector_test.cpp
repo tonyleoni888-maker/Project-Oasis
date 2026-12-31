@@ -1,0 +1,59 @@
+#include "../src/inspector/ObjectInspectorModel.hpp"
+
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    using namespace oasis;
+    assert(objectInspectorPageCount(0) == 0);
+    assert(objectInspectorPageCount(1) == 1);
+    assert(objectInspectorPageCount(9, 4) == 3);
+    assert(objectInspectorPageCount(9, 0) == 3);
+
+    auto normalized = normalizeObjectInspectorRecords({
+        {7, true, {9, 2, 9, 0}, true, 14},
+        {-1, false, {}, false, 0},
+        {3, false, {}, false, 0},
+        {7, false, {88}, false, 0},
+        {5, true, {4}, false, 0}
+    });
+    assert(normalized.size() == 3);
+    assert(normalized[0].objectIndex == 3);
+    assert(normalized[1].objectIndex == 5);
+    assert(normalized[2].objectIndex == 7 && normalized[2].isTrigger);
+    assert((normalized[2].regularGroupIds == std::vector<int>{9, 2, 9, 0}));
+
+    auto trigger = formatObjectInspectorRecord(normalized[2]);
+    assert(trigger.find("OBJECT SLOT 7 | TYPE: TRIGGER") != std::string::npos);
+    assert(trigger.find("REGULAR GROUPS: 2, 9") != std::string::npos);
+    assert(trigger.find("INVALID GROUP IDS: 0") != std::string::npos);
+    assert(trigger.find("CONFIGURED TARGET GROUP: 14") != std::string::npos);
+
+    auto plain = formatObjectInspectorRecord(normalized[0]);
+    assert(plain.find("TYPE: OBJECT") != std::string::npos);
+    assert(plain.find("REGULAR GROUPS: none") != std::string::npos);
+    assert(plain.find("CONFIGURED TARGET GROUP") == std::string::npos);
+
+    assert(formatObjectInspectorRecord({11, true, {}, false, 0}).find(
+        "not exposed by this trigger type") != std::string::npos);
+    assert(formatObjectInspectorRecord({12, true, {}, true, -3}).find(
+        "invalid (-3)") != std::string::npos);
+
+    assert(formatObjectInspectorPage({}).find("Select one or more objects") != std::string::npos);
+    std::vector<ObjectInspectorRecord> many;
+    for (int slot = 0; slot < 9; ++slot) many.push_back({slot, false, {slot + 1}, false, 0});
+    auto first = formatObjectInspectorPage(many, 0, 4);
+    auto second = formatObjectInspectorPage(many, 1, 4);
+    auto last = formatObjectInspectorPage(many, 99, 4);
+    assert(first.find("PAGE 1/3") != std::string::npos);
+    assert(first.find("OBJECT SLOT 3") != std::string::npos);
+    assert(first.find("OBJECT SLOT 4") == std::string::npos);
+    assert(second.find("PAGE 2/3") != std::string::npos);
+    assert(second.find("OBJECT SLOT 4") != std::string::npos);
+    assert(last.find("PAGE 3/3") != std::string::npos);
+    assert(last.find("OBJECT SLOT 8") != std::string::npos);
+    assert(last.find("Read-only inspection") != std::string::npos);
+    assert(first.find('\n') != std::string::npos);
+    assert(first.find("\\n") == std::string::npos);
+}
