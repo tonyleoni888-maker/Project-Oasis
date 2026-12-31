@@ -38,6 +38,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [ ] Verify Analyzer filters, pagination, refresh and Object Inspector behavior in-game.
 - [x] Map the documented 2.2091 undo/redo arrays, command enum, UndoObject snapshots, and selected native registration paths.
 - [x] Inspect the inline native `onAssignNewGroupID` path and verify that `replaceGroupID` is declaration/binary-mapped only in the inspected bindings.
+- [x] Inspect the Windows inline `SetGroupIDLayer::addGroupID` and `removeGroupID` paths; document that neither visible body registers an UndoObject, while popup transaction behavior remains unknown.
 - [ ] Trace the complete native group-edit/replace path and prove undo/redo restoration before enabling any group or batch-property writes.
 - [ ] Add severity filters and paginated issue details after verifying text layout in-game.
 - [ ] Complete evidence-backed EdiTool 1.5 feature inventory.
