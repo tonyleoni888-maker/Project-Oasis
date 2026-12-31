@@ -422,7 +422,7 @@ void OasisPopup::onSelectPage(CCObject* sender) {
     }
     if (tag == 10 || tag == 11) {
         auto const pageCount = oasis::triggerInspectorPageCount(
-            m_triggerInspector.objectIndices.size(), 8
+            m_triggerInspector.objectIndices.size(), 4
         );
         if (tag == 10 && m_triggerPage > 0) --m_triggerPage;
         if (tag == 11 && m_triggerPage + 1 < static_cast<int>(pageCount)) ++m_triggerPage;
