@@ -218,7 +218,7 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
 
     auto objectPrevLabel = CCLabelBMFont::create("OBJ PREV", "bigFont.fnt");
     auto objectNextLabel = CCLabelBMFont::create("OBJ NEXT", "bigFont.fnt");
-    auto objectRefreshLabel = CCLabelBMFont::create("REFRESH SEL", "bigFont.fnt");
+    auto objectRefreshLabel = CCLabelBMFont::create("REFRESH + DIFF", "bigFont.fnt");
     if (objectPrevLabel && objectNextLabel && objectRefreshLabel) {
         objectPrevLabel->setScale(0.34f);
         objectNextLabel->setScale(0.34f);
@@ -777,7 +777,11 @@ bool OasisPopup::refreshObjectInspectorSnapshot() {
 
     m_objectSearchRecords = oasis::normalizeObjectInspectorRecords(std::move(searchableRecords));
     rebuildObjectSearchResults();
+    if (m_hasObjectInspectorSnapshot) {
+        m_previousObjectInspectorRecords = m_objectInspectorRecords;
+    }
     m_objectInspectorRecords = oasis::normalizeObjectInspectorRecords(std::move(records));
+    m_hasObjectInspectorSnapshot = true;
     m_objectInspectorPage = 0;
     m_selectedCount = static_cast<int>(m_objectInspectorRecords.size());
     return true;
@@ -1046,6 +1050,13 @@ void OasisPopup::refreshPage(int page) {
             + oasis::formatObjectInspectorSummary(
                 oasis::summarizeObjectInspectorRecords(m_objectInspectorRecords)
             ) + "\\n"
+            + (m_previousObjectInspectorRecords.empty()
+                ? std::string("SNAPSHOT DIFF: refresh again to compare with the previous selection.")
+                : oasis::formatObjectInspectorDiff(
+                    oasis::compareObjectInspectorSnapshots(
+                        m_previousObjectInspectorRecords, m_objectInspectorRecords
+                    )
+                )) + "\\n"
             + oasis::formatObjectInspectorPage(
                 m_objectInspectorRecords, m_objectInspectorPage, 1
             )
