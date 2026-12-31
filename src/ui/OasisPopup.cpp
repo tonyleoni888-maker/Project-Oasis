@@ -1050,14 +1050,14 @@ void OasisPopup::refreshPage(int page) {
             + searchReport + "\n\n"
             + oasis::formatObjectInspectorSummary(
                 oasis::summarizeObjectInspectorRecords(m_objectInspectorRecords)
-            ) + "\\n"
+            ) + "\n"
             + (!m_hasPreviousObjectInspectorSnapshot
                 ? std::string("SNAPSHOT DIFF: refresh again to compare with the previous selection.")
                 : oasis::formatObjectInspectorDiff(
                     oasis::compareObjectInspectorSnapshots(
                         m_previousObjectInspectorRecords, m_objectInspectorRecords
                     )
-                )) + "\\n"
+                )) + "\n"
             + oasis::formatObjectInspectorPage(
                 m_objectInspectorRecords, m_objectInspectorPage, 1
             )
