@@ -45,3 +45,9 @@
 - Add a REFRESH action to the ANALYZE tab that re-reads current editor objects and rebuilds group and configured trigger-target diagnostics without modifying the level.
 
 - Add a pure C++ Object Inspector model with deterministic selection ordering, group and trigger-target details, invalid-ID visibility, and paginated reports.
+
+- Integrate the live read-only Object Inspector into the Editor tab using the verified `EditorUI::getSelectedObjects()` binding and the editor's single-selection pointer.
+- Add manual selection refresh and previous/next pagination, displaying selected object slots, types, regular group memberships and configured effect-trigger target groups.
+- Treat a zero target-group ID as unconfigured rather than a malformed negative ID.
+- Add regression coverage for the unconfigured target-group display.
+- Correct the Windows build failure caused by a literal escaped newline in the popup page refresh code.
