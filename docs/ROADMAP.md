@@ -34,6 +34,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add a tested overflow-safe Object Inspector page-range helper with empty, negative, oversized and zero-page-size coverage.
 - [x] Add a read-only multi-selection summary with unique/common regular groups, trigger count, invalid group IDs and configured target groups; cover empty and shared-group cases.
 - [x] Add a pure read-only snapshot-diff model for selection slots, object type, regular-group membership and exposed trigger targets; test additions, removals, edits and unchanged snapshots. Slot indices are explicitly documented as transient, not persistent object identities.
+- [x] Wire snapshot comparison into the Editor inspector: refresh keeps the preceding selection snapshot and displays the read-only diff on the next refresh; comparison is explicitly limited to transient editor slots.
 - [x] Add a read-only undo/redo history count to the Editor page.
 - [x] Run all six standalone C++ test groups in GitHub Actions.
 - [x] Add a pure C++ read-only object search/filter model with object-type, regular-group, text-query and result-pagination support.
