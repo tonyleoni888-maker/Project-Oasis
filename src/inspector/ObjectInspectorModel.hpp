@@ -245,14 +245,43 @@ inline std::vector<ObjectInspectorDiffRecord> compareObjectInspectorSnapshots(
 inline std::string formatObjectInspectorDiff(
     std::vector<ObjectInspectorDiffRecord> const& changes
 ) {
+    auto formatIds = [](std::vector<int> const& ids) {
+        if (ids.empty()) return std::string("none");
+        std::string text;
+        for (auto const id : ids) {
+            if (!text.empty()) text += ", ";
+            text += std::to_string(id);
+        }
+        return text;
+    };
+    auto formatTarget = [](bool exposed, int id) {
+        if (!exposed) return std::string("not exposed");
+        if (id > 0) return std::to_string(id);
+        if (id == 0) return std::string("none");
+        return std::string("invalid (") + std::to_string(id) + ")";
+    };
     if (changes.empty()) return "SNAPSHOT DIFF: no changes detected.";
     std::string result = "SNAPSHOT DIFF | CHANGED SLOTS: " + std::to_string(changes.size());
     for (auto const& change : changes) {
         result += "\nSLOT " + std::to_string(change.objectIndex) + ": ";
         if (!change.existedBefore) {
             result += "ADDED TO SNAPSHOT";
+            if (!change.addedGroupIds.empty()) {
+                result += " (GROUPS: " + formatIds(change.addedGroupIds) + ")";
+            }
+            if (change.afterHasTargetGroup) {
+                result += " (TARGET GROUP: "
+                    + formatTarget(change.afterHasTargetGroup, change.afterTargetGroupId) + ")";
+            }
         } else if (!change.existsAfter) {
             result += "REMOVED FROM SNAPSHOT";
+            if (!change.removedGroupIds.empty()) {
+                result += " (GROUPS: " + formatIds(change.removedGroupIds) + ")";
+            }
+            if (change.beforeHasTargetGroup) {
+                result += " (TARGET GROUP: "
+                    + formatTarget(change.beforeHasTargetGroup, change.beforeTargetGroupId) + ")";
+            }
         } else {
             bool hasDetail = false;
             if (change.typeChanged) {
@@ -261,17 +290,20 @@ inline std::string formatObjectInspectorDiff(
             }
             if (!change.addedGroupIds.empty()) {
                 if (hasDetail) result += "; ";
-                result += "GROUPS ADDED";
+                result += "GROUPS ADDED: " + formatIds(change.addedGroupIds);
                 hasDetail = true;
             }
             if (!change.removedGroupIds.empty()) {
                 if (hasDetail) result += "; ";
-                result += "GROUPS REMOVED";
+                result += "GROUPS REMOVED: " + formatIds(change.removedGroupIds);
                 hasDetail = true;
             }
             if (change.targetChanged) {
                 if (hasDetail) result += "; ";
-                result += "TARGET GROUP CHANGED";
+                result += "TARGET GROUP: "
+                    + formatTarget(change.beforeHasTargetGroup, change.beforeTargetGroupId)
+                    + " -> "
+                    + formatTarget(change.afterHasTargetGroup, change.afterTargetGroupId);
                 hasDetail = true;
             }
             if (!hasDetail) result += "CHANGED";
