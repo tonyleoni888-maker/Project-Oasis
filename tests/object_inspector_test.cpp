@@ -84,8 +84,14 @@ int main() {
     assert((diff[1].removedGroupIds == std::vector<int>{7}));
     assert(diff[2].objectIndex == 10 && !diff[2].existedBefore && diff[2].existsAfter);
     assert((diff[2].addedGroupIds == std::vector<int>{11}));
+    auto diffText = formatObjectInspectorDiff(diff);
+    assert(diffText.find("GROUPS ADDED: 6") != std::string::npos);
+    assert(diffText.find("GROUPS REMOVED: 5") != std::string::npos);
+    assert(diffText.find("TARGET GROUP: none -> 15") != std::string::npos);
+    assert(diffText.find("SLOT 9: REMOVED FROM SNAPSHOT (GROUPS: 7)") != std::string::npos);
+    assert(diffText.find("SLOT 10: ADDED TO SNAPSHOT (GROUPS: 11)") != std::string::npos);
     assert(formatObjectInspectorDiff({}).find("no changes detected") != std::string::npos);
-    assert(formatObjectInspectorDiff(diff).find("transient editor slots") != std::string::npos);
+    assert(diffText.find("transient editor slots") != std::string::npos);
 
     auto unchangedDiff = compareObjectInspectorSnapshots(
         {{1, false, {2, 2}, false, 0}},
