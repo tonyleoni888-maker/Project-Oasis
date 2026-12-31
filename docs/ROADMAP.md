@@ -31,6 +31,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Expose the Level Analyzer as a dedicated read-only ANALYZE tab in the control center.
 - [x] Add severity filters, paginated findings, and manual read-only refresh.
 - [x] Add a live read-only Object Inspector for the current editor selection, with manual refresh and one-object pagination.
+- [x] Add a tested overflow-safe Object Inspector page-range helper with empty, negative, oversized and zero-page-size coverage.
 - [x] Add a read-only undo/redo history count to the Editor page.
 - [x] Run all five existing standalone C++ test groups in GitHub Actions.
 - [x] Add a pure C++ read-only object search/filter model with object-type, regular-group, text-query and result-pagination support.
