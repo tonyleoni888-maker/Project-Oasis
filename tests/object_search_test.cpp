@@ -49,7 +49,7 @@ int main() {
 
     text.query = "SLOT 4";
     auto slotMatches = searchObjects(records, text);
-    assert(slotMatches.empty()); // Search keys are "object <slot>", not display labels.
+    assert(slotMatches.size() == 1 && slotMatches[0].objectIndex == 4);
 
     text.query = "object 4";
     slotMatches = searchObjects(records, text);
