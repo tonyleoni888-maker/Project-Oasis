@@ -7,6 +7,8 @@
 #include "../analysis/LevelAnalyzer.hpp"
 #include "../inspector/ObjectInspectorModel.hpp"
 #include "../inspector/UndoHistoryModel.hpp"
+#include "../inspector/ObjectSearchModel.hpp"
+#include <Geode/ui/TextInput.hpp>
 
 class OasisPopup final : public geode::Popup {
 protected:
@@ -32,6 +34,16 @@ protected:
     cocos2d::CCMenuItemLabel* m_memberNextButton = nullptr;
     cocos2d::CCMenuItemLabel* m_selectTriggersButton = nullptr;
     cocos2d::CCMenuItemLabel* m_objectRefreshButton = nullptr;
+    geode::TextInput* m_objectSearchInput = nullptr;
+    cocos2d::CCMenuItemLabel* m_objectTypeButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_objectGroupButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_searchPrevButton = nullptr;
+    cocos2d::CCMenuItemLabel* m_searchNextButton = nullptr;
+    std::vector<oasis::ObjectInspectorRecord> m_objectSearchRecords;
+    std::vector<oasis::ObjectInspectorRecord> m_objectSearchResults;
+    oasis::ObjectSearchFilter m_objectSearchFilter;
+    int m_objectSearchPage = 0;
+    std::size_t m_objectSearchGroupCursor = 0;
     cocos2d::CCMenuItemLabel* m_objectPrevButton = nullptr;
     cocos2d::CCMenuItemLabel* m_objectNextButton = nullptr;
     std::vector<oasis::ObjectInspectorRecord> m_objectInspectorRecords;
@@ -67,6 +79,7 @@ protected:
     void selectTriggerObjects();
     bool refreshAnalyzerSnapshot();
     bool refreshObjectInspectorSnapshot();
+    void rebuildObjectSearchResults();
     void onSelectPage(cocos2d::CCObject* sender);
     void refreshPage(int page);
 
