@@ -89,7 +89,31 @@ inline std::size_t objectInspectorPageCount(
 ) noexcept {
     if (recordCount == 0) return 0;
     if (pageSize == 0) pageSize = 4;
-    return (recordCount + pageSize - 1) / pageSize;
+    return 1 + (recordCount - 1) / pageSize;
+}
+
+struct ObjectInspectorPageRange {
+    std::size_t begin = 0;
+    std::size_t end = 0;
+    std::size_t pageIndex = 0;
+    std::size_t pageCount = 0;
+};
+
+// Clamp negative and oversized requests; calculate the end without overflowing.
+inline ObjectInspectorPageRange getObjectInspectorPageRange(
+    std::size_t recordCount,
+    int requestedPage,
+    std::size_t pageSize = 4
+) noexcept {
+    if (pageSize == 0) pageSize = 4;
+    ObjectInspectorPageRange range;
+    range.pageCount = objectInspectorPageCount(recordCount, pageSize);
+    if (range.pageCount == 0) return range;
+    auto const requested = static_cast<std::size_t>(std::max(0, requestedPage));
+    range.pageIndex = std::min(requested, range.pageCount - 1);
+    range.begin = range.pageIndex * pageSize;
+    range.end = range.begin + std::min(pageSize, recordCount - range.begin);
+    return range;
 }
 
 inline std::string formatObjectInspectorPage(
@@ -100,13 +124,9 @@ inline std::string formatObjectInspectorPage(
     std::string result = "OBJECT INSPECTOR | " + std::to_string(records.size())
         + (records.size() == 1 ? " selected object" : " selected objects");
     if (records.empty()) return result + "\nSelect one or more objects in the editor.";
-    if (pageSize == 0) pageSize = 4;
-    auto const pageCount = objectInspectorPageCount(records.size(), pageSize);
-    auto const safePage = std::max(0, std::min(pageIndex, static_cast<int>(pageCount - 1)));
-    auto const start = static_cast<std::size_t>(safePage) * pageSize;
-    auto const end = std::min(records.size(), start + pageSize);
-    result += "\nPAGE " + std::to_string(safePage + 1) + "/" + std::to_string(pageCount);
-    for (auto index = start; index < end; ++index) {
+    auto const range = getObjectInspectorPageRange(records.size(), pageIndex, pageSize);
+    result += "\nPAGE " + std::to_string(range.pageIndex + 1) + "/" + std::to_string(range.pageCount);
+    for (auto index = range.begin; index < range.end; ++index) {
         result += "\n\n" + formatObjectInspectorRecord(records[index]);
     }
     result += "\n\nRead-only inspection; no object properties were changed.";
