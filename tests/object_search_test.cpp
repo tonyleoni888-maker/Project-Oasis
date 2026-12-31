@@ -75,6 +75,18 @@ int main() {
     assert(page3.find("SLOT 5 | TRIGGER | GROUPS: none | TARGET: 99") != std::string::npos);
     assert(formatObjectSearchPage({}, 0).find("No objects match") != std::string::npos);
 
+    std::vector<ObjectInspectorRecord> unordered{
+        {8, false, {3}, false, 0},
+        {2, true, {3}, true, 5},
+        {8, true, {}, true, 9},
+        {-1, false, {}, false, 0},
+    };
+    auto orderedResults = searchObjects(unordered, {});
+    assert(orderedResults.size() == 2);
+    assert(orderedResults[0].objectIndex == 2);
+    assert(orderedResults[1].objectIndex == 8);
+    assert(!orderedResults[1].isTrigger); // First duplicate slot is retained.
+
     // Search is read-only and does not mutate the source snapshot.
     assert(records.size() == 6);
     assert(records[0].regularGroupIds.size() == 2);
