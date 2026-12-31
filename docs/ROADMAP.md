@@ -3,7 +3,7 @@
 This roadmap is a sequence of verification gates, not a promise that untested features already work. Items move to **Done** only when their acceptance criteria are met.
 
 ## Phase 0 — Foundation and verification
-**Status: In progress — editor entry point, interactive control center and validated read-only object/selection/trigger/regular-group snapshot committed; local Geode build/load gate still open.**
+**Status: CI foundation passed; local in-game verification remains open.**
 
 - [x] Create independent public repository.
 - [x] Publish product scope and engineering principles.
@@ -11,7 +11,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add initial Geode manifest, CMake project and MenuLayer hook.
 - [x] Add OASIS main-menu launch button.
 - [x] Add an EditorUI launch button for opening the control center while editing.
-- [x] Add five interactive control-center tabs: Overview, Editor, Art, 3D / AI, Groups.
+- [x] Add six interactive control-center tabs: Overview, Editor, Art, 3D / AI, Groups, Analyze.
 - [x] Read the open level's total object count.
 - [x] Read the current selected-object count, including single-object selection.
 - [x] Calculate selected/unselected counts and a rounded one-decimal selection percentage with bounds validation.
@@ -26,18 +26,19 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add a pure read-only diagnostics model for invalid slots, invalid group IDs, duplicate assignments and single-member groups.
 - [x] Add standalone tests for the group diagnostics model and include them in CI.
 - [x] Document that single-member groups are review candidates, not automatically corrupt or safe to delete.
-- [ ] Verify the GitHub Actions workflow runs and both jobs pass.
-- [ ] Compile the Geode-dependent UI against the matching SDK.
-- [ ] Build the mod and produce a `.geode` package.
-- [ ] Load it in Geometry Dash 2.2091 and verify both launch buttons, all tabs and snapshot values.
 - [x] Add a pure read-only Level Analyzer model that aggregates verified group diagnostics and unresolved configured trigger targets into error/warning/info findings.
 - [x] Add standalone regression tests for the Level Analyzer and include them in CI.
 - [x] Expose the Level Analyzer as a dedicated read-only ANALYZE tab in the control center.
 - [x] Add severity filters, paginated findings, and manual read-only refresh.
-- [ ] Verify Analyzer filter, pagination, and refresh layout in Geometry Dash 2.2091.
+- [x] Add a live read-only Object Inspector for the current editor selection, with manual refresh and one-object pagination.
+- [x] Add a read-only undo/redo history count to the Editor page.
+- [x] Run all five standalone C++ test groups in GitHub Actions.
+- [x] Compile the Windows Geode mod in GitHub Actions and produce the `geode-build-win` artifact.
+- [ ] Install the produced package and load it in Geometry Dash 2.2091; verify both launch buttons, all tabs, snapshot values and layout.
+- [ ] Verify Analyzer filters, pagination, refresh and Object Inspector behavior in-game.
 - [x] Map the documented 2.2091 undo/redo arrays, command enum, UndoObject snapshots, and selected native registration paths.
+- [x] Inspect the inline native `onAssignNewGroupID` path and verify that `replaceGroupID` is declaration/binary-mapped only in the inspected bindings.
 - [ ] Trace the complete native group-edit/replace path and prove undo/redo restoration before enabling any group or batch-property writes.
-- [x] Add a live read-only Object Inspector for the current editor selection, with manual refresh and one-object pagination; Windows build and in-game verification remain open.
 - [ ] Add severity filters and paginated issue details after verifying text layout in-game.
 - [ ] Complete evidence-backed EdiTool 1.5 feature inventory.
 
