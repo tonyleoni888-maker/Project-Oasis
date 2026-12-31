@@ -1,6 +1,7 @@
 #include "../src/analysis/LevelAnalyzer.hpp"
 
 #include <cassert>
+#include <limits>
 #include <string>
 
 int main() {
@@ -52,6 +53,27 @@ int main() {
     assert(levelAnalysisPageCount(report, AnalysisFilter::Errors, 1) == 2);
     assert(levelAnalysisPageCount(report, AnalysisFilter::Info, 3) == 1);
     assert(levelAnalysisPageCount(report, AnalysisFilter::Warnings, 0) == 0);
+
+    auto emptyRange = getLevelAnalysisPageRange(0, 0, 3);
+    auto firstRange = getLevelAnalysisPageRange(5, 0, 2);
+    auto middleRange = getLevelAnalysisPageRange(5, 1, 2);
+    auto clampedRange = getLevelAnalysisPageRange(5, 99, 2);
+    auto zeroSizeRange = getLevelAnalysisPageRange(5, 0, 0);
+    auto hugeRange = getLevelAnalysisPageRange(
+        std::numeric_limits<std::size_t>::max(), 0,
+        std::numeric_limits<std::size_t>::max()
+    );
+    assert(emptyRange.begin == 0 && emptyRange.end == 0 && emptyRange.pageCount == 0);
+    assert(firstRange.begin == 0 && firstRange.end == 2
+        && firstRange.pageIndex == 0 && firstRange.pageCount == 3);
+    assert(middleRange.begin == 2 && middleRange.end == 4
+        && middleRange.pageIndex == 1 && middleRange.pageCount == 3);
+    assert(clampedRange.begin == 4 && clampedRange.end == 5
+        && clampedRange.pageIndex == 2 && clampedRange.pageCount == 3);
+    assert(zeroSizeRange.begin == 0 && zeroSizeRange.end == 0
+        && zeroSizeRange.pageCount == 0);
+    assert(hugeRange.begin == 0 && hugeRange.end == std::numeric_limits<std::size_t>::max()
+        && hugeRange.pageCount == 1);
     auto firstPage = formatLevelAnalysisPage(report, AnalysisFilter::All, 0, 2);
     auto lastPage = formatLevelAnalysisPage(report, AnalysisFilter::All, 99, 2);
     auto emptyPage = formatLevelAnalysisPage(report, AnalysisFilter::Info, 5, 0);
