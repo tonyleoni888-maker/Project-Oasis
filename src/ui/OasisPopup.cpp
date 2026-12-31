@@ -3,6 +3,7 @@
 #include "GroupDiagnostics.hpp"
 #include "../analysis/LevelAnalyzer.hpp"
 #include "../inspector/UndoHistoryModel.hpp"
+#include "../inspector/ObjectSearchModel.hpp"
 
 #include <Geode/Geode.hpp>
 
@@ -253,6 +254,70 @@ bool OasisPopup::init(int objectCount, int selectedCount, int triggerCount,
         }
     }
 
+    m_objectSearchInput = geode::TextInput::create(190.f, "Search objects, groups, targets...");
+    if (m_objectSearchInput) {
+        m_objectSearchInput->setID("project-oasis-object-search-input");
+        m_objectSearchInput->setMaxCharCount(48);
+        m_objectSearchInput->setPosition(ccp(0.f, -22.f));
+        m_objectSearchInput->setVisible(false);
+        m_objectSearchInput->setCallback([this](std::string const& value) {
+            m_objectSearchFilter.query = value;
+            rebuildObjectSearchResults();
+            refreshPage(static_cast<int>(oasis::OasisPage::Editor));
+        });
+        m_mainLayer->addChild(m_objectSearchInput, 5);
+    }
+
+    auto typeLabel = CCLabelBMFont::create("TYPE: ALL", "bigFont.fnt");
+    auto groupLabel = CCLabelBMFont::create("GROUP: ALL", "bigFont.fnt");
+    auto searchPrevLabel = CCLabelBMFont::create("SEARCH PREV", "bigFont.fnt");
+    auto searchNextLabel = CCLabelBMFont::create("SEARCH NEXT", "bigFont.fnt");
+    if (typeLabel && groupLabel && searchPrevLabel && searchNextLabel) {
+        typeLabel->setScale(0.34f);
+        groupLabel->setScale(0.34f);
+        searchPrevLabel->setScale(0.32f);
+        searchNextLabel->setScale(0.32f);
+        m_objectTypeButton = CCMenuItemLabel::create(
+            typeLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        m_objectGroupButton = CCMenuItemLabel::create(
+            groupLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        m_searchPrevButton = CCMenuItemLabel::create(
+            searchPrevLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        m_searchNextButton = CCMenuItemLabel::create(
+            searchNextLabel, this, menu_selector(OasisPopup::onSelectPage)
+        );
+        if (m_objectTypeButton && m_objectGroupButton && m_searchPrevButton && m_searchNextButton) {
+            m_objectTypeButton->setTag(30);
+            m_objectGroupButton->setTag(31);
+            m_searchPrevButton->setTag(32);
+            m_searchNextButton->setTag(33);
+            m_objectTypeButton->setID("project-oasis-object-type-filter");
+            m_objectGroupButton->setID("project-oasis-object-group-filter");
+            m_searchPrevButton->setID("project-oasis-search-prev");
+            m_searchNextButton->setID("project-oasis-search-next");
+            m_objectTypeButton->setPosition(ccp(-100.f, -45.f));
+            m_objectGroupButton->setPosition(ccp(100.f, -45.f));
+            m_searchPrevButton->setPosition(ccp(-80.f, -84.f));
+            m_searchNextButton->setPosition(ccp(80.f, -84.f));
+            m_objectTypeButton->setVisible(false);
+            m_objectGroupButton->setVisible(false);
+            m_searchPrevButton->setVisible(false);
+            m_searchNextButton->setVisible(false);
+            navMenu->addChild(m_objectTypeButton);
+            navMenu->addChild(m_objectGroupButton);
+            navMenu->addChild(m_searchPrevButton);
+            navMenu->addChild(m_searchNextButton);
+        } else {
+            m_objectTypeButton = nullptr;
+            m_objectGroupButton = nullptr;
+            m_searchPrevButton = nullptr;
+            m_searchNextButton = nullptr;
+        }
+    }
+
     auto triggerPrevLabel = CCLabelBMFont::create("TRIGGER PREV", "bigFont.fnt");
     auto triggerNextLabel = CCLabelBMFont::create("TRIGGER NEXT", "bigFont.fnt");
     if (triggerPrevLabel && triggerNextLabel) {
@@ -396,6 +461,39 @@ void OasisPopup::onSelectPage(CCObject* sender) {
     }
     if (tag == 9) {
         selectTriggerObjects();
+        return;
+    }
+    if (tag == 30) {
+        auto const current = static_cast<int>(m_objectSearchFilter.type);
+        m_objectSearchFilter.type = static_cast<oasis::ObjectTypeFilter>((current + 1) % 3);
+        rebuildObjectSearchResults();
+        refreshPage(static_cast<int>(oasis::OasisPage::Editor));
+        return;
+    }
+    if (tag == 31) {
+        if (m_groupSummaries.empty()) {
+            m_objectSearchFilter.requiredGroupId = 0;
+        } else {
+            std::vector<int> ids;
+            ids.reserve(m_groupSummaries.size());
+            for (auto const& group : m_groupSummaries) ids.push_back(group.groupId);
+            std::sort(ids.begin(), ids.end());
+            auto found = std::find(ids.begin(), ids.end(), m_objectSearchFilter.requiredGroupId);
+            if (found == ids.end() || ++found == ids.end()) {
+                m_objectSearchFilter.requiredGroupId = 0;
+            } else {
+                m_objectSearchFilter.requiredGroupId = *found;
+            }
+        }
+        rebuildObjectSearchResults();
+        refreshPage(static_cast<int>(oasis::OasisPage::Editor));
+        return;
+    }
+    if (tag == 32 || tag == 33) {
+        auto const pages = oasis::objectSearchPageCount(m_objectSearchResults.size(), 4);
+        if (tag == 32 && m_objectSearchPage > 0) --m_objectSearchPage;
+        if (tag == 33 && m_objectSearchPage + 1 < static_cast<int>(pages)) ++m_objectSearchPage;
+        refreshPage(static_cast<int>(oasis::OasisPage::Editor));
         return;
     }
     if (tag == 27) {
@@ -576,7 +674,9 @@ bool OasisPopup::refreshObjectInspectorSnapshot() {
     }
 
     std::vector<oasis::ObjectInspectorRecord> records;
+    std::vector<oasis::ObjectInspectorRecord> searchableRecords;
     records.reserve(selectedSet.size());
+    searchableRecords.reserve(objects->count());
     for (unsigned int i = 0; i < objects->count(); ++i) {
         auto object = static_cast<GameObject*>(objects->objectAtIndex(i));
         if (!object || selectedSet.find(object) == selectedSet.end()) continue;
@@ -598,13 +698,23 @@ bool OasisPopup::refreshObjectInspectorSnapshot() {
                 record.targetGroupId = effect->m_targetGroupID;
             }
         }
-        records.push_back(std::move(record));
+        searchableRecords.push_back(record);
+        if (selectedSet.find(object) != selectedSet.end()) records.push_back(std::move(record));
     }
 
+    m_objectSearchRecords = oasis::normalizeObjectInspectorRecords(std::move(searchableRecords));
+    rebuildObjectSearchResults();
     m_objectInspectorRecords = oasis::normalizeObjectInspectorRecords(std::move(records));
     m_objectInspectorPage = 0;
     m_selectedCount = static_cast<int>(m_objectInspectorRecords.size());
     return true;
+}
+
+void OasisPopup::rebuildObjectSearchResults() {
+    m_objectSearchResults = oasis::searchObjects(m_objectSearchRecords, m_objectSearchFilter);
+    auto const pages = oasis::objectSearchPageCount(m_objectSearchResults.size(), 4);
+    if (pages == 0) m_objectSearchPage = 0;
+    else m_objectSearchPage = std::max(0, std::min(m_objectSearchPage, static_cast<int>(pages) - 1));
 }
 
 bool OasisPopup::refreshAnalyzerSnapshot() {
@@ -792,6 +902,11 @@ void OasisPopup::refreshPage(int page) {
     if (m_objectPrevButton) m_objectPrevButton->setVisible(false);
     if (m_objectNextButton) m_objectNextButton->setVisible(false);
     if (m_objectRefreshButton) m_objectRefreshButton->setVisible(false);
+    if (m_objectSearchInput) m_objectSearchInput->setVisible(false);
+    if (m_objectTypeButton) m_objectTypeButton->setVisible(false);
+    if (m_objectGroupButton) m_objectGroupButton->setVisible(false);
+    if (m_searchPrevButton) m_searchPrevButton->setVisible(false);
+    if (m_searchNextButton) m_searchNextButton->setVisible(false);
     auto const content = oasis::getPageContent(static_cast<oasis::OasisPage>(page));
     if (page == static_cast<int>(oasis::OasisPage::Editor) && m_pageDescription) {
         if (m_pageTitle) m_pageTitle->setString(content.title);
@@ -813,7 +928,31 @@ void OasisPopup::refreshPage(int page) {
                 m_objectInspectorPage + 1 < static_cast<int>(objectPages)
             );
         }
+        if (m_objectSearchInput) m_objectSearchInput->setVisible(true);
+        if (m_objectTypeButton) {
+            m_objectTypeButton->setVisible(true);
+            constexpr char const* typeNames[] = { "TYPE: ALL", "TYPE: OBJECTS", "TYPE: TRIGGERS" };
+            m_objectTypeButton->setString(typeNames[static_cast<int>(m_objectSearchFilter.type)]);
+        }
+        if (m_objectGroupButton) {
+            m_objectGroupButton->setVisible(true);
+            auto groupText = m_objectSearchFilter.requiredGroupId > 0
+                ? "GROUP: " + std::to_string(m_objectSearchFilter.requiredGroupId)
+                : std::string("GROUP: ALL");
+            m_objectGroupButton->setString(groupText.c_str());
+        }
+        auto const searchPages = oasis::objectSearchPageCount(m_objectSearchResults.size(), 4);
+        if (m_searchPrevButton) {
+            m_searchPrevButton->setVisible(searchPages > 1);
+            m_searchPrevButton->setEnabled(m_objectSearchPage > 0);
+        }
+        if (m_searchNextButton) {
+            m_searchNextButton->setVisible(searchPages > 1);
+            m_searchNextButton->setEnabled(m_objectSearchPage + 1 < static_cast<int>(searchPages));
+        }
+        auto searchReport = oasis::formatObjectSearchPage(m_objectSearchResults, m_objectSearchPage, 4);
         auto description = std::string(content.description) + "\n\n"
+            + searchReport + "\n\n"
             + oasis::formatObjectInspectorPage(
                 m_objectInspectorRecords, m_objectInspectorPage, 1
             )
