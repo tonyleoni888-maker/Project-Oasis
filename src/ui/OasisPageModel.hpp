@@ -32,8 +32,9 @@ constexpr PageContent getPageContent(OasisPage page) noexcept {
         case OasisPage::Editor:
             return {
                 "EDITOR TOOLS",
-                "Search, batch editing, group management and\n"
-                "trigger diagnostics are planned. Not implemented yet."
+                "Live object search, selection inspector, group tools\n"
+                "and trigger diagnostics are available in this build.\n"
+                "Batch editing remains gated on verified undo/redo."
             };
         case OasisPage::Art:
             return {
