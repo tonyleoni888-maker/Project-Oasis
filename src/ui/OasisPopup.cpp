@@ -851,6 +851,8 @@ bool OasisPopup::refreshAnalyzerSnapshot() {
         m_selectedGroupId = m_groupSummaries.empty() ? 0 : m_groupSummaries.front().groupId;
         m_memberPage = 0;
     }
+    // A changed group filter must immediately affect the visible search results.
+    rebuildObjectSearchResults();
 
     m_groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);
     m_triggerTargets = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);
