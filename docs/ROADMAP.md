@@ -33,6 +33,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add severity filters, paginated findings, and manual read-only refresh.
 - [x] Add overflow-safe Level Analyzer page ranges with empty, zero-size, clamped-page and maximum-size regression coverage.
 - [x] Keep total error, warning and info counts visible on every filtered Analyzer page, including filters with no findings; cover summaries, newline formatting and zero-page-size fallback in regression tests.
+- [x] Verify Analyzer severity totals against issue counts for ALL, ERRORS, WARNINGS and INFO filters.
 - [x] Add a live read-only Object Inspector for the current editor selection, with manual refresh and one-object pagination.
 - [x] Add a tested overflow-safe Object Inspector page-range helper with empty, negative, oversized and zero-page-size coverage.
 - [x] Add a read-only multi-selection summary with unique/common regular groups, trigger count, invalid group IDs and configured target groups; cover empty and shared-group cases.
