@@ -4,6 +4,7 @@
 #include "../ui/OasisPageModel.hpp"
 
 #include <algorithm>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -18,6 +19,17 @@ struct LevelAnalysisIssue {
     char const* summary;
     std::vector<std::string> details;
 };
+
+inline int boundedAnalysisCount(std::size_t count) noexcept {
+    auto const maximum = static_cast<std::size_t>(std::numeric_limits<int>::max());
+    return static_cast<int>(std::min(count, maximum));
+}
+
+inline int addAnalysisCount(int current, int increment) noexcept {
+    if (increment <= 0) return current;
+    auto const maximum = std::numeric_limits<int>::max();
+    return current > maximum - increment ? maximum : current + increment;
+}
 
 struct LevelAnalysisReport {
     int errorCount = 0;
@@ -39,9 +51,9 @@ inline LevelAnalysisReport analyzeLevel(
         if (count <= 0) return;
         report.issues.push_back({code, severity, count, summary, std::move(details)});
         switch (severity) {
-            case AnalysisSeverity::Error: report.errorCount += count; break;
-            case AnalysisSeverity::Warning: report.warningCount += count; break;
-            case AnalysisSeverity::Info: report.infoCount += count; break;
+            case AnalysisSeverity::Error: report.errorCount = addAnalysisCount(report.errorCount, count); break;
+            case AnalysisSeverity::Warning: report.warningCount = addAnalysisCount(report.warningCount, count); break;
+            case AnalysisSeverity::Info: report.infoCount = addAnalysisCount(report.infoCount, count); break;
         }
     };
     add("invalid-object-slot", AnalysisSeverity::Error,
@@ -59,11 +71,11 @@ inline LevelAnalysisReport analyzeLevel(
         );
     }
     add("missing-trigger-target", AnalysisSeverity::Warning,
-        static_cast<int>(triggerTargets.missingTargets.size()),
+        boundedAnalysisCount(triggerTargets.missingTargets.size()),
         "Configured trigger target groups could not be resolved.",
         std::move(missingTargetDetails));
     add("single-member-group", AnalysisSeverity::Info,
-        static_cast<int>(groups.singleMemberGroupIds.size()),
+        boundedAnalysisCount(groups.singleMemberGroupIds.size()),
         "Single-member groups are review candidates, not errors.");
     return report;
 }
