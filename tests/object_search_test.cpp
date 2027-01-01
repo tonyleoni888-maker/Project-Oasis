@@ -1,6 +1,7 @@
 #include "../src/inspector/ObjectSearchModel.hpp"
 
 #include <cassert>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -65,6 +66,17 @@ int main() {
     assert(objectSearchPageCount(0, 8) == 0);
     assert(objectSearchPageCount(17, 8) == 3);
     assert(objectSearchPageCount(2, 0) == 1);
+    assert(objectSearchPageCount(
+        std::numeric_limits<std::size_t>::max(), 1
+    ) == std::numeric_limits<std::size_t>::max());
+    assert(objectSearchPageCount(
+        std::numeric_limits<std::size_t>::max(),
+        std::numeric_limits<std::size_t>::max()
+    ) == 1);
+    auto hugePageRange = getObjectSearchPageRange(
+        all.size(), 0, std::numeric_limits<std::size_t>::max());
+    assert(hugePageRange.begin == 0 && hugePageRange.end == all.size());
+    assert(hugePageRange.pageIndex == 0 && hugePageRange.pageCount == 1);
 
     auto emptyRange = getObjectSearchPageRange(0, 5, 4);
     assert(emptyRange.begin == 0 && emptyRange.end == 0);
