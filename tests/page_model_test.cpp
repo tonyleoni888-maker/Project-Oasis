@@ -139,6 +139,9 @@ int main() {
     assert(hugeGroupPage.find("PAGE 1/1") != std::string::npos);
     assert(hugeGroupPage.find("GROUP 16  |  17 objects") != std::string::npos);
     assert(groupIdsOnPage({}, 0, 7).empty());
+    assert(groupIdsOnPage({}, 99, 7).empty());
+    assert(groupIdsOnPage({}, (std::numeric_limits<int>::max)(),
+        std::numeric_limits<std::size_t>::max()).empty());
     int selectedGroup = 0;
     int memberPage = 2;
     assert(selectGroup(manyGroups, 9, selectedGroup, memberPage));
