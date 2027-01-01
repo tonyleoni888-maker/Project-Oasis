@@ -5,6 +5,10 @@
 #include <string_view>
 
 int main() {
+    assert(saturatingSizeAdd(0, 0) == 0);
+    assert(saturatingSizeAdd(4, 7) == 11);
+    assert(saturatingSizeAdd(std::numeric_limits<std::size_t>::max(), 1)
+        == std::numeric_limits<std::size_t>::max());
     using namespace oasis;
     assert(std::string_view(getPageContent(OasisPage::Overview).title) == "OVERVIEW");
     assert(std::string_view(getPageContent(OasisPage::Editor).description).find("Not implemented yet") != std::string_view::npos);
