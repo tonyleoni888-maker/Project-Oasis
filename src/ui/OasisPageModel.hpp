@@ -259,6 +259,7 @@ inline std::vector<int> groupIdsOnPage(
     if (groups.empty()) return result;
     if (pageSize == 0) pageSize = 7;
     auto const pageCount = groupInspectorPageCount(groups.size(), pageSize);
+    if (pageCount == 0) return {};
     auto const safePage = std::max(0, std::min(pageIndex, pageCount - 1));
     auto const start = static_cast<std::size_t>(safePage) * pageSize;
     auto const end = start + std::min(pageSize, groups.size() - start);
