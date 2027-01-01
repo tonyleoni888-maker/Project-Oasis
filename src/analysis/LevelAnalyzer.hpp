@@ -140,7 +140,9 @@ inline std::size_t levelAnalysisPageCount(
     LevelAnalysisReport const& report, AnalysisFilter filter, std::size_t pageSize = 3
 ) {
     auto const issues = filterLevelAnalysis(report, filter);
-    return getLevelAnalysisPageRange(issues.size(), 0, pageSize).pageCount;
+    // A zero page size is a caller mistake; keep real findings accessible.
+    auto const safePageSize = pageSize == 0 ? std::size_t{3} : pageSize;
+    return getLevelAnalysisPageRange(issues.size(), 0, safePageSize).pageCount;
 }
 
 inline std::string formatLevelAnalysisPage(
@@ -148,7 +150,9 @@ inline std::string formatLevelAnalysisPage(
     std::size_t page, std::size_t pageSize = 3
 ) {
     auto const issues = filterLevelAnalysis(report, filter);
-    auto const range = getLevelAnalysisPageRange(issues.size(), page, pageSize);
+    // Never mislabel existing findings as empty because a caller passed zero.
+    auto const safePageSize = pageSize == 0 ? std::size_t{3} : pageSize;
+    auto const range = getLevelAnalysisPageRange(issues.size(), page, safePageSize);
     if (range.pageCount == 0) {
         return "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
             + "\nTOTALS: " + std::to_string(report.errorCount) + " ERRORS | "
