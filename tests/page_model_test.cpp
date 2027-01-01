@@ -1,6 +1,7 @@
 #include "../src/ui/OasisPageModel.hpp"
 
 #include <cassert>
+#include <limits>
 #include <string_view>
 
 int main() {
@@ -106,6 +107,14 @@ int main() {
     assert(lastPage.find("GROUP 16  |  17 objects") != std::string::npos);
     assert(groupInspectorPageCount(0, 7) == 0);
     assert(groupInspectorPageCount(3, 0) == 1);
+    assert(groupInspectorPageCount(0, 0) == 0);
+    assert(groupInspectorPageCount(
+        std::numeric_limits<std::size_t>::max(), 1
+    ) == std::numeric_limits<int>::max());
+    assert(groupInspectorPageCount(
+        std::numeric_limits<std::size_t>::max(),
+        std::numeric_limits<std::size_t>::max()
+    ) == 1);
     assert((groupIdsOnPage(manyGroups, 0, 7) ==
         std::vector<int>{1, 2, 3, 4, 5, 6, 7}));
     assert((groupIdsOnPage(manyGroups, 1, 7) ==
