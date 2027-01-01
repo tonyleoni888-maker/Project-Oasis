@@ -261,7 +261,7 @@ inline std::vector<int> groupIdsOnPage(
     auto const pageCount = groupInspectorPageCount(groups.size(), pageSize);
     auto const safePage = std::max(0, std::min(pageIndex, pageCount - 1));
     auto const start = static_cast<std::size_t>(safePage) * pageSize;
-    auto const end = std::min(groups.size(), start + pageSize);
+    auto const end = start + std::min(pageSize, groups.size() - start);
     result.reserve(end - start);
     for (auto index = start; index < end; ++index) {
         result.push_back(groups[index].groupId);
@@ -320,7 +320,7 @@ inline std::string formatGroupInspector(
     auto const pageCount = groupInspectorPageCount(groups.size(), pageSize);
     auto const safePage = std::max(0, std::min(pageIndex, pageCount - 1));
     auto const start = static_cast<std::size_t>(safePage) * pageSize;
-    auto const end = std::min(groups.size(), start + pageSize);
+    auto const end = start + std::min(pageSize, groups.size() - start);
     std::string result = "GROUP INSPECTOR | " + std::to_string(groups.size())
         + " groups | PAGE " + std::to_string(safePage + 1)
         + "/" + std::to_string(pageCount);
@@ -463,7 +463,7 @@ inline std::size_t triggerInspectorPageCount(
 ) noexcept {
     if (triggerCount == 0) return 0;
     if (pageSize == 0) pageSize = 8;
-    return (triggerCount + pageSize - 1) / pageSize;
+    return triggerCount / pageSize + (triggerCount % pageSize != 0 ? 1 : 0);
 }
 
 inline std::string formatTriggerInspector(
@@ -477,9 +477,12 @@ inline std::string formatTriggerInspector(
     if (triggers.objectIndices.empty()) return result + "\nNo trigger objects found.";
     if (pageSize == 0) pageSize = 8;
     auto const pageCount = triggerInspectorPageCount(triggers.objectIndices.size(), pageSize);
-    auto const safePage = std::max(0, std::min(pageIndex, static_cast<int>(pageCount - 1)));
+    auto const safePage = std::min(
+        pageIndex < 0 ? std::size_t{0} : static_cast<std::size_t>(pageIndex),
+        pageCount - 1
+    );
     auto const start = static_cast<std::size_t>(safePage) * pageSize;
-    auto const end = std::min(triggers.objectIndices.size(), start + pageSize);
+    auto const end = start + std::min(pageSize, triggers.objectIndices.size() - start);
     result += "\nPAGE " + std::to_string(safePage + 1)
         + "/" + std::to_string(pageCount) + " | editor slots: ";
     for (auto index = start; index < end; ++index) {
