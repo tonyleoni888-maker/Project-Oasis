@@ -246,7 +246,8 @@ inline std::size_t groupMemberPageCount(
 ) {
     if (memberCount == 0) return 0;
     if (pageSize == 0) pageSize = 12;
-    return (memberCount + pageSize - 1) / pageSize;
+    // Division plus remainder avoids overflow in (memberCount + pageSize - 1).
+    return memberCount / pageSize + (memberCount % pageSize != 0 ? 1 : 0);
 }
 
 inline std::vector<int> groupIdsOnPage(
@@ -293,9 +294,11 @@ inline std::string formatGroupDetail(
     if (pageCount == 0) {
         return "GROUP " + std::to_string(groupId) + " | No members.";
     }
-    auto const safePage = std::max(0, std::min(pageIndex, static_cast<int>(pageCount - 1)));
-    auto const start = static_cast<std::size_t>(safePage) * pageSize;
-    auto const end = std::min(group->objectIndices.size(), start + pageSize);
+    auto const requestedPage = pageIndex < 0 ? std::size_t{0}
+        : static_cast<std::size_t>(pageIndex);
+    auto const safePage = std::min(requestedPage, pageCount - 1);
+    auto const start = safePage * pageSize;
+    auto const end = start + std::min(pageSize, group->objectIndices.size() - start);
     std::string result = "GROUP " + std::to_string(groupId)
         + " | " + std::to_string(group->objectIndices.size()) + " members"
         + " | PAGE " + std::to_string(safePage + 1)
