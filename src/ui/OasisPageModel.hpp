@@ -413,11 +413,18 @@ inline TriggerTargetInspector analyzeTriggerTargets(
     return result;
 }
 
+inline std::size_t saturatingSizeAdd(std::size_t left, std::size_t right) noexcept {
+    auto const maximum = std::numeric_limits<std::size_t>::max();
+    return left > maximum - right ? maximum : left + right;
+}
+
 inline std::string formatTriggerTargets(
     TriggerTargetInspector const& inspector,
     std::size_t visibleReferences = 5
 ) {
-    auto const total = inspector.links.size() + inspector.missingTargets.size();
+    auto const total = saturatingSizeAdd(
+        inspector.links.size(), inspector.missingTargets.size()
+    );
     std::string result = "CONFIGURED TARGET GROUPS | "
         + std::to_string(total) + " references | "
         + std::to_string(inspector.missingTargets.size()) + " missing";
