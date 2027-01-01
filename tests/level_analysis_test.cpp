@@ -86,6 +86,7 @@ int main() {
     assert(lastPage.find("PAGE 3/3") != std::string::npos);
     assert(lastPage.find("single-member-group") != std::string::npos);
     assert(emptyPage.find("No findings in this filter") != std::string::npos);
+    assert(emptyPage.find("TOTALS: 3 ERRORS | 5 WARNINGS | 2 INFO") != std::string::npos);
     auto warningPage = formatLevelAnalysisPage(report, AnalysisFilter::Warnings, 1, 1);
     assert(warningPage.find("missing-trigger-target") != std::string::npos);
     assert(warningPage.find("TRIGGER SLOT 4 -> GROUP 99") != std::string::npos);
