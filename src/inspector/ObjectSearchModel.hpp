@@ -79,7 +79,7 @@ inline std::size_t objectSearchPageCount(
 ) noexcept {
     if (resultCount == 0) return 0;
     if (pageSize == 0) pageSize = 8;
-    return (resultCount + pageSize - 1) / pageSize;
+    return resultCount / pageSize + (resultCount % pageSize != 0 ? 1 : 0);
 }
 
 struct ObjectSearchPageRange {
@@ -102,7 +102,7 @@ inline ObjectSearchPageRange getObjectSearchPageRange(
     auto const nonNegativePage = static_cast<std::size_t>(std::max(0, requestedPage));
     range.pageIndex = std::min(nonNegativePage, lastPage);
     range.begin = range.pageIndex * pageSize;
-    range.end = std::min(resultCount, range.begin + pageSize);
+    range.end = range.begin + std::min(pageSize, resultCount - range.begin);
     return range;
 }
 
