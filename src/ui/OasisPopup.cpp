@@ -837,6 +837,21 @@ bool OasisPopup::refreshAnalyzerSnapshot() {
         }
     }
 
+    // Keep every group-driven UI surface on the same live level snapshot.
+    m_groupSummaries = oasis::analyzeGroups(groupAssignments);
+    if (m_objectSearchFilter.requiredGroupId > 0
+        && oasis::findGroup(m_groupSummaries, m_objectSearchFilter.requiredGroupId) == nullptr) {
+        m_objectSearchFilter.requiredGroupId = 0;
+    }
+    auto const groupPages = oasis::groupInspectorPageCount(m_groupSummaries.size(), 7);
+    m_groupPage = groupPages == 0
+        ? 0
+        : std::max(0, std::min(m_groupPage, groupPages - 1));
+    if (oasis::findGroup(m_groupSummaries, m_selectedGroupId) == nullptr) {
+        m_selectedGroupId = m_groupSummaries.empty() ? 0 : m_groupSummaries.front().groupId;
+        m_memberPage = 0;
+    }
+
     m_groupDiagnostics = oasis::diagnoseGroups(groupAssignments, objectCount);
     m_triggerTargets = oasis::analyzeTriggerTargets(triggerTargets, groupAssignments);
     m_triggerInspector = oasis::analyzeTriggers(std::move(triggerObjectIndices));
