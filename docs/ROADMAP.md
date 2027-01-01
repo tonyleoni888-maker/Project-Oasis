@@ -36,6 +36,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Verify Analyzer severity totals against issue counts for ALL, ERRORS, WARNINGS and INFO filters.
 - [x] Make Group Inspector page-count arithmetic overflow-safe and cap the display count to the supported integer range.
 - [x] Make Group Detail member pagination overflow-safe and cover maximum-size boundaries in regression tests.
+- [x] Make Group Inspector and Trigger Inspector page-range arithmetic overflow-safe for oversized page sizes and maximum-size result counts; add regression tests.
 - [x] Add a live read-only Object Inspector for the current editor selection, with manual refresh and one-object pagination.
 - [x] Add a tested overflow-safe Object Inspector page-range helper with empty, negative, oversized and zero-page-size coverage.
 - [x] Add a read-only multi-selection summary with unique/common regular groups, trigger count, invalid group IDs and configured target groups; cover empty and shared-group cases.
