@@ -51,6 +51,27 @@ int main() {
     auto all = filterLevelAnalysis(report, AnalysisFilter::All);
     assert(errors.size() == 2 && warnings.size() == 2 && infos.size() == 1);
     assert(all.size() == 5);
+
+    auto countSeverity = [](std::vector<LevelAnalysisIssue> const& issues,
+                            AnalysisSeverity severity) {
+        int total = 0;
+        for (auto const& issue : issues) {
+            if (issue.severity == severity) total += issue.count;
+        }
+        return total;
+    };
+    assert(countSeverity(all, AnalysisSeverity::Error) == report.errorCount);
+    assert(countSeverity(all, AnalysisSeverity::Warning) == report.warningCount);
+    assert(countSeverity(all, AnalysisSeverity::Info) == report.infoCount);
+    assert(countSeverity(errors, AnalysisSeverity::Error) == report.errorCount);
+    assert(countSeverity(warnings, AnalysisSeverity::Warning) == report.warningCount);
+    assert(countSeverity(infos, AnalysisSeverity::Info) == report.infoCount);
+    assert(countSeverity(errors, AnalysisSeverity::Warning) == 0);
+    assert(countSeverity(errors, AnalysisSeverity::Info) == 0);
+    assert(countSeverity(warnings, AnalysisSeverity::Error) == 0);
+    assert(countSeverity(warnings, AnalysisSeverity::Info) == 0);
+    assert(countSeverity(infos, AnalysisSeverity::Error) == 0);
+    assert(countSeverity(infos, AnalysisSeverity::Warning) == 0);
     assert(levelAnalysisPageCount(report, AnalysisFilter::All, 2) == 3);
     assert(levelAnalysisPageCount(report, AnalysisFilter::Errors, 1) == 2);
     assert(levelAnalysisPageCount(report, AnalysisFilter::Info, 3) == 1);
