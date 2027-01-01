@@ -11,7 +11,8 @@ int main() {
         == std::numeric_limits<std::size_t>::max());
     using namespace oasis;
     assert(std::string_view(getPageContent(OasisPage::Overview).title) == "OVERVIEW");
-    assert(std::string_view(getPageContent(OasisPage::Editor).description).find("Live object search") != std::string_view::npos);\n    assert(std::string_view(getPageContent(OasisPage::Editor).description).find("undo/redo") != std::string_view::npos);
+    assert(std::string_view(getPageContent(OasisPage::Editor).description).find("Live object search") != std::string_view::npos);
+    assert(std::string_view(getPageContent(OasisPage::Editor).description).find("undo/redo") != std::string_view::npos);
     assert(std::string_view(getPageContent(OasisPage::Art).title) == "ART STUDIO");
     assert(std::string_view(getPageContent(OasisPage::Pipeline).description).find("AI stays optional") != std::string_view::npos);
 
