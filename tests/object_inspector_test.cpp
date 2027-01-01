@@ -1,6 +1,7 @@
 #include "../src/inspector/ObjectInspectorModel.hpp"
 
 #include <cassert>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -98,6 +99,23 @@ int main() {
         {{1, false, {2}, false, 0}}
     );
     assert(unchangedDiff.empty());
+
+    // INT_MAX is a valid editor slot and must not collide with an exhausted
+    // side of the merge walk.
+    auto maximumSlotDiff = compareObjectInspectorSnapshots(
+        {{(std::numeric_limits<int>::max)(), false, {7}, false, 0}},
+        {}
+    );
+    assert(maximumSlotDiff.size() == 1);
+    assert(maximumSlotDiff[0].objectIndex == (std::numeric_limits<int>::max)());
+    assert(maximumSlotDiff[0].existedBefore && !maximumSlotDiff[0].existsAfter);
+    auto maximumSlotAdded = compareObjectInspectorSnapshots(
+        {},
+        {{(std::numeric_limits<int>::max)(), false, {8}, false, 0}}
+    );
+    assert(maximumSlotAdded.size() == 1);
+    assert(maximumSlotAdded[0].objectIndex == (std::numeric_limits<int>::max)());
+    assert(!maximumSlotAdded[0].existedBefore && maximumSlotAdded[0].existsAfter);
 
     auto trigger = formatObjectInspectorRecord(normalized[2]);
     assert(trigger.find("OBJECT SLOT 7 | TYPE: TRIGGER") != std::string::npos);
