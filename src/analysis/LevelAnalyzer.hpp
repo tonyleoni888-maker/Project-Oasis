@@ -151,6 +151,9 @@ inline std::string formatLevelAnalysisPage(
     auto const range = getLevelAnalysisPageRange(issues.size(), page, pageSize);
     if (range.pageCount == 0) {
         return "LEVEL ANALYZER | " + std::string(analysisFilterName(filter))
+            + "\nTOTALS: " + std::to_string(report.errorCount) + " ERRORS | "
+            + std::to_string(report.warningCount) + " WARNINGS | "
+            + std::to_string(report.infoCount) + " INFO"
             + "\nNo findings in this filter.";
     }
     auto const start = range.begin;
