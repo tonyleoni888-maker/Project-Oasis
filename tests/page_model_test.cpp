@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <limits>
+#include <limits>
 #include <string_view>
 
 int main() {
@@ -59,6 +60,14 @@ int main() {
     assert(findGroup(groupDetails, -1) == nullptr);
     assert(groupMemberPageCount(0, 12) == 0);
     assert(groupMemberPageCount(25, 12) == 3);
+    assert(groupMemberPageCount(0, 0) == 0);
+    assert(groupMemberPageCount(
+        std::numeric_limits<std::size_t>::max(), 1
+    ) == std::numeric_limits<std::size_t>::max());
+    assert(groupMemberPageCount(
+        std::numeric_limits<std::size_t>::max(),
+        std::numeric_limits<std::size_t>::max()
+    ) == 1);
     assert(formatGroupDetail(groupDetails, 7) ==
         "GROUP 7 | 2 members | PAGE 1/1 | editor slots: 2, 4");
     assert(formatGroupDetail(groupDetails, 999) == "GROUP DETAIL: Group not found.");
