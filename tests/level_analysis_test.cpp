@@ -6,6 +6,14 @@
 
 int main() {
     using namespace oasis;
+    assert(boundedAnalysisCount(0) == 0);
+    assert(boundedAnalysisCount(17) == 17);
+    assert(boundedAnalysisCount(std::numeric_limits<std::size_t>::max())
+        == std::numeric_limits<int>::max());
+    assert(addAnalysisCount(2, 3) == 5);
+    assert(addAnalysisCount(std::numeric_limits<int>::max() - 2, 9)
+        == std::numeric_limits<int>::max());
+    assert(addAnalysisCount(4, -1) == 4);
     auto clean = analyzeLevel({}, {});
     assert(clean.errorCount == 0 && clean.warningCount == 0 && clean.infoCount == 0);
     assert(clean.issues.empty());
