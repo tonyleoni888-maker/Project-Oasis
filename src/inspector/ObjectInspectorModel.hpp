@@ -194,19 +194,19 @@ inline std::vector<ObjectInspectorDiffRecord> compareObjectInspectorSnapshots(
     std::size_t oldIndex = 0;
     std::size_t newIndex = 0;
     while (oldIndex < oldRecords.size() || newIndex < newRecords.size()) {
-        auto const oldSlot = oldIndex < oldRecords.size()
-            ? oldRecords[oldIndex].objectIndex : (std::numeric_limits<int>::max)();
-        auto const newSlot = newIndex < newRecords.size()
-            ? newRecords[newIndex].objectIndex : (std::numeric_limits<int>::max)();
+        auto const oldExhausted = oldIndex >= oldRecords.size();
+        auto const newExhausted = newIndex >= newRecords.size();
+        auto const oldSlot = oldExhausted ? 0 : oldRecords[oldIndex].objectIndex;
+        auto const newSlot = newExhausted ? 0 : newRecords[newIndex].objectIndex;
         ObjectInspectorDiffRecord change;
-        if (oldSlot < newSlot) {
+        if (!oldExhausted && (newExhausted || oldSlot < newSlot)) {
             change.objectIndex = oldSlot;
             change.existedBefore = true;
             change.removedGroupIds = normalizedValidInspectorGroups(oldRecords[oldIndex]);
             change.beforeHasTargetGroup = oldRecords[oldIndex].hasEffectTargetGroup;
             change.beforeTargetGroupId = oldRecords[oldIndex].targetGroupId;
             ++oldIndex;
-        } else if (newSlot < oldSlot) {
+        } else if (!newExhausted && (oldExhausted || newSlot < oldSlot)) {
             change.objectIndex = newSlot;
             change.existsAfter = true;
             change.addedGroupIds = normalizedValidInspectorGroups(newRecords[newIndex]);
