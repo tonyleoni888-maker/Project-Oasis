@@ -627,6 +627,10 @@ void OasisPopup::selectGroupMembers(int groupId) {
     // Only replace the selection after a non-empty live result is ready.
     m_editorUI->deselectAll();
     m_editorUI->selectObjects(selected, true);
+    // Keep the live inspector and undo/redo counters synchronized with the new selection.
+    if (!refreshObjectInspectorSnapshot()) {
+        log::warn("Project Oasis: group selection succeeded, but the inspector snapshot could not be refreshed.");
+    }
     log::info("Project Oasis: selected {} objects from group {}.", selected->count(), groupId);
 }
 
@@ -719,6 +723,12 @@ void OasisPopup::selectTriggerObjects() {
 
     m_editorUI->deselectAll();
     m_editorUI->selectObjects(selected, true);
+    // Reflect the new selection immediately instead of waiting for manual refresh.
+    if (refreshObjectInspectorSnapshot()) {
+        refreshPage(static_cast<int>(oasis::OasisPage::Editor));
+    } else {
+        log::warn("Project Oasis: trigger selection succeeded, but the inspector snapshot could not be refreshed.");
+    }
     log::info("Project Oasis: selected {} trigger objects.", selected->count());
 }
 
