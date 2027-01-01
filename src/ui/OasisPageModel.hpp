@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <limits>
 #include <string>
 #include <utility>
 #include <vector>
@@ -185,8 +186,13 @@ inline std::vector<GroupSummary> analyzeGroups(
 }
 
 inline int groupInspectorPageCount(std::size_t groupCount, std::size_t pageSize) noexcept {
+    if (groupCount == 0) return 0;
     if (pageSize == 0) return 1;
-    return static_cast<int>((groupCount + pageSize - 1) / pageSize);
+
+    // Division plus remainder avoids overflow in (groupCount + pageSize - 1).
+    auto const pages = groupCount / pageSize + (groupCount % pageSize != 0 ? 1 : 0);
+    auto const maxPageCount = static_cast<std::size_t>(std::numeric_limits<int>::max());
+    return static_cast<int>(std::min(pages, maxPageCount));
 }
 
 // Requires each GroupSummary::objectIndices list to be sorted, as returned by analyzeGroups().
