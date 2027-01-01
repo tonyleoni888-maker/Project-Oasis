@@ -47,6 +47,7 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add a pure C++ read-only object search/filter model with object-type, regular-group, text-query and result-pagination support.
 - [x] Add regression tests for object search, combined filters, case-insensitive matching, empty results and page boundaries.
 - [x] Add a shared, tested safe search-page range helper and use it for the in-game multi-selection action (empty, negative, oversized and zero-page-size cases).
+- [x] Make Object Search page-count and page-end arithmetic overflow-safe; cover maximum-size counts and oversized page sizes in regression tests.
 - [x] Verify all six standalone test groups and the Windows Geode build in GitHub Actions (run 52959637885).
 - [x] Integrate the tested object search/filter model into the in-game Editor UI (text query, object-type filter, regular-group filter and paginated results; runtime layout verification remains open).
 - [x] Compile the Windows Geode mod in GitHub Actions and produce the `geode-build-win` artifact.
