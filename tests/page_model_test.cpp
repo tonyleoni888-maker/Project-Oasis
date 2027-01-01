@@ -2,7 +2,6 @@
 
 #include <cassert>
 #include <limits>
-#include <limits>
 #include <string_view>
 
 int main() {
@@ -132,6 +131,13 @@ int main() {
         std::vector<int>{15, 16}));
     assert((groupIdsOnPage(manyGroups, 0, 0) ==
         std::vector<int>{1, 2, 3, 4, 5, 6, 7}));
+    assert((groupIdsOnPage(manyGroups, 0,
+        std::numeric_limits<std::size_t>::max()) ==
+        std::vector<int>{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}));
+    auto hugeGroupPage = formatGroupInspector(
+        manyGroups, 0, std::numeric_limits<std::size_t>::max());
+    assert(hugeGroupPage.find("PAGE 1/1") != std::string::npos);
+    assert(hugeGroupPage.find("GROUP 16  |  17 objects") != std::string::npos);
     assert(groupIdsOnPage({}, 0, 7).empty());
     int selectedGroup = 0;
     int memberPage = 2;
@@ -159,6 +165,13 @@ int main() {
     auto noTriggers = analyzeTriggers({-1, -8});
     assert(noTriggers.objectIndices.empty());
     assert(triggerInspectorPageCount(0, 8) == 0);
+    assert(triggerInspectorPageCount(
+        std::numeric_limits<std::size_t>::max(), 1
+    ) == std::numeric_limits<std::size_t>::max());
+    assert(triggerInspectorPageCount(
+        std::numeric_limits<std::size_t>::max(),
+        std::numeric_limits<std::size_t>::max()
+    ) == 1);
     assert(formatTriggerInspector(noTriggers) ==
         "TRIGGER INSPECTOR | 0 triggers\nNo trigger objects found.");
     auto oneTrigger = analyzeTriggers({3, 3});
@@ -172,6 +185,10 @@ int main() {
     assert(triggerPage2.find("PAGE 2/3 | editor slots: 2, 3") != std::string::npos);
     assert(triggerPage3.find("PAGE 3/3 | editor slots: 4") != std::string::npos);
     assert(formatTriggerInspector(manyTriggers, 0, 0).find("PAGE 1/1") != std::string::npos);
+    auto hugeTriggerPage = formatTriggerInspector(
+        manyTriggers, 0, std::numeric_limits<std::size_t>::max());
+    assert(hugeTriggerPage.find("PAGE 1/1 | editor slots: 0, 1, 2, 3, 4")
+        != std::string::npos);
 
     auto targetInspector = analyzeTriggerTargets(
         {{9, 7}, {3, 99}, {9, 7}, {-1, 8}, {8, 0}, {2, -4}},
