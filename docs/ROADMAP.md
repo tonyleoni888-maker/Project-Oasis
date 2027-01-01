@@ -49,7 +49,8 @@ This roadmap is a sequence of verification gates, not a promise that untested fe
 - [x] Add a shared, tested safe search-page range helper and use it for the in-game multi-selection action (empty, negative, oversized and zero-page-size cases).
 - [x] Make Object Search page-count and page-end arithmetic overflow-safe; cover maximum-size counts and oversized page sizes in regression tests.
 - [x] Verify all six standalone test groups and the Windows Geode build in GitHub Actions (run 52959637885).
-- [x] Integrate the tested object search/filter model into the in-game Editor UI (text query, object-type filter, regular-group filter and paginated results; runtime layout verification remains open).\n- [x] Refresh the Object Inspector immediately after group and trigger selection actions so the displayed selection and undo/redo snapshot stay synchronized (Windows build and CI verification pending).
+- [x] Integrate the tested object search/filter model into the in-game Editor UI (text query, object-type filter, regular-group filter and paginated results; runtime layout verification remains open).
+- [x] Refresh the Object Inspector immediately after group and trigger selection actions so the displayed selection and undo/redo snapshot stay synchronized (Page model tests and Windows Geode build passed in GitHub Actions; in-game verification remains open).
 - [x] Compile the Windows Geode mod in GitHub Actions and produce the `geode-build-win` artifact.
 - [ ] Install the produced package and load it in Geometry Dash 2.2091; verify both launch buttons, all tabs, snapshot values and layout.
 - [ ] Verify Analyzer filters, pagination, refresh, Object Search controls and Object Inspector behavior in-game.
