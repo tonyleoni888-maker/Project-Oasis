@@ -54,7 +54,7 @@ int main() {
     assert(levelAnalysisPageCount(report, AnalysisFilter::All, 2) == 3);
     assert(levelAnalysisPageCount(report, AnalysisFilter::Errors, 1) == 2);
     assert(levelAnalysisPageCount(report, AnalysisFilter::Info, 3) == 1);
-    assert(levelAnalysisPageCount(report, AnalysisFilter::Warnings, 0) == 0);
+    assert(levelAnalysisPageCount(report, AnalysisFilter::Warnings, 0) == 1);
 
     auto emptyRange = getLevelAnalysisPageRange(0, 0, 3);
     auto firstRange = getLevelAnalysisPageRange(5, 0, 2);
@@ -78,7 +78,8 @@ int main() {
         && hugeRange.pageCount == 1);
     auto firstPage = formatLevelAnalysisPage(report, AnalysisFilter::All, 0, 2);
     auto lastPage = formatLevelAnalysisPage(report, AnalysisFilter::All, 99, 2);
-    auto emptyPage = formatLevelAnalysisPage(report, AnalysisFilter::Info, 5, 0);
+    auto emptyPage = formatLevelAnalysisPage(clean, AnalysisFilter::Info, 5, 3);
+    auto zeroSizePage = formatLevelAnalysisPage(report, AnalysisFilter::Warnings, 0, 0);
     assert(firstPage.find("PAGE 1/3") != std::string::npos);
     assert(firstPage.find("TOTALS: 3 ERRORS | 5 WARNINGS | 2 INFO") != std::string::npos);
     assert(firstPage.find("invalid-object-slot") != std::string::npos);
@@ -86,7 +87,9 @@ int main() {
     assert(lastPage.find("PAGE 3/3") != std::string::npos);
     assert(lastPage.find("single-member-group") != std::string::npos);
     assert(emptyPage.find("No findings in this filter") != std::string::npos);
-    assert(emptyPage.find("TOTALS: 3 ERRORS | 5 WARNINGS | 2 INFO") != std::string::npos);
+    assert(emptyPage.find("TOTALS: 0 ERRORS | 0 WARNINGS | 0 INFO") != std::string::npos);
+    assert(zeroSizePage.find("PAGE 1/1") != std::string::npos);
+    assert(zeroSizePage.find("missing-trigger-target") != std::string::npos);
     auto warningPage = formatLevelAnalysisPage(report, AnalysisFilter::Warnings, 1, 1);
     assert(warningPage.find("missing-trigger-target") != std::string::npos);
     assert(warningPage.find("TRIGGER SLOT 4 -> GROUP 99") != std::string::npos);
